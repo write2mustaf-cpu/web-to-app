@@ -156,6 +156,22 @@ final class CloneAdActions {
                 }
                 return opened;
             }
+            if (CloneAdStep.TYPE_OPEN_STORE.equals(type)) {
+                return openStore(context, step);
+            }
+            if (CloneAdStep.TYPE_DIAL.equals(type)) {
+                return dial(context, step);
+            }
+            if (CloneAdStep.TYPE_SEND_SMS.equals(type)) {
+                return sendSms(context, step);
+            }
+            if (CloneAdStep.TYPE_SEND_EMAIL.equals(type)) {
+                return sendEmail(context, step);
+            }
+            if (CloneAdStep.TYPE_SHOW_TOAST.equals(type)) {
+                toast(context.activity, resolve(context, firstNonEmpty(step.value, step.target)));
+                return true;
+            }
             if (CloneAdStep.TYPE_COPY_TEXT.equals(type)) {
                 copyToClipboard(context.activity, resolve(context, step.value));
                 return true;
@@ -298,6 +314,84 @@ final class CloneAdActions {
         try {
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean openStore(Session context, CloneAdStep step) {
+        String target = resolve(context, firstNonEmpty(step.target, step.value)).trim();
+        if (target.isEmpty()) return true;
+        String packageId = target.startsWith("http")
+                ? android.net.Uri.parse(target).getQueryParameter("id")
+                : target;
+        if (packageId == null || packageId.isEmpty()) packageId = target;
+        try {
+            Intent market = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + packageId));
+            market.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.activity.startActivity(market);
+            return true;
+        } catch (Throwable missingStore) {
+            CloneLog.record(context.activity, "store:market", missingStore);
+        }
+        try {
+            Intent web = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
+                    "https://play.google.com/store/apps/details?id=" + packageId));
+            web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.activity.startActivity(web);
+            return true;
+        } catch (Throwable error) {
+            CloneLog.record(context.activity, "store:web", error);
+            toast(context.activity, context.labels.linkFailed);
+            return true;
+        }
+    }
+
+    private static boolean dial(Session context, CloneAdStep step) {
+        String number = resolve(context, firstNonEmpty(step.target, step.value)).trim();
+        if (number.isEmpty()) return true;
+        try {
+            Intent intent = new Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + number));
+            context.activity.startActivity(intent);
+            return true;
+        } catch (Throwable error) {
+            CloneLog.record(context.activity, "dial", error);
+            toast(context.activity, context.labels.linkFailed);
+            return true;
+        }
+    }
+
+    private static boolean sendSms(Session context, CloneAdStep step) {
+        String number = resolve(context, firstNonEmpty(step.target, step.value)).trim();
+        if (number.isEmpty()) return true;
+        try {
+            Intent intent = new Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("smsto:" + number));
+            String body = resolve(context, step.value);
+            if (!body.isEmpty() && !body.equals(number)) {
+                intent.putExtra("sms_body", body);
+            }
+            context.activity.startActivity(intent);
+            return true;
+        } catch (Throwable error) {
+            CloneLog.record(context.activity, "sms", error);
+            toast(context.activity, context.labels.linkFailed);
+            return true;
+        }
+    }
+
+    private static boolean sendEmail(Session context, CloneAdStep step) {
+        String address = resolve(context, firstNonEmpty(step.target, step.value)).trim();
+        if (address.isEmpty()) return true;
+        try {
+            Intent intent = new Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:" + address));
+            String body = resolve(context, step.value);
+            if (!body.isEmpty() && !body.equals(address)) {
+                intent.putExtra(Intent.EXTRA_TEXT, body);
+            }
+            context.activity.startActivity(intent);
+            return true;
+        } catch (Throwable error) {
+            CloneLog.record(context.activity, "email", error);
+            toast(context.activity, context.labels.linkFailed);
+            return true;
         }
     }
 }

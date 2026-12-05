@@ -687,6 +687,11 @@ internal class CloneAdSimulation(private val item: CloneAdItem) {
                 }
                 CloneAdStepType.OPEN_URL -> trace += "OPEN_URL ${step.value.ifBlank { step.target }}"
                 CloneAdStepType.OPEN_APP -> trace += "OPEN_APP ${step.target.ifBlank { step.value }}"
+                CloneAdStepType.OPEN_STORE -> trace += "OPEN_STORE ${step.target.ifBlank { step.value }}"
+                CloneAdStepType.DIAL -> trace += "DIAL ${step.target.ifBlank { step.value }}"
+                CloneAdStepType.SEND_SMS -> trace += "SEND_SMS ${step.target.ifBlank { step.value }}"
+                CloneAdStepType.SEND_EMAIL -> trace += "SEND_EMAIL ${step.target.ifBlank { step.value }}"
+                CloneAdStepType.SHOW_TOAST -> trace += "TOAST ${step.value.ifBlank { step.target }}"
                 CloneAdStepType.COPY_TEXT -> trace += "COPY ${step.value}"
                 CloneAdStepType.SHARE -> trace += "SHARE ${step.value}"
             }
