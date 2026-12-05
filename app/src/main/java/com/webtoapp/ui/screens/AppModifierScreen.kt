@@ -94,6 +94,13 @@ import com.webtoapp.util.SplashStorage
 import com.webtoapp.ui.animation.CardCollapseTransition
 import com.webtoapp.ui.animation.CardExpandTransition
 import com.webtoapp.ui.components.ActivationCodeCard
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.layout.heightIn
+import com.webtoapp.core.appmodifier.CloneSourceAnalysis
+import com.webtoapp.core.appmodifier.CloneSourceAnalyzer
 import com.webtoapp.ui.design.WtaAlertDialog
 import com.webtoapp.ui.design.WtaButton
 import com.webtoapp.ui.design.WtaButtonSize
@@ -607,6 +614,17 @@ private fun AppModifyContent(
         if (app.hasSplitApks) Strings.appModifierSplitApkUnsupported else null
     }
 
+    var sourceAnalysis by remember { mutableStateOf<CloneSourceAnalysis?>(null) }
+    var showPermissionSheet by remember { mutableStateOf(false) }
+
+    LaunchedEffect(app.packageName) {
+        sourceAnalysis = null
+        val info = app
+        sourceAnalysis = withContext(Dispatchers.IO) {
+            CloneSourceAnalyzer.analyze(context, info)
+        }
+    }
+
     val compatibilityPlan: CloneCompatibilityPlan = remember(
         editState.splashEnabled,
         editState.activationEnabled,
@@ -723,6 +741,35 @@ private fun AppModifyContent(
             )
 
             CloneCompatibilityCard(plan = compatibilityPlan)
+
+            CloneSourceCard(
+                analysis = sourceAnalysis,
+                removedPermissions = editState.removedPermissions,
+                outputFileName = editState.outputFileName,
+                onOutputFileNameChange = {
+                    editState = editState.copy(outputFileName = it)
+                },
+                onManagePermissions = { showPermissionSheet = true }
+            )
+
+            val analysis = sourceAnalysis
+            if (showPermissionSheet && analysis != null) {
+                ClonePermissionDialog(
+                    permissions = analysis.permissions,
+                    removed = editState.removedPermissions,
+                    onToggle = { permission ->
+                        val current = editState.removedPermissions
+                        editState = editState.copy(
+                            removedPermissions = if (permission in current) {
+                                current - permission
+                            } else {
+                                current + permission
+                            }
+                        )
+                    },
+                    onDismiss = { showPermissionSheet = false }
+                )
+            }
         }
 
         WtaCreateFlowSection(title = Strings.appConfig) {
@@ -1235,4 +1282,148 @@ private fun AppModifyBottomBar(
             )
         }
     }
+}
+
+
+@Composable
+private fun CloneSourceCard(
+    analysis: CloneSourceAnalysis?,
+    removedPermissions: List<String>,
+    outputFileName: String,
+    onOutputFileNameChange: (String) -> Unit,
+    onManagePermissions: () -> Unit
+) {
+    WtaCard(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = Strings.cloneSourceTitle,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        if (analysis == null) {
+            Text(
+                text = Strings.loading,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            CloneSourceRow(
+                Strings.cloneSourceVersion,
+                "${analysis.versionName} (${analysis.versionCode})"
+            )
+            CloneSourceRow(Strings.cloneSourceSize, CloneSourceAnalyzer.formatSize(analysis.apkSizeBytes))
+            CloneSourceRow(Strings.cloneSourceSdk, "${analysis.minSdk} / ${analysis.targetSdk}")
+            CloneSourceRow(
+                Strings.cloneSourceArch,
+                analysis.architectures.joinToString(", ").ifBlank { Strings.cloneSourceNone }
+            )
+            CloneSourceRow(
+                Strings.cloneSourceComponents,
+                "${analysis.activityCount} / ${analysis.serviceCount} / ${analysis.receiverCount}"
+            )
+            CloneSourceRow(
+                Strings.cloneSourcePermissions,
+                if (removedPermissions.isEmpty()) {
+                    analysis.permissions.size.toString()
+                } else {
+                    "${analysis.permissions.size - removedPermissions.size} / ${analysis.permissions.size}"
+                }
+            )
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        WtaButton(
+            text = Strings.cloneSourceManagePermissions,
+            onClick = onManagePermissions,
+            variant = WtaButtonVariant.Outlined,
+            size = WtaButtonSize.Small
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        WtaTextField(
+            value = outputFileName,
+            onValueChange = onOutputFileNameChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = Strings.cloneSourceOutputName,
+            placeholder = Strings.cloneSourceOutputNameHint,
+            singleLine = true
+        )
+    }
+}
+
+@Composable
+private fun CloneSourceRow(label: String, value: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Composable
+private fun ClonePermissionDialog(
+    permissions: List<String>,
+    removed: List<String>,
+    onToggle: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    WtaAlertDialog(
+        onDismissRequest = onDismiss,
+        title = Strings.cloneSourceManagePermissions,
+        confirmButton = {
+            WtaButton(
+                text = Strings.done,
+                onClick = onDismiss,
+                variant = WtaButtonVariant.Primary,
+                size = WtaButtonSize.Small
+            )
+        },
+        content = {
+            Text(
+                text = Strings.cloneSourceRemoveWarning,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+                items(permissions) { permission ->
+                    val isRemoved = permission in removed
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onToggle(permission) }
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(checked = !isRemoved, onCheckedChange = { onToggle(permission) })
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = permission.substringAfterLast('.'),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            if (CloneSourceAnalysis.isRisky(permission)) {
+                                Text(
+                                    text = Strings.cloneSourceRisky,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    )
 }
