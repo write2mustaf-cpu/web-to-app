@@ -17600,6 +17600,110 @@ object StringsE {
         AppLanguage.KOREAN -> "민감"
     }
 
+    val clonePresetTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "قوالب التعديل"
+        AppLanguage.ENGLISH -> "Presets"
+        AppLanguage.ARABIC -> "قوالب التعديل"
+        AppLanguage.PORTUGUESE -> "Predefinições"
+        AppLanguage.SPANISH -> "Plantillas"
+        AppLanguage.FRENCH -> "Modèles"
+        AppLanguage.GERMAN -> "Vorlagen"
+        AppLanguage.RUSSIAN -> "Шаблоны"
+        AppLanguage.JAPANESE -> "プリセット"
+        AppLanguage.KOREAN -> "프리셋"
+    }
+
+    val clonePresetNameHint: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "اسم القالب"
+        AppLanguage.ENGLISH -> "Preset name"
+        AppLanguage.ARABIC -> "اسم القالب"
+        AppLanguage.PORTUGUESE -> "Nome da predefinição"
+        AppLanguage.SPANISH -> "Nombre de la plantilla"
+        AppLanguage.FRENCH -> "Nom du modèle"
+        AppLanguage.GERMAN -> "Vorlagenname"
+        AppLanguage.RUSSIAN -> "Имя шаблона"
+        AppLanguage.JAPANESE -> "プリセット名"
+        AppLanguage.KOREAN -> "프리셋 이름"
+    }
+
+    val clonePresetEmpty: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "لا توجد قوالب بعد"
+        AppLanguage.ENGLISH -> "No presets yet"
+        AppLanguage.ARABIC -> "لا توجد قوالب بعد"
+        AppLanguage.PORTUGUESE -> "Ainda sem predefinições"
+        AppLanguage.SPANISH -> "Aún no hay plantillas"
+        AppLanguage.FRENCH -> "Aucun modèle"
+        AppLanguage.GERMAN -> "Noch keine Vorlagen"
+        AppLanguage.RUSSIAN -> "Шаблонов пока нет"
+        AppLanguage.JAPANESE -> "プリセットはまだありません"
+        AppLanguage.KOREAN -> "아직 프리셋이 없습니다"
+    }
+
+    val clonePresetExport: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "تصدير JSON"
+        AppLanguage.ENGLISH -> "Export JSON"
+        AppLanguage.ARABIC -> "تصدير JSON"
+        AppLanguage.PORTUGUESE -> "Exportar JSON"
+        AppLanguage.SPANISH -> "Exportar JSON"
+        AppLanguage.FRENCH -> "Exporter JSON"
+        AppLanguage.GERMAN -> "JSON exportieren"
+        AppLanguage.RUSSIAN -> "Экспорт JSON"
+        AppLanguage.JAPANESE -> "JSON を書き出す"
+        AppLanguage.KOREAN -> "JSON 내보내기"
+    }
+
+    val clonePresetImport: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "استيراد JSON"
+        AppLanguage.ENGLISH -> "Import JSON"
+        AppLanguage.ARABIC -> "استيراد JSON"
+        AppLanguage.PORTUGUESE -> "Importar JSON"
+        AppLanguage.SPANISH -> "Importar JSON"
+        AppLanguage.FRENCH -> "Importer JSON"
+        AppLanguage.GERMAN -> "JSON importieren"
+        AppLanguage.RUSSIAN -> "Импорт JSON"
+        AppLanguage.JAPANESE -> "JSON を読み込む"
+        AppLanguage.KOREAN -> "JSON 가져오기"
+    }
+
+    val clonePresetImported: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "تم الاستيراد:"
+        AppLanguage.ENGLISH -> "Imported:"
+        AppLanguage.ARABIC -> "تم الاستيراد:"
+        AppLanguage.PORTUGUESE -> "Importado:"
+        AppLanguage.SPANISH -> "Importado:"
+        AppLanguage.FRENCH -> "Importé :"
+        AppLanguage.GERMAN -> "Importiert:"
+        AppLanguage.RUSSIAN -> "Импортировано:"
+        AppLanguage.JAPANESE -> "読み込み:"
+        AppLanguage.KOREAN -> "가져옴:"
+    }
+
+    val clonePresetInvalid: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "JSON غير صالح"
+        AppLanguage.ENGLISH -> "Invalid JSON"
+        AppLanguage.ARABIC -> "JSON غير صالح"
+        AppLanguage.PORTUGUESE -> "JSON inválido"
+        AppLanguage.SPANISH -> "JSON no válido"
+        AppLanguage.FRENCH -> "JSON invalide"
+        AppLanguage.GERMAN -> "Ungültiges JSON"
+        AppLanguage.RUSSIAN -> "Некорректный JSON"
+        AppLanguage.JAPANESE -> "JSON が無効です"
+        AppLanguage.KOREAN -> "잘못된 JSON"
+    }
+
+    val clonePresetDelete: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "حذف القالب"
+        AppLanguage.ENGLISH -> "Delete preset"
+        AppLanguage.ARABIC -> "حذف القالب"
+        AppLanguage.PORTUGUESE -> "Excluir predefinição"
+        AppLanguage.SPANISH -> "Eliminar plantilla"
+        AppLanguage.FRENCH -> "Supprimer le modèle"
+        AppLanguage.GERMAN -> "Vorlage löschen"
+        AppLanguage.RUSSIAN -> "Удалить шаблон"
+        AppLanguage.JAPANESE -> "プリセットを削除"
+        AppLanguage.KOREAN -> "프리셋 삭제"
+    }
+
     val cloneRuntimeLaunchFailedTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "此副本无法启动原应用"
         AppLanguage.ENGLISH -> "This copy could not start the original app"

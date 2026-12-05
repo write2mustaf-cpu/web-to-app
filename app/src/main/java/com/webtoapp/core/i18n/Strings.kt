@@ -4402,6 +4402,14 @@ object Strings {
     val cloneSourceOutputNameHint: String get() = StringsE.cloneSourceOutputNameHint
     val cloneSourceNone: String get() = StringsE.cloneSourceNone
     val cloneSourceRisky: String get() = StringsE.cloneSourceRisky
+    val clonePresetTitle: String get() = StringsE.clonePresetTitle
+    val clonePresetNameHint: String get() = StringsE.clonePresetNameHint
+    val clonePresetEmpty: String get() = StringsE.clonePresetEmpty
+    val clonePresetExport: String get() = StringsE.clonePresetExport
+    val clonePresetImport: String get() = StringsE.clonePresetImport
+    val clonePresetImported: String get() = StringsE.clonePresetImported
+    val clonePresetInvalid: String get() = StringsE.clonePresetInvalid
+    val clonePresetDelete: String get() = StringsE.clonePresetDelete
     val cloneAdButtonStyle: String get() = StringsE.cloneAdButtonStyle
     val cloneRuntimeNeverShowAgain: String get() = StringsE.cloneRuntimeNeverShowAgain
     val cloneRuntimeCloseCountdown: String get() = StringsE.cloneRuntimeCloseCountdown

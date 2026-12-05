@@ -99,6 +99,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.heightIn
+import com.webtoapp.core.appmodifier.ClonePreset
+import com.webtoapp.core.appmodifier.ClonePresetStore
 import com.webtoapp.core.appmodifier.CloneSourceAnalysis
 import com.webtoapp.core.appmodifier.CloneSourceAnalyzer
 import com.webtoapp.ui.design.WtaAlertDialog
@@ -615,6 +617,14 @@ private fun AppModifyContent(
     }
 
     var sourceAnalysis by remember { mutableStateOf<CloneSourceAnalysis?>(null) }
+    var presets by remember { mutableStateOf<List<ClonePreset>>(emptyList()) }
+    var showPresetNameDialog by remember { mutableStateOf(false) }
+    var presetNameDraft by remember { mutableStateOf("") }
+    var presetMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        presets = withContext(Dispatchers.IO) { ClonePresetStore.load(context) }
+    }
     var showPermissionSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(app.packageName) {
@@ -751,6 +761,95 @@ private fun AppModifyContent(
                 },
                 onManagePermissions = { showPermissionSheet = true }
             )
+
+            ClonePresetCard(
+                presets = presets,
+                message = presetMessage,
+                onSave = {
+                    presetNameDraft = editState.newAppName.ifBlank { app.appName }
+                    showPresetNameDialog = true
+                },
+                onApply = { preset ->
+                    editState = AppModifierEditState.fromSnapshot(app, preset.settings).copy(
+                        removedPermissions = preset.removedPermissions,
+                        outputFileName = preset.outputFileName.orEmpty()
+                    )
+                    presetMessage = preset.name
+                },
+                onDelete = { preset ->
+                    presets = ClonePresetStore.remove(context, preset.id)
+                },
+                onExport = {
+                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                    clipboard?.setPrimaryClip(
+                        ClipData.newPlainText("clone-presets", ClonePresetStore.encode(presets))
+                    )
+                    presetMessage = Strings.clonePresetExport
+                },
+                onImport = {
+                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                    val raw = clipboard?.primaryClip
+                        ?.takeIf { it.itemCount > 0 }
+                        ?.getItemAt(0)
+                        ?.coerceToText(context)
+                        ?.toString()
+                    val imported = ClonePresetStore.decode(raw)
+                    if (imported.isEmpty()) {
+                        presetMessage = Strings.clonePresetInvalid
+                    } else {
+                        presets = ClonePresetStore.mergeImport(presets, imported)
+                        ClonePresetStore.save(context, presets)
+                        presetMessage = "${Strings.clonePresetImported} ${imported.size}"
+                    }
+                }
+            )
+
+            if (showPresetNameDialog) {
+                WtaAlertDialog(
+                    onDismissRequest = { showPresetNameDialog = false },
+                    title = Strings.clonePresetSave,
+                    confirmButton = {
+                        WtaButton(
+                            text = Strings.done,
+                            onClick = {
+                                val name = presetNameDraft.trim()
+                                showPresetNameDialog = false
+                                if (name.isNotEmpty()) {
+                                    presets = ClonePresetStore.add(
+                                        context,
+                                        ClonePreset(
+                                            name = name,
+                                            settings = editState.toSnapshot(),
+                                            removedPermissions = editState.removedPermissions,
+                                            outputFileName = editState.outputFileName.trim().takeIf { it.isNotBlank() }
+                                        )
+                                    )
+                                    presetMessage = name
+                                }
+                            },
+                            variant = WtaButtonVariant.Primary,
+                            size = WtaButtonSize.Small
+                        )
+                    },
+                    dismissButton = {
+                        WtaButton(
+                            text = Strings.cancel,
+                            onClick = { showPresetNameDialog = false },
+                            variant = WtaButtonVariant.Text,
+                            size = WtaButtonSize.Small
+                        )
+                    },
+                    content = {
+                        WtaTextField(
+                            value = presetNameDraft,
+                            onValueChange = { presetNameDraft = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = Strings.clonePresetNameHint,
+                            singleLine = true
+                        )
+                    }
+                )
+            }
 
             val analysis = sourceAnalysis
             if (showPermissionSheet && analysis != null) {
@@ -1426,4 +1525,94 @@ private fun ClonePermissionDialog(
             }
         }
     )
+}
+
+
+@Composable
+private fun ClonePresetCard(
+    presets: List<ClonePreset>,
+    message: String?,
+    onSave: () -> Unit,
+    onApply: (ClonePreset) -> Unit,
+    onDelete: (ClonePreset) -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit
+) {
+    WtaCard(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = Strings.clonePresetTitle,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        if (presets.isEmpty()) {
+            Text(
+                text = Strings.clonePresetEmpty,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            LazyColumn(modifier = Modifier.heightIn(max = 200.dp)) {
+                items(presets) { preset ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onApply(preset) }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = preset.name,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = preset.settings.packageName.ifBlank { preset.settings.appName },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = Strings.clonePresetDelete,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier
+                                .clickable { onDelete(preset) }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+        }
+        if (message != null) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = message,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WtaButton(
+                text = Strings.clonePresetSave,
+                onClick = onSave,
+                variant = WtaButtonVariant.Outlined,
+                size = WtaButtonSize.Small
+            )
+            WtaButton(
+                text = Strings.clonePresetExport,
+                onClick = onExport,
+                variant = WtaButtonVariant.Text,
+                size = WtaButtonSize.Small
+            )
+            WtaButton(
+                text = Strings.clonePresetImport,
+                onClick = onImport,
+                variant = WtaButtonVariant.Text,
+                size = WtaButtonSize.Small
+            )
+        }
+    }
 }
