@@ -18,7 +18,9 @@ import android.os.Looper;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.util.TypedValue;
+import android.view.GestureDetector;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -130,6 +132,7 @@ final class CloneAdRenderer {
                 if (closed[0]) return;
                 closed[0] = true;
                 handler.removeCallbacksAndMessages(null);
+                runEventChains(activity, ad, prefs, labels, null, CloneAd.EVENT_ON_CLOSE);
                 if (ad.schedule.allowNeverShowAgain && neverShow.isChecked()) {
                     prefs.markAdNeverShow(ad.id);
                 }
@@ -197,13 +200,16 @@ final class CloneAdRenderer {
             buttonRow.addView(closeButton, weighted(activity, 0));
         } else {
             for (final CloneAd.Button button : ad.buttons) {
+                if (CloneAd.EVENT_ON_SHOW.equals(button.event) || CloneAd.EVENT_ON_CLOSE.equals(button.event)) {
+                    continue;
+                }
                 Button view = new Button(activity);
                 view.setAllCaps(false);
                 view.setText(button.icon.isEmpty() ? button.label : button.icon + "  " + button.label);
                 applyButtonStyle(activity, view, button.style, accent, onSurface, onSurfaceMuted);
-                view.setOnClickListener(new View.OnClickListener() {
+                final Runnable activate = new Runnable() {
                     @Override
-                    public void onClick(View v) {
+                    public void run() {
                         if (!button.steps.isEmpty()) {
                             CloneAdActions.Session chain = new CloneAdActions.Session(
                                     activity, ad, prefs, labels, chainHost);
@@ -213,10 +219,53 @@ final class CloneAdRenderer {
                         boolean handled = runAction(activity, button.action, button.value);
                         if (handled) close.run();
                     }
-                });
+                };
+                if (CloneAd.EVENT_LONG_CLICK.equals(button.event)) {
+                    view.setOnLongClickListener(new View.OnLongClickListener() {
+                        @Override
+                        public boolean onLongClick(View v) {
+                            activate.run();
+                            return true;
+                        }
+                    });
+                } else if (CloneAd.EVENT_DOUBLE_CLICK.equals(button.event)) {
+                    final GestureDetector detector = new GestureDetector(activity,
+                            new GestureDetector.SimpleOnGestureListener() {
+                                @Override
+                                public boolean onDoubleTap(MotionEvent e) {
+                                    activate.run();
+                                    return true;
+                                }
+
+                                @Override
+                                public boolean onDown(MotionEvent e) {
+                                    return true;
+                                }
+                            });
+                    view.setOnTouchListener(new View.OnTouchListener() {
+                        @Override
+                        public boolean onTouch(View v, MotionEvent event) {
+                            return detector.onTouchEvent(event);
+                        }
+                    });
+                } else {
+                    view.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            activate.run();
+                        }
+                    });
+                }
                 buttonRow.addView(view, weighted(activity, buttonRow.getChildCount()));
             }
         }
+
+        card.post(new Runnable() {
+            @Override
+            public void run() {
+                runEventChains(activity, ad, prefs, labels, chainHost, CloneAd.EVENT_ON_SHOW);
+            }
+        });
 
         if (ad.appearance.showCloseButton && !ad.buttons.isEmpty()) {
             TextView dismiss = new TextView(activity);
@@ -858,5 +907,42 @@ final class CloneAdRenderer {
     static int dp(Context context, int value) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
                 context.getResources().getDisplayMetrics());
+    }
+
+    private static final CloneAdActions.Host NO_OP_HOST = new CloneAdActions.Host() {
+        @Override
+        public void closeAd() {
+        }
+
+        @Override
+        public void continueToApp() {
+        }
+
+        @Override
+        public void showLinks(boolean visible) {
+        }
+
+        @Override
+        public boolean validateActivation(String code) {
+            return false;
+        }
+
+        @Override
+        public void onChainResult(String result) {
+        }
+    };
+
+    private static void runEventChains(Activity activity, CloneAd ad, ClonePrefs prefs,
+                                       CloneConfig.Labels labels, CloneAdActions.Host host,
+                                       String event) {
+        for (CloneAd.Button button : ad.buttons) {
+            if (!event.equals(button.event) || button.steps.isEmpty()) continue;
+            try {
+                CloneAdActions.run(new CloneAdActions.Session(activity, ad, prefs, labels,
+                        host != null ? host : NO_OP_HOST), button.steps);
+            } catch (Throwable error) {
+                CloneLog.record(activity, "ad-event:" + event, error);
+            }
+        }
     }
 }

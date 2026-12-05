@@ -165,6 +165,12 @@ final class CloneAd {
         }
     }
 
+    static final String EVENT_CLICK = "CLICK";
+    static final String EVENT_LONG_CLICK = "LONG_CLICK";
+    static final String EVENT_DOUBLE_CLICK = "DOUBLE_CLICK";
+    static final String EVENT_ON_SHOW = "ON_SHOW";
+    static final String EVENT_ON_CLOSE = "ON_CLOSE";
+
     static final class Button {
         final String label;
         final String action;
@@ -172,15 +178,17 @@ final class CloneAd {
         final String style;
         final String icon;
         final List<CloneAdStep> steps;
+        final String event;
 
         Button(String label, String action, String value, String style, String icon,
-               List<CloneAdStep> steps) {
+               List<CloneAdStep> steps, String event) {
             this.label = label;
             this.action = action;
             this.value = value;
             this.style = style;
             this.icon = icon;
             this.steps = steps;
+            this.event = event == null || event.isEmpty() ? EVENT_CLICK : event;
         }
 
         static List<Button> parseList(JSONArray array) {
@@ -197,7 +205,8 @@ final class CloneAd {
                         optString(item, "value", ""),
                         optString(item, "style", "PRIMARY"),
                         optString(item, "icon", ""),
-                        CloneAdStep.parseList(item.optJSONArray("steps"))
+                        CloneAdStep.parseList(item.optJSONArray("steps")),
+                        optString(item, "event", EVENT_CLICK)
                 ));
             }
             return result;

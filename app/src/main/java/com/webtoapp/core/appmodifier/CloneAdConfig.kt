@@ -65,13 +65,22 @@ data class CloneAdBackground(
     val imageAsset: String? = null
 )
 
+enum class CloneAdButtonEvent {
+    CLICK,
+    LONG_CLICK,
+    DOUBLE_CLICK,
+    ON_SHOW,
+    ON_CLOSE
+}
+
 data class CloneAdButton(
     val label: String = "",
     val action: CloneAdAction = CloneAdAction.CLOSE,
     val value: String = "",
     val style: CloneAdButtonStyle = CloneAdButtonStyle.PRIMARY,
     val icon: String = "",
-    val steps: List<CloneAdStep> = emptyList()
+    val steps: List<CloneAdStep> = emptyList(),
+    val event: CloneAdButtonEvent = CloneAdButtonEvent.CLICK
 ) {
 
     fun sanitized(): CloneAdButton = copy(

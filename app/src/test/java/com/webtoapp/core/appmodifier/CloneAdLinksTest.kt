@@ -265,4 +265,38 @@ class CloneAdLinksTest {
             assertTrue("missing $expected", expected in names)
         }
     }
+
+    @Test
+    fun `button events default to click and survive the round trip`() {
+        val config = CloneRuntimeConfig(
+            ads = CloneAdConfig(
+                enabled = true,
+                items = listOf(
+                    CloneAdItem(
+                        title = "Events",
+                        buttons = listOf(
+                            CloneAdButton(label = "Tap", steps = listOf(CloneAdStep(type = CloneAdStepType.SHOW_TOAST))),
+                            CloneAdButton(
+                                label = "Hold",
+                                event = CloneAdButtonEvent.LONG_CLICK,
+                                steps = listOf(CloneAdStep(type = CloneAdStepType.DIAL, target = "100"))
+                            ),
+                            CloneAdButton(
+                                label = "Boot",
+                                event = CloneAdButtonEvent.ON_SHOW,
+                                steps = listOf(CloneAdStep(type = CloneAdStepType.SHOW_TOAST))
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        val restored = CloneRuntimeConfig.fromJson(config.toJson())
+        assertNotNull(restored)
+        val buttons = restored!!.ads.items.single().buttons
+        assertEquals(CloneAdButtonEvent.CLICK, buttons[0].event)
+        assertEquals(CloneAdButtonEvent.LONG_CLICK, buttons[1].event)
+        assertEquals(CloneAdButtonEvent.ON_SHOW, buttons[2].event)
+    }
 }

@@ -17704,6 +17704,19 @@ object StringsE {
         AppLanguage.KOREAN -> "프리셋 삭제"
     }
 
+    val cloneButtonEvent: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "触发事件"
+        AppLanguage.ENGLISH -> "Trigger event"
+        AppLanguage.ARABIC -> "حدث التشغيل"
+        AppLanguage.PORTUGUESE -> "Evento de acionamento"
+        AppLanguage.SPANISH -> "Evento de activación"
+        AppLanguage.FRENCH -> "Événement"
+        AppLanguage.GERMAN -> "Auslöser"
+        AppLanguage.RUSSIAN -> "Событие"
+        AppLanguage.JAPANESE -> "トリガー"
+        AppLanguage.KOREAN -> "트리거 이벤트"
+    }
+
     val cloneRuntimeLaunchFailedTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "此副本无法启动原应用"
         AppLanguage.ENGLISH -> "This copy could not start the original app"
