@@ -4,6 +4,7 @@ import android.graphics.drawable.Drawable
 import com.webtoapp.core.activation.ActivationCode
 import com.webtoapp.data.model.ActivationDialogConfig
 import com.webtoapp.data.model.Announcement
+import com.webtoapp.data.model.RemoteActivationConfig
 import com.webtoapp.data.model.SplashConfig
 
 data class InstalledAppInfo(
@@ -45,19 +46,27 @@ data class AppModifyConfig(
     val activationCodes: List<ActivationCode> = emptyList(),
     val activationRequireEveryTime: Boolean = false,
     val activationDialogConfig: ActivationDialogConfig = ActivationDialogConfig(),
-    val activationRemoteConfig: com.webtoapp.data.model.RemoteActivationConfig = com.webtoapp.data.model.RemoteActivationConfig(),
+    val activationRemoteConfig: RemoteActivationConfig = RemoteActivationConfig(),
 
     val announcementEnabled: Boolean = false,
-    val announcement: Announcement = Announcement()
+    val announcement: Announcement = Announcement(),
+
+    val ads: CloneAdConfig = CloneAdConfig()
 )
 
 sealed class AppModifyResult {
 
-    data object ShortcutSuccess : AppModifyResult()
+    data class CloneSuccess(
+        val apkPath: String,
+        val installerLaunched: Boolean,
+        val strategy: CloneStrategy = CloneStrategy.IDENTITY_ONLY,
+        val report: CloneBuildReport = CloneBuildReport()
+    ) : AppModifyResult()
 
-    data class CloneSuccess(val apkPath: String, val installerLaunched: Boolean) : AppModifyResult()
-
-    data class Error(val message: String) : AppModifyResult()
+    data class Error(
+        val message: String,
+        val report: CloneBuildReport = CloneBuildReport()
+    ) : AppModifyResult()
 }
 
 enum class AppFilterType {

@@ -281,11 +281,14 @@ tasks.register<Copy>("syncCloneHostDex") {
     group = "build"
     dependsOn(":clone-host:assembleRelease")
 
-    enabled = false
+    enabled = !project.hasProperty("skipCloneHostDex")
 
     val dexOutputDir = layout.projectDirectory.dir("src/main/assets/clone_host").asFile
+    val cloneDexFile = dexOutputDir.resolve("clone_host.dex")
     val intermediateDir = layout.buildDirectory.dir("intermediates/clone-host-extract")
     val sdkDir = androidSdkDir
+
+    outputs.file(cloneDexFile)
 
     doFirst {
         intermediateDir.get().asFile.mkdirs()
@@ -335,6 +338,17 @@ tasks.register<Copy>("syncCloneHostDex") {
         val output = process.inputStream.bufferedReader().readText()
         if (process.waitFor() != 0) {
             throw GradleException("d8 failed to dex clone-host: $output")
+        }
+
+        val produced = dexOutputDir.resolve("classes.dex")
+        if (!produced.isFile || produced.length() == 0L) {
+            throw GradleException("d8 produced no classes.dex for clone-host")
+        }
+        if (cloneDexFile.exists() && !cloneDexFile.delete()) {
+            throw GradleException("failed to replace ${cloneDexFile.absolutePath}")
+        }
+        if (!produced.renameTo(cloneDexFile)) {
+            throw GradleException("failed to rename ${produced.absolutePath} to ${cloneDexFile.absolutePath}")
         }
     }
 }

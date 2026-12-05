@@ -2,7 +2,6 @@ package com.webtoapp.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.webtoapp.ui.components.SettingsSwitch
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -12,7 +11,6 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -24,8 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Announcement
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.*
@@ -39,22 +35,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
-import com.webtoapp.R
 import com.webtoapp.core.host.HostRuntimePrefs
 import coil.ImageLoader
 import coil.compose.AsyncImage
-import coil.decode.VideoFrameDecoder
 import coil.request.ImageRequest
 import com.webtoapp.core.apkbuilder.ApkBuilder
-import com.webtoapp.core.apkbuilder.ExportRuntimeEnsure
 import com.webtoapp.core.apkbuilder.BuildResult
 import com.webtoapp.core.i18n.Strings
 import com.webtoapp.ui.components.AppIconImage
@@ -62,13 +52,11 @@ import com.webtoapp.core.logging.AppLogger
 import com.webtoapp.data.dao.WebAppSummary
 import com.webtoapp.data.model.AppCategory
 import com.webtoapp.data.model.AppType
-import com.webtoapp.data.model.withRuntimePermissionsSyncedFromFeatures
 import com.webtoapp.data.model.WebApp
 import com.webtoapp.ui.components.CategoryEditorDialog
 import com.webtoapp.ui.components.CategoryTabRow
 import com.webtoapp.ui.components.DataBackupDialog
 import com.webtoapp.ui.components.EnhancedElevatedCard
-import com.webtoapp.ui.components.PremiumTextField
 import com.webtoapp.ui.components.LanguageSelectorButton
 import com.webtoapp.ui.components.MoveToCategoryDialog
 import com.webtoapp.ui.design.WtaAlertDialog
@@ -79,19 +67,14 @@ import com.webtoapp.ui.design.WtaIconPlate
 import com.webtoapp.ui.design.WtaCard
 import com.webtoapp.ui.design.WtaCardTone
 import com.webtoapp.ui.design.WtaMorphingShape
-import com.webtoapp.ui.design.WtaPolygonShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import com.webtoapp.ui.design.WtaScreen
 import com.webtoapp.ui.design.WtaRadius
 import com.webtoapp.ui.design.WtaSpacing
 import com.webtoapp.ui.design.rememberHapticClick
-import com.webtoapp.ui.design.wtaPressScale
 import androidx.compose.ui.text.style.TextAlign
-import com.webtoapp.ui.theme.LocalAnimationSettings
-import com.webtoapp.ui.theme.AppColors
 import com.webtoapp.ui.theme.ThemeManager
-import com.webtoapp.ui.theme.LocalAppTheme
 import com.webtoapp.ui.viewmodel.MainViewModel
 import com.webtoapp.ui.viewmodel.UiState
 import kotlinx.coroutines.Dispatchers
@@ -101,22 +84,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.*
-import androidx.compose.ui.graphics.Color
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.foundation.Canvas
-import androidx.compose.ui.graphics.Path
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -362,7 +331,7 @@ fun HomeScreen(
                             DropdownMenuItem(
                                 text = { Text(Strings.menuAppModifier) },
                                 onClick = { showMoreMenu = false; onOpenAppModifier() },
-                                leadingIcon = { MoreMenuIcon(Icons.Rounded.AppShortcut, 0) }
+                                leadingIcon = { MoreMenuIcon(Icons.Rounded.Tune, 0) }
                             )
                             if (advancedFeatures) {
                                 DropdownMenuItem(
@@ -527,7 +496,6 @@ fun HomeScreen(
                 } else {
 
                     val listContext = LocalContext.current
-                    val sharedExporter = remember { com.webtoapp.core.export.AppExporter(listContext) }
                     val sharedApkBuilder = remember { lazy { ApkBuilder(listContext) } }
                     val sharedScope = rememberCoroutineScope()
 
@@ -645,28 +613,6 @@ fun HomeScreen(
                         onDelete = {
                             selectedApp = app
                             showDeleteDialog = true
-                        },
-                        onCreateShortcut = {
-                            scope.launch {
-                                val fullApp = viewModel.getWebApp(app.id) ?: return@launch
-                                when (val result = sharedExporter.createShortcut(fullApp)) {
-                                    is com.webtoapp.core.export.ShortcutResult.Success -> {
-                                        snackbarHostState.showSnackbar(Strings.shortcutCreatedSuccess)
-                                    }
-                                    is com.webtoapp.core.export.ShortcutResult.Pending -> {
-                                        snackbarHostState.showSnackbar(result.message)
-                                    }
-                                    is com.webtoapp.core.export.ShortcutResult.PermissionRequired -> {
-                                        snackbarHostState.showSnackbar(
-                                            message = result.message,
-                                            duration = SnackbarDuration.Long
-                                        )
-                                    }
-                                    is com.webtoapp.core.export.ShortcutResult.Error -> {
-                                        snackbarHostState.showSnackbar(result.message)
-                                    }
-                                }
-                            }
                         },
                         onExport = {
                             scope.launch {
@@ -1029,7 +975,6 @@ fun HomeScreen(
                             onEdit = actions.onEdit,
                             onEditCore = actions.onEditCore,
                             onDelete = actions.onDelete,
-                            onCreateShortcut = actions.onCreateShortcut,
                             onExport = actions.onExport,
                             onBuildApk = actions.onBuildApk,
                             onShareApk = actions.onShareApk,
@@ -1261,7 +1206,6 @@ fun AppCard(
     onEdit: () -> Unit,
     onEditCore: () -> Unit = {},
     onDelete: () -> Unit,
-    onCreateShortcut: () -> Unit = {},
     onExport: () -> Unit = {},
     onBuildApk: () -> Unit = {},
     onShareApk: () -> Unit = {},
@@ -1439,7 +1383,6 @@ fun AppCard(
                         onEdit = onEdit,
                         onEditCore = onEditCore,
                         onDelete = onDelete,
-                        onCreateShortcut = onCreateShortcut,
                         onExport = onExport,
                         onBuildApk = onBuildApk,
                         onShareApk = onShareApk,
@@ -1457,7 +1400,6 @@ class HomeAppActions(
     val onEdit: () -> Unit,
     val onEditCore: () -> Unit,
     val onDelete: () -> Unit,
-    val onCreateShortcut: () -> Unit,
     val onExport: () -> Unit,
     val onBuildApk: () -> Unit,
     val onShareApk: () -> Unit,
@@ -1508,14 +1450,6 @@ fun AppCardActionsMenu(
             )
         }
         HorizontalDivider()
-        com.webtoapp.ui.design.WtaDropdownMenuItem(
-            text = Strings.btnShortcut,
-            leadingIcon = Icons.Outlined.AppShortcut,
-            onClick = {
-                onDismiss()
-                actions.onCreateShortcut()
-            }
-        )
         com.webtoapp.ui.design.WtaDropdownMenuItem(
             text = Strings.buildDialogTitle,
             leadingIcon = Icons.Outlined.InstallMobile,
@@ -1775,7 +1709,7 @@ private fun HomeEmptyState(modifier: Modifier = Modifier) {
                 modifier = Modifier.size(164.dp)
             )
             Icon(
-                imageVector = Icons.Outlined.AppShortcut,
+                imageVector = Icons.Outlined.Apps,
                 contentDescription = null,
                 modifier = Modifier.size(56.dp),
                 tint = colors.onSecondaryContainer

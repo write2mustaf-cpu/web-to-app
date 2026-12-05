@@ -43,7 +43,9 @@ class CloneIdentityRewriteTest {
             AppModifyConfig(originalApp = app, newAppName = "Split copy")
         ) { value, _ -> progress += value }
 
-        assertThat(result).isEqualTo(AppModifyResult.Error(Strings.appModifierSplitApkUnsupported))
+        val error = result as AppModifyResult.Error
+        assertThat(error.message).isEqualTo(Strings.appModifierSplitApkUnsupported)
+        assertThat(error.report.toText()).contains(Strings.appModifierSplitApkUnsupported)
         assertThat(progress).isEmpty()
     }
 
@@ -146,18 +148,17 @@ class CloneIdentityRewriteTest {
             String::class.java, String::class.java,
             String::class.java, String::class.java,
             android.graphics.Bitmap::class.java,
-            ByteArray::class.java, String::class.java, String::class.java, String::class.java,
-            Boolean::class.javaPrimitiveType,
-            kotlin.jvm.functions.Function1::class.java
+            ByteArray::class.java,
+            CloneRuntimeConfig::class.java,
+            List::class.java,
+            Boolean::class.javaPrimitiveType
         )
         method.isAccessible = true
         method.invoke(
             cloner, source, output,
             "com.orig.app", "com.clone.app",
             "Orig", "Clone",
-            null, null, null, null, "IMAGE",
-            false,
-            { _: Int -> } as Function1<Int, Unit>
+            null, null, null, emptyList<CloneMediaEntry>(), false
         )
 
         val names = ZipFile(output).use { zip -> zip.entries().toList().map { it.name } }

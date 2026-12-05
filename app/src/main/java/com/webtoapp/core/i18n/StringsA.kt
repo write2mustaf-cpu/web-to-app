@@ -1,8 +1,6 @@
 package com.webtoapp.core.i18n
 
-import android.content.Context
 import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalContext
 
 object StringsA {
 
@@ -3854,18 +3852,6 @@ object StringsA {
         AppLanguage.KOREAN -> "공통 구성 편집"
     }
 
-    val btnShortcut: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "创建快捷方式"
-        AppLanguage.ENGLISH -> "Create Shortcut"
-        AppLanguage.ARABIC -> "إنشاء اختصار"
-        AppLanguage.PORTUGUESE -> "Criar Atalho"
-        AppLanguage.SPANISH -> "Crear Acceso Directo"
-        AppLanguage.FRENCH -> "Créer un raccourci"
-        AppLanguage.GERMAN -> "Verknüpfung erstellen"
-        AppLanguage.RUSSIAN -> "Создать ярлык"
-        AppLanguage.JAPANESE -> "ショートカットを作成"
-        AppLanguage.KOREAN -> "바로가기 만들기"
-    }
 
     val btnConfirm: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "确认"
@@ -9142,18 +9128,6 @@ object StringsA {
         AppLanguage.KOREAN -> "원본 아이콘 사용"
     }
 
-    val shortcutCreated: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "快捷方式创建成功"
-        AppLanguage.ENGLISH -> "Shortcut created successfully"
-        AppLanguage.ARABIC -> "تم إنشاء الاختصار بنجاح"
-        AppLanguage.PORTUGUESE -> "Atalho criado com sucesso"
-        AppLanguage.SPANISH -> "Acceso directo creado con éxito"
-        AppLanguage.FRENCH -> "Raccourci créé avec succès"
-        AppLanguage.GERMAN -> "Verknüpfung erfolgreich erstellt"
-        AppLanguage.RUSSIAN -> "Ярлык успешно создан"
-        AppLanguage.JAPANESE -> "ショートカットを作成しました"
-        AppLanguage.KOREAN -> "바로가기가 생성되었습니다"
-    }
 
     val cloneSuccess: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "克隆成功，请确认安装"
@@ -12402,16 +12376,16 @@ object StringsA {
     }
 
     val cloneInstallWarning: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "克隆安装仅适用于无签名校验的应用，兼容性较差。建议优先使用「快捷方式」功能。"
-        AppLanguage.ENGLISH -> "Clone install only works for apps without signature verification, with limited compatibility. It's recommended to use 'Shortcut' feature instead."
-        AppLanguage.ARABIC -> "التثبيت المستنسخ يعمل فقط للتطبيقات بدون التحقق من التوقيع، مع توافق محدود. يُنصح باستخدام ميزة 'الاختصار' بدلاً من ذلك."
-        AppLanguage.PORTUGUESE -> "A instalação de clone só funciona para apps sem verificação de assinatura, com compatibilidade limitada. Recomenda-se usar o recurso 'Atalho'."
-        AppLanguage.SPANISH -> "La instalación clonada solo funciona para aplicaciones sin verificación de firma, con compatibilidad limitada. Se recomienda usar la función 'Acceso directo'."
-        AppLanguage.FRENCH -> "L'installation clonée ne fonctionne que pour les applications sans vérification de signature, avec une compatibilité limitée. Il est recommandé d'utiliser la fonctionnalité 'Raccourci'."
-        AppLanguage.GERMAN -> "Die Klon-Installation funktioniert nur bei Apps ohne Signaturverifikation, mit eingeschränkter Kompatibilität. Es wird empfohlen, stattdessen die Funktion 'Verknüpfung' zu verwenden."
-        AppLanguage.RUSSIAN -> "Установка клона работает только для приложений без проверки подписи, с ограниченной совместимостью. Рекомендуется использовать функцию «Ярлык»."
-        AppLanguage.JAPANESE -> "クローンインストールは署名検証のないアプリのみで動作し、互換性が限定的です。代わりに「ショートカット」機能の使用をお勧めします。"
-        AppLanguage.KOREAN -> "클론 설치는 서명 검증이 없는 앱에서만 작동하며 호환성이 제한적입니다. 대신 '바로가기' 기능을 사용하는 것을 권장합니다."
+        AppLanguage.CHINESE -> "副本会用 WebToApp 的密钥重新签名。带签名校验或拆分 APK 的应用可能无法运行；失败时请查看构建日志。"
+        AppLanguage.ENGLISH -> "The copy is repackaged and re-signed with the WebToApp key. Apps with signature checks or split APKs may refuse to run; check the build log if it fails."
+        AppLanguage.ARABIC -> "تُعاد تعبئة النسخة وتُوقّع بمفتاح WebToApp. قد ترفض التطبيقات التي تتحقق من التوقيع أو تستخدم APK مجزأ التشغيل؛ راجع سجل البناء عند الفشل."
+        AppLanguage.PORTUGUESE -> "A cópia é reempacotada e reassinada com a chave do WebToApp. Apps com verificação de assinatura ou APK dividido podem não abrir; veja o registro de build."
+        AppLanguage.SPANISH -> "La copia se reempaqueta y se vuelve a firmar con la clave de WebToApp. Las apps con verificación de firma o APK dividido pueden no abrir; revisa el registro."
+        AppLanguage.FRENCH -> "La copie est reconditionnée et re-signée avec la clé WebToApp. Les apps avec vérification de signature ou APK fractionné peuvent refuser de démarrer ; consultez le journal."
+        AppLanguage.GERMAN -> "Die Kopie wird neu gepackt und mit dem WebToApp-Schlüssel signiert. Apps mit Signaturprüfung oder Split-APK starten ggf. nicht; siehe Build-Protokoll."
+        AppLanguage.RUSSIAN -> "Копия перепаковывается и подписывается ключом WebToApp. Приложения с проверкой подписи или split-APK могут не запуститься; смотрите журнал сборки."
+        AppLanguage.JAPANESE -> "コピーは WebToApp の鍵で再署名されます。署名検証や分割 APK のあるアプリは起動しない場合があります。失敗時はビルドログを確認してください。"
+        AppLanguage.KOREAN -> "사본은 WebToApp 키로 다시 서명됩니다. 서명 검증이나 분할 APK가 있는 앱은 실행되지 않을 수 있습니다. 실패 시 빌드 로그를 확인하세요."
     }
 
     val iconLibrary: String get() = when (Strings.lang) {
@@ -13428,18 +13402,6 @@ object StringsA {
         AppLanguage.KOREAN -> "한 번 더 누르면 종료됩니다"
     }
 
-    val shortcutCreatedSuccess: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "快捷方式创建成功"
-        AppLanguage.ENGLISH -> "Shortcut created successfully"
-        AppLanguage.ARABIC -> "تم إنشاء الاختصار بنجاح"
-        AppLanguage.PORTUGUESE -> "Atalho criado com sucesso"
-        AppLanguage.SPANISH -> "Acceso directo creado con éxito"
-        AppLanguage.FRENCH -> "Raccourci créé avec succès"
-        AppLanguage.GERMAN -> "Verknüpfung erfolgreich erstellt"
-        AppLanguage.RUSSIAN -> "Ярлык успешно создан"
-        AppLanguage.JAPANESE -> "ショートカットを作成しました"
-        AppLanguage.KOREAN -> "바로가기 생성 성공"
-    }
 
     val preparing: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "准备中..."

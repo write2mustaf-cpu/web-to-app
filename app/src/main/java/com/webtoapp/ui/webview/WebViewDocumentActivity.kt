@@ -19,17 +19,17 @@ open class WebViewDocumentActivity : WebViewActivity() {
         }
     }
 
-    internal var launchedFromShortcut: Boolean = false
+    internal var launchedInSeparateTask: Boolean = false
         private set
 
     private val closeDocuments = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (!launchedFromShortcut && !isFinishing) finishAndRemoveTask()
+            if (!launchedInSeparateTask && !isFinishing) finishAndRemoveTask()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        launchedFromShortcut = intent.getBooleanExtra(EXTRA_SHORTCUT_TASK, false)
+        launchedInSeparateTask = intent.getBooleanExtra(EXTRA_SEPARATE_TASK, false)
         super.onCreate(savedInstanceState)
         ContextCompat.registerReceiver(this, closeDocuments, IntentFilter(CLOSE_DOCUMENTS), ContextCompat.RECEIVER_NOT_EXPORTED)
     }

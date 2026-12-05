@@ -1,350 +1,272 @@
 package com.webtoapp.ui.screens
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.outlined.Android
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
-import com.webtoapp.core.apkbuilder.ApkInstaller
 import com.webtoapp.core.appmodifier.AppCloner
 import com.webtoapp.core.appmodifier.AppFilterType
 import com.webtoapp.core.appmodifier.AppListProvider
 import com.webtoapp.core.appmodifier.AppModifyResult
-import com.webtoapp.core.appmodifier.CloneConfigBuilder
+import com.webtoapp.core.appmodifier.CloneBuildStep
+import com.webtoapp.core.appmodifier.CloneCompatWarning
+import com.webtoapp.core.appmodifier.CloneCompatibility
+import com.webtoapp.core.appmodifier.CloneCompatibilityPlan
 import com.webtoapp.core.appmodifier.ClonePackageNames
+import com.webtoapp.core.appmodifier.CloneSettingsStore
+import com.webtoapp.core.appmodifier.CloneStepStatus
 import com.webtoapp.core.appmodifier.InstalledAppInfo
+import com.webtoapp.core.apkbuilder.ApkInstaller
 import com.webtoapp.core.i18n.Strings
+import com.webtoapp.core.logging.AppLogger
 import com.webtoapp.data.model.SplashType
+import com.webtoapp.util.SplashStorage
+import com.webtoapp.ui.animation.CardCollapseTransition
+import com.webtoapp.ui.animation.CardExpandTransition
 import com.webtoapp.ui.components.ActivationCodeCard
-import com.webtoapp.ui.components.AppNameTextFieldSimple
-import com.webtoapp.ui.components.IconPickerWithLibrary
 import com.webtoapp.ui.design.WtaAlertDialog
 import com.webtoapp.ui.design.WtaButton
 import com.webtoapp.ui.design.WtaButtonSize
 import com.webtoapp.ui.design.WtaButtonVariant
 import com.webtoapp.ui.design.WtaCard
 import com.webtoapp.ui.design.WtaCardTone
-import com.webtoapp.ui.design.WtaChip
-import com.webtoapp.ui.design.WtaColors
-import com.webtoapp.ui.design.WtaEmptyState
-import com.webtoapp.ui.design.WtaExpandIn
-import com.webtoapp.ui.design.WtaFullEmptyState
-import com.webtoapp.ui.design.WtaLoadingIndicator
-import com.webtoapp.ui.design.WtaRadius
-import com.webtoapp.ui.design.WtaScreen
-import com.webtoapp.ui.design.WtaShrinkOut
-import com.webtoapp.ui.design.WtaStatusBanner
-import com.webtoapp.ui.design.WtaStatusTone
+import com.webtoapp.ui.design.WtaChoiceRow
+import com.webtoapp.ui.design.WtaSectionDivider
+import com.webtoapp.ui.design.WtaSettingCard
+import com.webtoapp.ui.design.WtaSpacing
 import com.webtoapp.ui.design.WtaTextField
+import com.webtoapp.ui.design.WtaToggleRow
 import com.webtoapp.ui.screens.create.WtaCreateFlowScaffold
 import com.webtoapp.ui.screens.create.WtaCreateFlowSection
-import com.webtoapp.ui.theme.LocalShowDescriptions
-import com.webtoapp.util.SplashStorage
+import com.webtoapp.ui.theme.ifDescriptionsShown
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 
-private enum class AppSortMode {
-    NAME,
-    SIZE,
-    RECENT
-}
-
-private enum class ModifyOutputMode {
-    SHORTCUT,
-    CLONE
-}
+private enum class AppSortMode { NAME, SIZE, INSTALL_TIME }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppModifierScreen(
     onBack: () -> Unit,
-    onSelectApp: (String) -> Unit
+    onModifyApp: (String) -> Unit
 ) {
     val context = LocalContext.current
-    val appListProvider = remember { AppListProvider(context) }
     val scope = rememberCoroutineScope()
 
-    var allApps by remember { mutableStateOf<List<InstalledAppInfo>>(emptyList()) }
+    var apps by remember { mutableStateOf<List<InstalledAppInfo>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
-    var loadError by remember { mutableStateOf<String?>(null) }
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-    var filterName by rememberSaveable { mutableStateOf(AppFilterType.USER.name) }
-    var sortName by rememberSaveable { mutableStateOf(AppSortMode.NAME.name) }
+    var searchQuery by remember { mutableStateOf("") }
+    var sortMode by remember { mutableStateOf(AppSortMode.NAME) }
+    var filterType by remember { mutableStateOf(AppFilterType.USER) }
 
-    val filterType = runCatching { AppFilterType.valueOf(filterName) }.getOrDefault(AppFilterType.USER)
-    val sortMode = runCatching { AppSortMode.valueOf(sortName) }.getOrDefault(AppSortMode.NAME)
-
-    suspend fun reload() {
+    fun reload() {
         isLoading = true
-        loadError = null
-        runCatching {
-            withContext(Dispatchers.IO) {
-                appListProvider.getInstalledApps(AppFilterType.ALL, "")
+        scope.launch {
+            apps = withContext(Dispatchers.IO) {
+                runCatching { AppListProvider(context).getInstalledApps(filterType, searchQuery) }
+                    .onFailure { AppLogger.e("AppModifier", "Failed to load apps", it) }
+                    .getOrDefault(emptyList())
             }
-        }.onSuccess {
-            allApps = it
-        }.onFailure {
-            loadError = it.message ?: Strings.unknownError
-            allApps = emptyList()
+            isLoading = false
         }
-        isLoading = false
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(filterType, searchQuery) {
+        delay(250)
         reload()
     }
 
-    val userCount = remember(allApps) { allApps.count { !it.isSystemApp } }
-    val systemCount = remember(allApps) { allApps.count { it.isSystemApp } }
-    val totalCount = allApps.size
-
-    val filteredApps = remember(allApps, filterType, searchQuery, sortMode) {
-        val q = searchQuery.trim()
-        allApps
-            .asSequence()
-            .filter { app ->
-                when (filterType) {
-                    AppFilterType.ALL -> true
-                    AppFilterType.USER -> !app.isSystemApp
-                    AppFilterType.SYSTEM -> app.isSystemApp
-                }
-            }
-            .filter { app ->
-                q.isEmpty() ||
-                    app.appName.contains(q, ignoreCase = true) ||
-                    app.packageName.contains(q, ignoreCase = true)
-            }
-            .sortedWith(
+    val filteredApps = remember(apps, sortMode) {
+        apps
+            .let { list ->
                 when (sortMode) {
-                    AppSortMode.NAME -> compareBy { it.appName.lowercase() }
-                    AppSortMode.SIZE -> compareByDescending { it.apkSize }
-                    AppSortMode.RECENT -> compareByDescending { it.updatedTime }
+                    AppSortMode.NAME -> list.sortedBy { it.appName.lowercase(Locale.getDefault()) }
+                    AppSortMode.SIZE -> list.sortedByDescending { it.apkSize }
+                    AppSortMode.INSTALL_TIME -> list.sortedByDescending { it.installedTime }
                 }
-            )
-            .toList()
+            }
     }
 
-    WtaScreen(
-        title = Strings.appIconModifier,
-        subtitle = Strings.appModifierSubtitle,
-        onBack = onBack,
-        actions = {
-            IconButton(
-                onClick = { scope.launch { reload() } },
-                enabled = !isLoading
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(Strings.menuAppModifier) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = Strings.back)
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            WtaTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = WtaSpacing.ScreenHorizontal, vertical = 8.dp),
+                placeholder = Strings.searchApp,
+                leadingIcon = Icons.Outlined.Search,
+                singleLine = true
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = WtaSpacing.ScreenHorizontal),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (isLoading) {
-                    WtaLoadingIndicator(size = 18.dp)
-                } else {
-                    Icon(Icons.Outlined.Refresh, contentDescription = Strings.refresh)
+                AppFilterType.entries.forEach { type ->
+                    SortChip(
+                        label = when (type) {
+                            AppFilterType.USER -> Strings.userApps
+                            AppFilterType.SYSTEM -> Strings.systemApps
+                            AppFilterType.ALL -> Strings.allApps
+                        },
+                        selected = filterType == type,
+                        onClick = { filterType = type }
+                    )
                 }
             }
-        }
-    ) {
-        when {
-            isLoading && allApps.isEmpty() -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = WtaSpacing.ScreenHorizontal, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                SortChip(
+                    label = Strings.sortByName,
+                    selected = sortMode == AppSortMode.NAME,
+                    onClick = { sortMode = AppSortMode.NAME }
+                )
+                SortChip(
+                    label = Strings.sortBySize,
+                    selected = sortMode == AppSortMode.SIZE,
+                    onClick = { sortMode = AppSortMode.SIZE }
+                )
+                SortChip(
+                    label = Strings.sortByTime,
+                    selected = sortMode == AppSortMode.INSTALL_TIME,
+                    onClick = { sortMode = AppSortMode.INSTALL_TIME }
+                )
+            }
+
+            when {
+                isLoading -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) { CircularProgressIndicator() }
+
+                filteredApps.isEmpty() -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        WtaLoadingIndicator()
-                        Spacer(Modifier.height(12.dp))
+                        Icon(
+                            Icons.Outlined.Apps,
+                            contentDescription = null,
+                            modifier = Modifier.size(48.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(8.dp))
                         Text(
-                            Strings.appModifierLoading,
+                            text = Strings.noAppsFound,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
-            }
-            loadError != null && allApps.isEmpty() -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Center
+
+                else -> LazyColumn(
+                    contentPadding = PaddingValues(
+                        horizontal = WtaSpacing.ScreenHorizontal,
+                        vertical = 8.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(WtaSpacing.CardGap)
                 ) {
-                    WtaFullEmptyState(
-                        title = Strings.appModifierLoadFailed,
-                        message = loadError,
-                        icon = Icons.Outlined.Warning,
-                        fillMaxSize = false,
-                        action = {
-                            WtaButton(
-                                onClick = { scope.launch { reload() } },
-                                text = Strings.btnRetry,
-                                variant = WtaButtonVariant.Tonal,
-                                leadingIcon = Icons.Outlined.Refresh
-                            )
-                        }
-                    )
-                }
-            }
-            else -> {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    item {
-                        WtaTextField(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            placeholder = Strings.searchApps,
-                            leadingIcon = Icons.Outlined.Search,
-                            singleLine = true,
-                            trailingIcon = if (searchQuery.isNotEmpty()) {
-                                {
-                                    IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Outlined.Clear, contentDescription = Strings.clear)
-                                    }
-                                }
-                            } else null
-                        )
+                    items(filteredApps, key = { it.packageName }) { app ->
+                        AppLibraryCard(app = app, onClick = { onModifyApp(app.packageName) })
                     }
-
-                    item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            WtaChip(
-                                selected = filterType == AppFilterType.USER,
-                                onClick = { filterName = AppFilterType.USER.name },
-                                label = "${Strings.userApps} · $userCount"
-                            )
-                            WtaChip(
-                                selected = filterType == AppFilterType.SYSTEM,
-                                onClick = { filterName = AppFilterType.SYSTEM.name },
-                                label = "${Strings.systemApps} · $systemCount"
-                            )
-                            WtaChip(
-                                selected = filterType == AppFilterType.ALL,
-                                onClick = { filterName = AppFilterType.ALL.name },
-                                label = "${Strings.all} · $totalCount"
-                            )
-                        }
-                    }
-
-                    item {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            SortChip(
-                                selected = sortMode == AppSortMode.NAME,
-                                label = Strings.appModifierSortName,
-                                icon = Icons.Outlined.SortByAlpha,
-                                onClick = { sortName = AppSortMode.NAME.name }
-                            )
-                            SortChip(
-                                selected = sortMode == AppSortMode.SIZE,
-                                label = Strings.appModifierSortSize,
-                                icon = Icons.Outlined.Storage,
-                                onClick = { sortName = AppSortMode.SIZE.name }
-                            )
-                            SortChip(
-                                selected = sortMode == AppSortMode.RECENT,
-                                label = Strings.appModifierSortRecent,
-                                icon = Icons.Outlined.Schedule,
-                                onClick = { sortName = AppSortMode.RECENT.name }
-                            )
-                        }
-                    }
-
-                    item {
-                        Text(
-                            text = Strings.appModifierResultCount(filteredApps.size),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    if (filteredApps.isEmpty()) {
-                        item {
-                            WtaFullEmptyState(
-                                title = if (searchQuery.isNotBlank()) Strings.appNotFound else Strings.msgNoApps,
-                                message = Strings.appModifierEmptyMessage,
-                                icon = Icons.Outlined.SearchOff,
-                                fillMaxSize = false
-                            )
-                        }
-                    } else {
-                        items(filteredApps, key = { it.packageName }) { app ->
-                            AppLibraryCard(
-                                app = app,
-                                onClick = { onSelectApp(app.packageName) }
-                            )
-                        }
-                    }
-
-                    item { Spacer(Modifier.height(24.dp)) }
                 }
             }
         }
@@ -352,71 +274,94 @@ fun AppModifierScreen(
 }
 
 @Composable
-private fun SortChip(
-    selected: Boolean,
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit
-) {
-    WtaChip(
-        selected = selected,
-        onClick = onClick,
-        label = label,
-        leadingIcon = icon,
-        showSelectedCheck = false
-    )
+private fun SortChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Surface(
+        shape = CircleShape,
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        modifier = Modifier.clickable(onClick = onClick)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+        )
+    }
 }
 
 @Composable
-private fun AppLibraryCard(
-    app: InstalledAppInfo,
-    onClick: () -> Unit
-) {
-    WtaCard(
-        onClick = onClick,
-        tone = WtaCardTone.Surface,
-        contentPadding = PaddingValues(14.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            AppIconBox(app = app, size = 48.dp)
+private fun AppLibraryCard(app: InstalledAppInfo, onClick: () -> Unit) {
+    WtaCard(modifier = Modifier.clickable(onClick = onClick)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                contentAlignment = Alignment.Center
+            ) {
+                val icon = app.icon
+                if (icon != null) {
+                    val bitmap = remember(icon) { runCatching { toSafeBitmap(icon) }.getOrNull() }
+                    if (bitmap != null) {
+                        Image(
+                            bitmap = bitmap.asImageBitmap(),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(10.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                    } else {
+                        Icon(Icons.Outlined.Apps, contentDescription = null)
+                    }
+                } else {
+                    Icon(Icons.Outlined.Apps, contentDescription = null)
+                }
+            }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = app.appName,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    TypeBadge(isSystem = app.isSystemApp)
-                }
-                Spacer(Modifier.height(3.dp))
                 Text(
-                    text = app.packageName,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = FontFamily.Monospace,
+                    text = app.appName,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "v${app.versionName} · ${app.formattedSize}",
+                    text = app.packageName,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = formatSize(app.apkSize),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TypeBadge(app.isSystemApp)
+                    if (app.hasSplitApks) {
+                        Text(
+                            text = Strings.splitApkLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
             }
-            Icon(
-                Icons.Default.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
@@ -424,64 +369,48 @@ private fun AppLibraryCard(
 @Composable
 private fun TypeBadge(isSystem: Boolean) {
     Surface(
-        shape = RoundedCornerShape(999.dp),
+        shape = RoundedCornerShape(6.dp),
         color = if (isSystem) {
-            MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f)
+            MaterialTheme.colorScheme.tertiaryContainer
         } else {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+            MaterialTheme.colorScheme.secondaryContainer
         }
     ) {
         Text(
-            text = if (isSystem) Strings.appModifierBadgeSystem else Strings.appModifierBadgeUser,
+            text = if (isSystem) Strings.systemApp else Strings.userApp,
             style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-            color = if (isSystem) {
-                MaterialTheme.colorScheme.onTertiaryContainer
-            } else {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            }
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
         )
     }
 }
 
-@Composable
-private fun AppIconBox(
-    app: InstalledAppInfo,
-    size: Dp = 48.dp
-) {
-    val bitmap = remember(app.packageName, app.icon) {
-        app.icon?.toSafeBitmap()
-    }
-    if (bitmap != null) {
-        Image(
-            bitmap = bitmap,
-            contentDescription = app.appName,
-            modifier = Modifier
-                .size(size)
-                .clip(RoundedCornerShape(WtaRadius.IconPlate))
-        )
-    } else {
-        Box(
-            modifier = Modifier
-                .size(size)
-                .clip(RoundedCornerShape(WtaRadius.IconPlate))
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                Icons.Outlined.Android,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
+private fun formatSize(bytes: Long): String {
+    if (bytes <= 0) return "-"
+    val kb = bytes / 1024.0
+    if (kb < 1024) return String.format(Locale.US, "%.0f KB", kb)
+    return String.format(Locale.US, "%.1f MB", kb / 1024.0)
 }
 
-private fun Drawable.toSafeBitmap(): ImageBitmap? {
-    return runCatching {
-        toBitmap(96, 96).asImageBitmap()
-    }.getOrNull()
+private fun toSafeBitmap(drawable: Drawable): Bitmap? {
+    if (drawable is BitmapDrawable) {
+        drawable.bitmap?.let { return it }
+    }
+    val width = drawable.intrinsicWidth.takeIf { it > 0 } ?: 96
+    val height = drawable.intrinsicHeight.takeIf { it > 0 } ?: 96
+    if (width <= 0 || height <= 0) return null
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    drawable.setBounds(0, 0, canvas.width, canvas.height)
+    drawable.draw(canvas)
+    return bitmap
 }
+
+private data class CloneBuildLogState(
+    val steps: List<CloneBuildStep>,
+    val notes: List<String>,
+    val text: String,
+    val failed: Boolean
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -493,334 +422,307 @@ fun AppModifyFullScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val appListProvider = remember { AppListProvider(context) }
-    val appCloner = remember { AppCloner(context) }
-
     var app by remember { mutableStateOf<InstalledAppInfo?>(null) }
-    var loadingApp by remember { mutableStateOf(true) }
-    var pendingInstallPath by rememberSaveable(packageName) { mutableStateOf<String?>(null) }
+    var isLoading by remember { mutableStateOf(true) }
+    var pendingInstallPath by rememberSaveable { mutableStateOf<String?>(null) }
+    var showInstallRetryDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(packageName) {
-        loadingApp = true
-        app = appListProvider.getAppInfo(packageName)
-        loadingApp = false
-    }
-
-    if (loadingApp) {
-        WtaScreen(
-            title = Strings.modifyApp,
-            onBack = onBack,
-            snackbarHostState = snackbarHostState
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                WtaLoadingIndicator()
-            }
+        app = withContext(Dispatchers.IO) {
+            runCatching { AppListProvider(context).getAppInfo(packageName) }
+                .onFailure { AppLogger.e("AppModifier", "Failed to load app info", it) }
+                .getOrNull()
         }
-        return
+        isLoading = false
     }
 
-    val resolvedApp = app
-    if (resolvedApp == null) {
-        WtaScreen(
-            title = Strings.modifyApp,
-            onBack = onBack,
-            snackbarHostState = snackbarHostState
+    val currentApp = app
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(Strings.menuAppModifier) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = Strings.back)
+                    }
+                }
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                contentAlignment = Alignment.TopCenter
-            ) {
-                WtaEmptyState(
-                    title = Strings.appNotFound,
-                    message = packageName,
-                    icon = Icons.Outlined.SearchOff
+            when {
+                isLoading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                currentApp == null -> Text(
+                    text = Strings.appNotFound,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+                else -> AppModifyContent(
+                    app = currentApp,
+                    snackbarHostState = snackbarHostState,
+                    onBack = onBack,
+                    onResult = { result ->
+                        when (result) {
+                            is AppModifyResult.CloneSuccess -> {
+                                if (result.installerLaunched) {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(Strings.cloneInstall)
+                                        onBack()
+                                    }
+                                } else {
+                                    pendingInstallPath = result.apkPath
+                                    showInstallRetryDialog = true
+                                }
+                            }
+                            is AppModifyResult.Error -> Unit
+                        }
+                    }
                 )
             }
         }
-        return
     }
 
-    pendingInstallPath?.let { path ->
+    if (showInstallRetryDialog && pendingInstallPath != null) {
         WtaAlertDialog(
-            onDismissRequest = { pendingInstallPath = null },
-            title = Strings.install,
-            text = Strings.appModifierInstallerUnavailable,
-            icon = Icons.Outlined.Warning,
+            onDismissRequest = { showInstallRetryDialog = false },
+            title = Strings.cloneInstall,
+            text = Strings.cloneStepInstallerManual,
             confirmButton = {
                 TextButton(onClick = {
-                    val apk = File(path)
-                    if (!apk.isFile) {
-                        pendingInstallPath = null
-                        scope.launch { snackbarHostState.showSnackbar(Strings.fileManagerInstallFailed) }
-                    } else if (ApkInstaller.install(context, apk)) {
-                        pendingInstallPath = null
-                        onBack()
-                    }
+                    val path = pendingInstallPath ?: return@TextButton
+                    showInstallRetryDialog = false
+                    runCatching { ApkInstaller.install(context, File(path)) }
                 }) { Text(Strings.retry) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingInstallPath = null }) { Text(Strings.close) }
+                TextButton(onClick = { showInstallRetryDialog = false }) { Text(Strings.close) }
             }
         )
     }
-
-    AppModifyContent(
-        app = resolvedApp,
-        appCloner = appCloner,
-        snackbarHostState = snackbarHostState,
-        onBack = onBack,
-        onResult = { result ->
-            scope.launch {
-                when (result) {
-                    is AppModifyResult.ShortcutSuccess -> {
-                        snackbarHostState.showSnackbar(Strings.shortcutCreated)
-                        onBack()
-                    }
-                    is AppModifyResult.CloneSuccess -> {
-                        if (result.installerLaunched) {
-                            snackbarHostState.showSnackbar(Strings.cloneSuccess)
-                            onBack()
-                        } else {
-                            pendingInstallPath = result.apkPath
-                        }
-                    }
-                    is AppModifyResult.Error -> {
-                        snackbarHostState.showSnackbar("${Strings.failed}: ${result.message}")
-                    }
-                }
-            }
-        }
-    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AppModifyContent(
     app: InstalledAppInfo,
-    appCloner: AppCloner,
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onResult: (AppModifyResult) -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val appCloner = remember(app.packageName) { AppCloner(context) }
 
-    val defaultClonePackage = remember(app.packageName) {
-        ClonePackageNames.generate(app.packageName)
+    val defaultPackage = remember(app.packageName) { ClonePackageNames.generate(app.packageName) }
+
+    val pristineState = remember(app.packageName) {
+        AppModifierEditState(newAppName = app.appName, newPackageName = defaultPackage)
     }
-    var editState by remember {
-        mutableStateOf(
-            AppModifierEditState(
-                newAppName = app.appName,
-                newPackageName = defaultClonePackage
-            )
-        )
+    var editState by remember(app.packageName) { mutableStateOf(pristineState) }
+    val latestState = rememberUpdatedState(editState)
+
+    LaunchedEffect(app.packageName) {
+        val restored = withContext(Dispatchers.IO) {
+            CloneSettingsStore.load(context, app.packageName)
+        } ?: return@LaunchedEffect
+        if (editState == pristineState) {
+            editState = AppModifierEditState.fromSnapshot(app, restored)
+        }
     }
+    var installCopyExpanded by rememberSaveable(app.packageName) { mutableStateOf(true) }
     var isProcessing by remember { mutableStateOf(false) }
     var progress by remember { mutableIntStateOf(0) }
     var progressText by remember { mutableStateOf("") }
-    var outputMode by remember { mutableStateOf(ModifyOutputMode.SHORTCUT) }
-    var packageNameInstalled by remember { mutableStateOf(false) }
+    var buildLog by remember { mutableStateOf<CloneBuildLogState?>(null) }
 
-    val trimmedPackageName = editState.newPackageName.trim()
-    val packageFormatInvalid = trimmedPackageName.isNotBlank() &&
-        !ClonePackageNames.isValid(trimmedPackageName)
-    val packageNameError = when {
-        outputMode != ModifyOutputMode.CLONE -> null
-        packageFormatInvalid -> Strings.packageNameInvalidFormat
-        packageNameInstalled -> Strings.appModifierPackageInUse
-        else -> null
+    val imagePicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        uri?.let {
+            scope.launch {
+                val path = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val dir = File(context.filesDir, "app_modifier_icons").apply { mkdirs() }
+                        val target = File(dir, "icon_${System.currentTimeMillis()}.png")
+                        context.contentResolver.openInputStream(it)?.use { input ->
+                            target.outputStream().use { output -> input.copyTo(output) }
+                        }
+                        target.absolutePath
+                    }.getOrNull()
+                }
+                if (path != null) editState = editState.copy(newIconPath = path, newIconUri = it)
+            }
+        }
     }
 
-    LaunchedEffect(trimmedPackageName, packageFormatInvalid) {
-        packageNameInstalled = false
-        if (trimmedPackageName.isBlank() || packageFormatInvalid) return@LaunchedEffect
-        delay(250)
-        packageNameInstalled = withContext(Dispatchers.IO) {
-            runCatching {
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                    context.packageManager.getPackageInfo(
-                        trimmedPackageName,
-                        android.content.pm.PackageManager.PackageInfoFlags.of(0)
+    fun importSplash(uri: android.net.Uri, isVideo: Boolean) {
+        scope.launch {
+            val path = withContext(Dispatchers.IO) {
+                runCatching { SplashStorage.saveMediaFromUri(context, uri, isVideo) }.getOrNull()
+            }
+            if (path != null) {
+                editState = editState.copy(
+                    splashMediaUri = uri,
+                    splashConfig = editState.splashConfig.copy(
+                        mediaPath = path,
+                        type = if (isVideo) SplashType.VIDEO else SplashType.IMAGE
                     )
-                } else {
-                    @Suppress("DEPRECATION")
-                    context.packageManager.getPackageInfo(trimmedPackageName, 0)
-                }
-            }.isSuccess
-        }
-    }
-
-    fun update(transform: AppModifierEditState.() -> AppModifierEditState) {
-        editState = editState.transform()
-    }
-
-    val imagePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri ->
-        uri?.let { update { copy(newIconUri = it, newIconPath = null) } }
-    }
-    val splashImagePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri ->
-        uri?.let {
-            scope.launch {
-                val savedPath = SplashStorage.saveMediaFromUri(context, it, isVideo = false)
-                if (savedPath != null) {
-                    update {
-                        copy(
-                            splashEnabled = true,
-                            splashConfig = splashConfig.copy(
-                                type = SplashType.IMAGE,
-                                mediaPath = savedPath
-                            ),
-                            splashMediaUri = Uri.fromFile(File(savedPath))
-                        )
-                    }
-                }
+                )
             }
         }
     }
-    val splashVideoPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri ->
-        uri?.let {
-            scope.launch {
-                val savedPath = SplashStorage.saveMediaFromUri(context, it, isVideo = true)
-                if (savedPath != null) {
-                    update {
-                        copy(
-                            splashEnabled = true,
-                            splashConfig = splashConfig.copy(
-                                type = SplashType.VIDEO,
-                                mediaPath = savedPath,
-                                videoStartMs = 0L,
-                                videoEndMs = 5000L,
-                                videoDurationMs = 0L
-                            ),
-                            splashMediaUri = Uri.fromFile(File(savedPath))
-                        )
-                    }
-                }
+
+    val splashImagePicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri -> uri?.let { importSplash(it, false) } }
+
+    val splashVideoPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri -> uri?.let { importSplash(it, true) } }
+
+    DisposableEffect(app.packageName) {
+        onDispose {
+            runCatching {
+                CloneSettingsStore.save(context, app.packageName, latestState.value.toSnapshot())
             }
         }
+    }
+
+    val packageError: String? = remember(editState.newPackageName, app.packageName) {
+        val candidate = editState.newPackageName.trim()
+        when {
+            candidate.isBlank() -> null
+            !ClonePackageNames.isValid(candidate) -> Strings.packageNameInvalidFormat
+            candidate == app.packageName -> Strings.appModifierPackageInUse
+            else -> null
+        }
+    }
+
+    val blockedReason: String? = remember(app.hasSplitApks) {
+        if (app.hasSplitApks) Strings.appModifierSplitApkUnsupported else null
+    }
+
+    val compatibilityPlan: CloneCompatibilityPlan = remember(
+        editState.splashEnabled,
+        editState.activationEnabled,
+        editState.announcementEnabled,
+        editState.ads.enabled
+    ) {
+        CloneCompatibility.plan(
+            hasEnhancements = editState.splashEnabled || editState.activationEnabled ||
+                editState.announcementEnabled || editState.ads.enabled,
+            canInstallInApp = ApkInstaller.canInstallFromThisApp(context)
+        )
     }
 
     fun runClone() {
-        if (editState.newAppName.isBlank() || isProcessing || packageNameError != null) return
-        val chosenPackage = trimmedPackageName.ifBlank { defaultClonePackage }
+        if (isProcessing) return
+        if (blockedReason != null) return
+        if (packageError != null) return
+        val config = editState.toConfig(app).copy(
+            newPackageName = editState.newPackageName.trim().ifBlank { defaultPackage }
+        )
         isProcessing = true
+        progress = 0
+        progressText = Strings.cloneStepPreflight
+        runCatching {
+            CloneSettingsStore.save(context, app.packageName, editState.toSnapshot())
+        }
         scope.launch {
-            try {
-                val result = appCloner.cloneAndInstall(
-                    editState.copy(newPackageName = chosenPackage).toConfig(app)
-                ) { p, t ->
-                    progress = p
-                    progressText = t
+            val result = runCatching {
+                appCloner.cloneAndInstall(config) { value, label ->
+                    progress = value
+                    progressText = label
                 }
-                isProcessing = false
-                onResult(result)
-            } catch (e: Exception) {
-                isProcessing = false
-                onResult(AppModifyResult.Error(e.message ?: Strings.failed))
+            }.getOrElse { error ->
+                AppLogger.e("AppModifier", "Clone failed", error)
+                AppModifyResult.Error(error.message ?: Strings.failed)
             }
-        }
-    }
-
-    fun runShortcut() {
-        if (editState.newAppName.isBlank() || isProcessing) return
-        isProcessing = true
-        scope.launch {
-            try {
-                val result = appCloner.createModifiedShortcut(editState.toConfig(app)) { p, t ->
-                    progress = p
-                    progressText = t
-                }
-                isProcessing = false
-                onResult(result)
-            } catch (e: Exception) {
-                isProcessing = false
-                onResult(AppModifyResult.Error(e.message ?: Strings.failed))
+            isProcessing = false
+            buildLog = when (result) {
+                is AppModifyResult.CloneSuccess -> CloneBuildLogState(
+                    steps = result.report.snapshot(),
+                    notes = result.report.notesSnapshot(),
+                    text = result.report.toText(),
+                    failed = false
+                )
+                is AppModifyResult.Error -> CloneBuildLogState(
+                    steps = result.report.snapshot(),
+                    notes = result.report.notesSnapshot(),
+                    text = (result.message + "\n" + result.report.toText()).trim(),
+                    failed = true
+                )
             }
+            onResult(result)
         }
     }
 
-    val hasCustomIcon = editState.newIconUri != null || editState.newIconPath != null
-    val cloneBlockedReason = when {
-        app.hasSplitApks -> Strings.appModifierSplitApkUnsupported
-        hasCustomIcon -> Strings.appModifierCloneNeedsOriginalIcon
-        CloneConfigBuilder.hasAnyModification(editState.toConfig(app)) ->
-            Strings.appModifierCloneNoEnhancements
-        else -> null
-    }
-    val canClone = cloneBlockedReason == null
-    val nameReady = editState.newAppName.isNotBlank()
-
-    LaunchedEffect(canClone) {
-        if (!canClone && outputMode == ModifyOutputMode.CLONE) {
-            outputMode = ModifyOutputMode.SHORTCUT
-        }
+    fun copyLog() {
+        val log = buildLog ?: return
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        clipboard?.setPrimaryClip(ClipData.newPlainText("clone log", log.text))
+        scope.launch { snackbarHostState.showSnackbar(Strings.cloneLogCopied) }
     }
 
     WtaCreateFlowScaffold(
-        title = Strings.modifyApp,
-        onBack = if (isProcessing) {
-            { }
-        } else {
-            onBack
-        },
+        title = Strings.menuAppModifier,
+        onBack = onBack,
         bottomBar = {
             AppModifyBottomBar(
                 isProcessing = isProcessing,
                 progress = progress,
                 progressText = progressText,
-                outputMode = outputMode,
-                canClone = canClone,
-                actionEnabled = nameReady && !isProcessing &&
-                    (outputMode != ModifyOutputMode.CLONE || (canClone && packageNameError == null)),
-                onPrimary = {
-                    when (outputMode) {
-                        ModifyOutputMode.SHORTCUT -> runShortcut()
-                        ModifyOutputMode.CLONE -> runClone()
-                    }
-                }
+                blockedReason = blockedReason ?: packageError,
+                onPrimary = { runClone() }
             )
         }
     ) {
         WtaCreateFlowSection(title = Strings.appModifierIdentitySection) {
             IdentityPreviewCard(
                 original = app,
-                newName = editState.newAppName.ifBlank { app.appName },
-                newPackageName = trimmedPackageName.ifBlank { defaultClonePackage },
-                outputMode = outputMode,
-                hasCustomIcon = hasCustomIcon
+                newName = editState.newAppName,
+                newPackageName = editState.newPackageName.trim().ifBlank { defaultPackage },
+                hasCustomIcon = editState.newIconPath != null
             )
 
-            OutputModeCard(
-                mode = outputMode,
-                cloneBlockedReason = cloneBlockedReason,
-                onModeChange = { outputMode = it }
+            InstallCopyCard(
+                expanded = installCopyExpanded,
+                onToggle = { installCopyExpanded = !installCopyExpanded },
+                splashEnabled = editState.splashEnabled,
+                activationEnabled = editState.activationEnabled,
+                adEnabled = editState.ads.enabled,
+                onSplashChange = { enabled ->
+                    editState = editState.copy(splashEnabled = enabled)
+                },
+                onActivationChange = { enabled ->
+                    editState = editState.copy(activationEnabled = enabled)
+                },
+                onAdChange = { enabled ->
+                    editState = editState.copy(ads = editState.ads.copy(enabled = enabled))
+                }
             )
 
             BasicInfoCard(
                 editState = editState,
-                outputMode = outputMode,
-                packageNameError = packageNameError,
-                onNameChange = { update { copy(newAppName = it) } },
-                onPackageNameChange = { update { copy(newPackageName = it) } },
-                onPickFromGallery = { imagePickerLauncher.launch("image/*") },
-                onPickFromLibrary = { path ->
-                    update { copy(newIconPath = path, newIconUri = null) }
+                packageError = packageError,
+                onNameChange = { editState = editState.copy(newAppName = it) },
+                onPackageChange = { editState = editState.copy(newPackageName = it) },
+                onPickImage = {
+                    imagePicker.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
                 },
                 onResetIcon = {
-                    update { copy(newIconUri = null, newIconPath = null) }
+                    editState = editState.copy(newIconPath = null, newIconUri = null)
                 }
             )
+
+            CloneCompatibilityCard(plan = compatibilityPlan)
         }
 
         WtaCreateFlowSection(title = Strings.appConfig) {
@@ -830,18 +732,24 @@ private fun AppModifyContent(
                 requireEveryTime = editState.activationRequireEveryTime,
                 dialogConfig = editState.activationDialogConfig,
                 remoteConfig = editState.activationRemoteConfig,
-                onEnabledChange = { update { copy(activationEnabled = it) } },
-                onCodesChange = { update { copy(activationCodes = it) } },
-                onRequireEveryTimeChange = { update { copy(activationRequireEveryTime = it) } },
-                onDialogConfigChange = { update { copy(activationDialogConfig = it) } },
-                onRemoteConfigChange = { update { copy(activationRemoteConfig = it) } }
+                onEnabledChange = { editState = editState.copy(activationEnabled = it) },
+                onCodesChange = { editState = editState.copy(activationCodes = it) },
+                onRequireEveryTimeChange = {
+                    editState = editState.copy(activationRequireEveryTime = it)
+                },
+                onDialogConfigChange = {
+                    editState = editState.copy(activationDialogConfig = it)
+                },
+                onRemoteConfigChange = {
+                    editState = editState.copy(activationRemoteConfig = it)
+                }
             )
 
             AnnouncementCard(
                 enabled = editState.announcementEnabled,
                 announcement = editState.announcement,
-                onEnabledChange = { update { copy(announcementEnabled = it) } },
-                onAnnouncementChange = { update { copy(announcement = it) } }
+                onEnabledChange = { editState = editState.copy(announcementEnabled = it) },
+                onAnnouncementChange = { editState = editState.copy(announcement = it) }
             )
 
             SplashScreenCard(
@@ -849,63 +757,252 @@ private fun AppModifyContent(
                 splashConfig = editState.splashConfig,
                 splashMediaUri = editState.splashMediaUri,
                 savedSplashPath = editState.splashConfig.mediaPath,
-                onEnabledChange = { update { copy(splashEnabled = it) } },
-                onSelectImage = { splashImagePickerLauncher.launch("image/*") },
-                onSelectVideo = { splashVideoPickerLauncher.launch("video/*") },
-                onDurationChange = { duration ->
-                    update { copy(splashConfig = splashConfig.copy(duration = duration)) }
+                onEnabledChange = { editState = editState.copy(splashEnabled = it) },
+                onSelectImage = { splashImagePicker.launch("image/*") },
+                onSelectVideo = { splashVideoPicker.launch("video/*") },
+                onDurationChange = {
+                    editState = editState.copy(splashConfig = editState.splashConfig.copy(duration = it))
                 },
-                onClickToSkipChange = { skip ->
-                    update { copy(splashConfig = splashConfig.copy(clickToSkip = skip)) }
+                onClickToSkipChange = {
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(clickToSkip = it)
+                    )
                 },
-                onShowCountdownChange = { show ->
-                    update { copy(splashConfig = splashConfig.copy(showCountdown = show)) }
+                onShowCountdownChange = {
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(showCountdown = it)
+                    )
                 },
-                onOrientationChange = { orientation ->
-                    update { copy(splashConfig = splashConfig.copy(orientation = orientation)) }
+                onOrientationChange = {
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(orientation = it)
+                    )
                 },
-                onFillScreenChange = { fill ->
-                    update { copy(splashConfig = splashConfig.copy(fillScreen = fill)) }
+                onFillScreenChange = {
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(fillScreen = it)
+                    )
                 },
-                onEnableAudioChange = { audio ->
-                    update { copy(splashConfig = splashConfig.copy(enableAudio = audio)) }
+                onEnableAudioChange = {
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(enableAudio = it)
+                    )
                 },
-                onVideoTrimChange = { start, end, total ->
-                    update {
-                        copy(
-                            splashConfig = splashConfig.copy(
-                                videoStartMs = start,
-                                videoEndMs = end,
-                                videoDurationMs = total
-                            )
+                onVideoTrimChange = { startMs, endMs, totalDurationMs ->
+                    editState = editState.copy(
+                        splashConfig = editState.splashConfig.copy(
+                            videoStartMs = startMs,
+                            videoEndMs = endMs,
+                            videoDurationMs = totalDurationMs
                         )
-                    }
+                    )
                 },
                 onClearMedia = {
-                    update {
-                        copy(
-                            splashEnabled = false,
-                            splashConfig = splashConfig.copy(
-                                mediaPath = null,
-                                videoStartMs = 0L,
-                                videoEndMs = 5000L,
-                                videoDurationMs = 0L
-                            ),
-                            splashMediaUri = null
-                        )
-                    }
+                    editState = editState.copy(
+                        splashMediaUri = null,
+                        splashConfig = editState.splashConfig.copy(mediaPath = null)
+                    )
                 }
             )
 
-            if (outputMode == ModifyOutputMode.CLONE) {
-                WtaStatusBanner(
-                    message = Strings.cloneInstallWarning,
-                    tone = WtaStatusTone.Warning
+            CloneAdCard(
+                ads = editState.ads,
+                appName = editState.newAppName,
+                onAdsChange = { editState = editState.copy(ads = it) }
+            )
+
+            buildLog?.let { log ->
+                CloneBuildLogCard(
+                    log = log,
+                    onRetry = { runClone() },
+                    onCopy = { copyLog() }
                 )
-            } else {
-                WtaStatusBanner(
-                    message = Strings.appModifierShortcutHint,
-                    tone = WtaStatusTone.Info
+            }
+        }
+    }
+}
+
+@Composable
+private fun InstallCopyCard(
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    splashEnabled: Boolean,
+    activationEnabled: Boolean,
+    adEnabled: Boolean,
+    onSplashChange: (Boolean) -> Unit,
+    onActivationChange: (Boolean) -> Unit,
+    onAdChange: (Boolean) -> Unit
+) {
+    WtaSettingCard {
+        WtaChoiceRow(
+            title = Strings.cloneInstall,
+            icon = Icons.Outlined.ContentCopy,
+            subtitle = Strings.cloneModeDesc.ifDescriptionsShown(),
+            value = Strings.cloneStartupOptions,
+            isExpanded = expanded,
+            onClick = onToggle
+        )
+        AnimatedVisibility(
+            visible = expanded,
+            enter = CardExpandTransition,
+            exit = CardCollapseTransition
+        ) {
+            Column {
+                WtaSectionDivider()
+                WtaToggleRow(
+                    title = Strings.splashScreen,
+                    checked = splashEnabled,
+                    onCheckedChange = onSplashChange
+                )
+                WtaToggleRow(
+                    title = Strings.activationCode,
+                    checked = activationEnabled,
+                    onCheckedChange = onActivationChange
+                )
+                WtaToggleRow(
+                    title = Strings.cloneOptionAd,
+                    subtitle = Strings.cloneOptionAdDesc.ifDescriptionsShown(),
+                    checked = adEnabled,
+                    onCheckedChange = onAdChange
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CloneCompatibilityCard(plan: CloneCompatibilityPlan) {
+    WtaCard(tone = WtaCardTone.Surface) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Outlined.Storage,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = Strings.cloneCompatTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Text(
+                text = Strings.cloneCompatDevice(
+                    plan.environment.sdkInt,
+                    plan.environment.manufacturer.ifBlank { plan.environment.brand }
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            plan.warnings.forEach { warning ->
+                Text(
+                    text = when (warning) {
+                        CloneCompatWarning.UNKNOWN_SOURCES_REQUIRED -> Strings.cloneCompatUnknownSources
+                        CloneCompatWarning.VENDOR_INSTALL_GUARD -> Strings.cloneCompatVendorGuard
+                        CloneCompatWarning.RESTRICTED_SETTINGS -> Strings.cloneCompatRestrictedSettings
+                        CloneCompatWarning.SIDELOAD_HARDENING -> Strings.cloneCompatSideloadHardening
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CloneBuildLogCard(
+    log: CloneBuildLogState,
+    onRetry: () -> Unit,
+    onCopy: () -> Unit
+) {
+    WtaCard(tone = if (log.failed) WtaCardTone.Critical else WtaCardTone.Surface) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = if (log.failed) Icons.Filled.Error else Icons.Filled.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = if (log.failed) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    }
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = Strings.cloneBuildLogTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            if (log.steps.isEmpty()) {
+                Text(
+                    text = Strings.cloneLogEmpty,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            log.steps.forEach { step ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = when (step.status) {
+                            CloneStepStatus.DONE -> "✓"
+                            CloneStepStatus.FAILED -> "✕"
+                            CloneStepStatus.SKIPPED -> "–"
+                            CloneStepStatus.RUNNING -> "…"
+                            CloneStepStatus.PENDING -> "·"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = when (step.status) {
+                            CloneStepStatus.FAILED -> MaterialTheme.colorScheme.error
+                            CloneStepStatus.DONE -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.width(16.dp)
+                    )
+                    Text(
+                        text = step.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (!step.detail.isNullOrBlank()) {
+                        Text(
+                            text = step.detail,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.weight(1.4f)
+                        )
+                    }
+                }
+            }
+            log.notes.forEach { note ->
+                Text(
+                    text = "• $note",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (log.failed) {
+                    WtaButton(
+                        onClick = onRetry,
+                        text = Strings.retry,
+                        variant = WtaButtonVariant.Tonal,
+                        size = WtaButtonSize.Small,
+                        leadingIcon = Icons.Outlined.Refresh
+                    )
+                }
+                WtaButton(
+                    onClick = onCopy,
+                    text = Strings.cloneCopyLog,
+                    variant = WtaButtonVariant.Text,
+                    size = WtaButtonSize.Small
                 )
             }
         }
@@ -917,95 +1014,82 @@ private fun IdentityPreviewCard(
     original: InstalledAppInfo,
     newName: String,
     newPackageName: String,
-    outputMode: ModifyOutputMode,
     hasCustomIcon: Boolean
 ) {
-    WtaCard(tone = WtaCardTone.Highlighted, contentPadding = PaddingValues(16.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(
-                text = Strings.appModifierPreviewTitle,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+    WtaCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                AppIconBox(original.icon)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = Strings.originalApp,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                IdentitySide(
-                    label = Strings.originalApp,
-                    name = original.appName,
-                    packageName = original.packageName,
-                    icon = { AppIconBox(app = original, size = 52.dp) },
-                    modifier = Modifier.weight(1f)
+                Text(
+                    text = "→",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 8.dp)
-                )
-                IdentitySide(
-                    label = Strings.appModifierNewIdentity,
-                    name = newName,
-                    packageName = if (outputMode == ModifyOutputMode.CLONE) {
-                        newPackageName
-                    } else {
-                        original.packageName
-                    },
-                    icon = {
-                        if (hasCustomIcon) {
-                            Box(
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .clip(RoundedCornerShape(WtaRadius.IconPlate))
-                                    .background(MaterialTheme.colorScheme.primaryContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    Icons.Outlined.PhoneAndroid,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
-                            }
-                        } else {
-                            AppIconBox(app = original, size = 52.dp)
-                        }
-                    },
-                    modifier = Modifier.weight(1f)
+                if (hasCustomIcon) {
+                    Text(
+                        text = Strings.newIcon,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Outlined.ContentCopy,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = Strings.copy,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
+        Spacer(Modifier.height(10.dp))
+        IdentitySide(label = original.appName, value = original.packageName)
+        Spacer(Modifier.height(6.dp))
+        IdentitySide(
+            label = newName.ifBlank { original.appName },
+            value = newPackageName,
+            accent = true
+        )
     }
 }
 
 @Composable
-private fun IdentitySide(
-    label: String,
-    name: String,
-    packageName: String,
-    icon: @Composable () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        icon()
+private fun IdentitySide(label: String, value: String, accent: Boolean = false) {
+    Column {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Medium,
+            color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
         )
         Text(
-            text = name,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            text = packageName,
+            text = value,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -1015,118 +1099,30 @@ private fun IdentitySide(
 }
 
 @Composable
-private fun OutputModeCard(
-    mode: ModifyOutputMode,
-    cloneBlockedReason: String?,
-    onModeChange: (ModifyOutputMode) -> Unit
-) {
-    val canClone = cloneBlockedReason == null
-    WtaCard(tone = WtaCardTone.Surface, contentPadding = PaddingValues(12.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                text = Strings.appModifierOutputMode,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
-            )
-            ModeOption(
-                selected = mode == ModifyOutputMode.SHORTCUT,
-                title = Strings.btnShortcut,
-                description = Strings.appModifierModeShortcutDesc,
-                icon = Icons.Outlined.PhoneAndroid,
-                badge = Strings.appModifierRecommended,
-                onClick = { onModeChange(ModifyOutputMode.SHORTCUT) }
-            )
-            ModeOption(
-                selected = mode == ModifyOutputMode.CLONE,
-                title = Strings.cloneInstall,
-                description = cloneBlockedReason ?: Strings.appModifierModeCloneDesc,
-                icon = Icons.Outlined.ContentCopy,
-                enabled = canClone,
-                onClick = { if (canClone) onModeChange(ModifyOutputMode.CLONE) }
-            )
-        }
-    }
-}
-
-@Composable
-private fun ModeOption(
-    selected: Boolean,
-    title: String,
-    description: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    enabled: Boolean = true,
-    badge: String? = null
-) {
-    val container = when {
-        !enabled -> MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f)
-        selected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-        else -> MaterialTheme.colorScheme.surfaceContainerHigh
-    }
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        shape = RoundedCornerShape(14.dp),
-        color = container,
-        modifier = Modifier.fillMaxWidth()
+private fun AppIconBox(icon: Drawable?) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        contentAlignment = Alignment.Center
     ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    icon,
+        if (icon != null) {
+            val bitmap = remember(icon) { runCatching { toSafeBitmap(icon) }.getOrNull() }
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
                     contentDescription = null,
-                    tint = if (enabled) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.outline
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(10.dp)),
+                    contentScale = ContentScale.Crop
                 )
+            } else {
+                Icon(Icons.Outlined.Apps, contentDescription = null)
             }
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (enabled) MaterialTheme.colorScheme.onSurface
-                        else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    if (badge != null) {
-                        Spacer(Modifier.width(8.dp))
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = WtaColors.semantic.success.copy(alpha = 0.14f)
-                        ) {
-                            Text(
-                                text = badge,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = WtaColors.semantic.success,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            if (selected && enabled) {
-                Icon(
-                    Icons.Filled.CheckCircle,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
+        } else {
+            Icon(Icons.Outlined.Apps, contentDescription = null)
         }
     }
 }
@@ -1134,55 +1130,47 @@ private fun ModeOption(
 @Composable
 private fun BasicInfoCard(
     editState: AppModifierEditState,
-    outputMode: ModifyOutputMode,
-    packageNameError: String?,
+    packageError: String?,
     onNameChange: (String) -> Unit,
-    onPackageNameChange: (String) -> Unit,
-    onPickFromGallery: () -> Unit,
-    onPickFromLibrary: (String) -> Unit,
+    onPackageChange: (String) -> Unit,
+    onPickImage: () -> Unit,
     onResetIcon: () -> Unit
 ) {
-    WtaCard(tone = WtaCardTone.Surface, contentPadding = PaddingValues(16.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconPickerWithLibrary(
-                iconUri = editState.newIconUri,
-                iconPath = editState.newIconPath,
-                onSelectFromGallery = onPickFromGallery,
-                onSelectFromLibrary = onPickFromLibrary
-            )
-
-            if (editState.newIconUri != null || editState.newIconPath != null) {
-                TextButton(
-                    onClick = onResetIcon,
-                    contentPadding = PaddingValues(0.dp)
-                ) {
-                    Icon(Icons.Outlined.Refresh, null, Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(Strings.useOriginalIcon, style = MaterialTheme.typography.labelMedium)
-                }
-            }
-
-            AppNameTextFieldSimple(
+    WtaCard {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            WtaTextField(
                 value = editState.newAppName,
-                onValueChange = onNameChange
+                onValueChange = onNameChange,
+                modifier = Modifier.fillMaxWidth(),
+                label = Strings.newAppName,
+                singleLine = true
             )
-
-            if (outputMode == ModifyOutputMode.CLONE) {
-                WtaTextField(
-                    value = editState.newPackageName,
-                    onValueChange = onPackageNameChange,
-                    modifier = Modifier.fillMaxWidth(),
-                    label = Strings.customPackageName,
-                    placeholder = Strings.apkPackageNamePlaceholder,
-                    supportingText = packageNameError
-                        ?: Strings.packageNameHint.takeIf { LocalShowDescriptions.current },
-                    isError = packageNameError != null,
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Ascii,
-                        autoCorrectEnabled = false
-                    )
+            WtaTextField(
+                value = editState.newPackageName,
+                onValueChange = onPackageChange,
+                modifier = Modifier.fillMaxWidth(),
+                label = Strings.newPackageName,
+                singleLine = true,
+                isError = packageError != null,
+                supportingText = packageError
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                WtaButton(
+                    onClick = onPickImage,
+                    text = Strings.selectIcon,
+                    variant = WtaButtonVariant.Tonal,
+                    size = WtaButtonSize.Small,
+                    leadingIcon = Icons.Outlined.Image
                 )
+                if (editState.newIconPath != null) {
+                    Spacer(Modifier.width(8.dp))
+                    WtaButton(
+                        onClick = onResetIcon,
+                        text = Strings.reset,
+                        variant = WtaButtonVariant.Text,
+                        size = WtaButtonSize.Small
+                    )
+                }
             }
         }
     }
@@ -1193,87 +1181,58 @@ private fun AppModifyBottomBar(
     isProcessing: Boolean,
     progress: Int,
     progressText: String,
-    outputMode: ModifyOutputMode,
-    canClone: Boolean,
-    actionEnabled: Boolean,
+    blockedReason: String?,
     onPrimary: () -> Unit
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f))
+    Surface(
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 3.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(
+                    horizontal = WtaSpacing.ScreenHorizontal,
+                    vertical = WtaSpacing.ScreenVertical
+                ),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            AnimatedVisibility(
-                visible = isProcessing,
-                enter = WtaExpandIn,
-                exit = WtaShrinkOut
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LinearProgressIndicator(
-                        progress = { (progress / 100f).coerceIn(0f, 1f) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(999.dp)),
-                        gapSize = ProgressIndicatorDefaults.LinearIndicatorTrackGapSize
-                    )
-                    if (progressText.isNotBlank()) {
-                        Text(
-                            progressText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    Spacer(Modifier.height(4.dp))
-                }
-            }
-
-            val primaryText = when {
-                isProcessing -> Strings.appModifierWorking
-                outputMode == ModifyOutputMode.CLONE -> Strings.cloneInstall
-                else -> Strings.btnShortcut
-            }
-
-            WtaButton(
-                onClick = onPrimary,
-                text = primaryText,
-                variant = WtaButtonVariant.Primary,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                enabled = actionEnabled,
-                leadingIcon = when {
-                    isProcessing -> null
-                    outputMode == ModifyOutputMode.CLONE -> Icons.Outlined.ContentCopy
-                    else -> Icons.Outlined.PhoneAndroid
-                }
-            )
-
-            if (outputMode == ModifyOutputMode.CLONE && !canClone) {
-                Spacer(Modifier.height(10.dp))
+            if (blockedReason != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        Icons.Outlined.Info,
+                        Icons.Filled.Error,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = MaterialTheme.colorScheme.error
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        Strings.appModifierCloneNeedsOriginalIcon,
+                        text = blockedReason,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.error
                     )
                 }
             }
+            if (isProcessing) {
+                LinearProgressIndicator(
+                    progress = { progress / 100f },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    text = "$progressText $progress%",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            WtaButton(
+                onClick = onPrimary,
+                text = Strings.cloneInstall,
+                modifier = Modifier.fillMaxWidth(),
+                variant = WtaButtonVariant.Primary,
+                size = WtaButtonSize.Large,
+                enabled = !isProcessing && blockedReason == null,
+                leadingIcon = Icons.Outlined.ContentCopy
+            )
         }
     }
 }
