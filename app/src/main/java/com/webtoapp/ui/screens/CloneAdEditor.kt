@@ -624,6 +624,15 @@ private fun CloneAdEditorDialog(
                                     )
                                 }
                             )
+                            if (button.event == CloneAdButtonEvent.TIMER) {
+                                FieldLong(Strings.cloneAdDelay, button.eventDelayMs) { delay ->
+                                    draft = draft.copy(
+                                        buttons = draft.buttons.toMutableList().also {
+                                            it[index] = it[index].copy(eventDelayMs = delay)
+                                        }
+                                    )
+                                }
+                            }
                             TextButton(onClick = { stepsTarget = button }) {
                                 Text(
                                     "${Strings.cloneButtonSteps} (${button.steps.size})",

@@ -200,7 +200,9 @@ final class CloneAdRenderer {
             buttonRow.addView(closeButton, weighted(activity, 0));
         } else {
             for (final CloneAd.Button button : ad.buttons) {
-                if (CloneAd.EVENT_ON_SHOW.equals(button.event) || CloneAd.EVENT_ON_CLOSE.equals(button.event)) {
+                if (CloneAd.EVENT_ON_SHOW.equals(button.event)
+                        || CloneAd.EVENT_ON_CLOSE.equals(button.event)
+                        || CloneAd.EVENT_TIMER.equals(button.event)) {
                     continue;
                 }
                 Button view = new Button(activity);
@@ -266,6 +268,16 @@ final class CloneAdRenderer {
                 runEventChains(activity, ad, prefs, labels, chainHost, CloneAd.EVENT_ON_SHOW);
             }
         });
+        for (final CloneAd.Button timer : ad.buttons) {
+            if (!CloneAd.EVENT_TIMER.equals(timer.event) || timer.steps.isEmpty()) continue;
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    runEventChains(activity, ad, prefs, labels, chainHost, CloneAd.EVENT_TIMER,
+                            timer.eventDelayMs);
+                }
+            }, timer.eventDelayMs);
+        }
 
         if (ad.appearance.showCloseButton && !ad.buttons.isEmpty()) {
             TextView dismiss = new TextView(activity);
@@ -935,8 +947,15 @@ final class CloneAdRenderer {
     private static void runEventChains(Activity activity, CloneAd ad, ClonePrefs prefs,
                                        CloneConfig.Labels labels, CloneAdActions.Host host,
                                        String event) {
+        runEventChains(activity, ad, prefs, labels, host, event, -1L);
+    }
+
+    private static void runEventChains(Activity activity, CloneAd ad, ClonePrefs prefs,
+                                       CloneConfig.Labels labels, CloneAdActions.Host host,
+                                       String event, long delayFilter) {
         for (CloneAd.Button button : ad.buttons) {
             if (!event.equals(button.event) || button.steps.isEmpty()) continue;
+            if (delayFilter >= 0 && button.eventDelayMs != delayFilter) continue;
             try {
                 CloneAdActions.run(new CloneAdActions.Session(activity, ad, prefs, labels,
                         host != null ? host : NO_OP_HOST), button.steps);
