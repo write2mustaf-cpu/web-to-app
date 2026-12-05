@@ -299,4 +299,24 @@ class CloneAdLinksTest {
         assertEquals(CloneAdButtonEvent.LONG_CLICK, buttons[1].event)
         assertEquals(CloneAdButtonEvent.ON_SHOW, buttons[2].event)
     }
+
+    @Test
+    fun `timer events keep their delay and are clamped`() {
+        val button = CloneAdButton(
+            label = "Later",
+            event = CloneAdButtonEvent.TIMER,
+            eventDelayMs = 2500L,
+            steps = listOf(CloneAdStep(type = CloneAdStepType.SHOW_TOAST, value = "tick"))
+        )
+        val config = CloneRuntimeConfig(
+            ads = CloneAdConfig(enabled = true, items = listOf(CloneAdItem(title = "T", buttons = listOf(button))))
+        )
+
+        val restored = CloneRuntimeConfig.fromJson(config.toJson())!!.ads.items.single().buttons.single()
+
+        assertEquals(CloneAdButtonEvent.TIMER, restored.event)
+        assertEquals(2500L, restored.eventDelayMs)
+        assertEquals(120_000L, button.copy(eventDelayMs = 900_000L).sanitized().eventDelayMs)
+        assertEquals(0L, button.copy(eventDelayMs = -5L).sanitized().eventDelayMs)
+    }
 }

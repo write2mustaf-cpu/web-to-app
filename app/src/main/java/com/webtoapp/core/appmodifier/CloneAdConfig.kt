@@ -70,7 +70,8 @@ enum class CloneAdButtonEvent {
     LONG_CLICK,
     DOUBLE_CLICK,
     ON_SHOW,
-    ON_CLOSE
+    ON_CLOSE,
+    TIMER
 }
 
 data class CloneAdButton(
@@ -80,13 +81,15 @@ data class CloneAdButton(
     val style: CloneAdButtonStyle = CloneAdButtonStyle.PRIMARY,
     val icon: String = "",
     val steps: List<CloneAdStep> = emptyList(),
-    val event: CloneAdButtonEvent = CloneAdButtonEvent.CLICK
+    val event: CloneAdButtonEvent = CloneAdButtonEvent.CLICK,
+    val eventDelayMs: Long = 0L
 ) {
 
     fun sanitized(): CloneAdButton = copy(
         label = label.trim().take(40),
         value = value.trim().take(2048),
         icon = icon.trim().take(8),
+        eventDelayMs = eventDelayMs.coerceIn(0L, 120_000L),
         steps = steps.take(MAX_STEPS).map { it.sanitized() }
     )
 

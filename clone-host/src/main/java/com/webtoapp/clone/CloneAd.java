@@ -170,6 +170,7 @@ final class CloneAd {
     static final String EVENT_DOUBLE_CLICK = "DOUBLE_CLICK";
     static final String EVENT_ON_SHOW = "ON_SHOW";
     static final String EVENT_ON_CLOSE = "ON_CLOSE";
+    static final String EVENT_TIMER = "TIMER";
 
     static final class Button {
         final String label;
@@ -179,9 +180,10 @@ final class CloneAd {
         final String icon;
         final List<CloneAdStep> steps;
         final String event;
+        final long eventDelayMs;
 
         Button(String label, String action, String value, String style, String icon,
-               List<CloneAdStep> steps, String event) {
+               List<CloneAdStep> steps, String event, long eventDelayMs) {
             this.label = label;
             this.action = action;
             this.value = value;
@@ -189,6 +191,7 @@ final class CloneAd {
             this.icon = icon;
             this.steps = steps;
             this.event = event == null || event.isEmpty() ? EVENT_CLICK : event;
+            this.eventDelayMs = Math.max(0L, Math.min(eventDelayMs, 120_000L));
         }
 
         static List<Button> parseList(JSONArray array) {
@@ -206,7 +209,8 @@ final class CloneAd {
                         optString(item, "style", "PRIMARY"),
                         optString(item, "icon", ""),
                         CloneAdStep.parseList(item.optJSONArray("steps")),
-                        optString(item, "event", EVENT_CLICK)
+                        optString(item, "event", EVENT_CLICK),
+                        item.optLong("eventDelayMs", 0L)
                 ));
             }
             return result;
