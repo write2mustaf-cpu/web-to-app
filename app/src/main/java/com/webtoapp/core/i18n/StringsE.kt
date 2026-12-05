@@ -1,8 +1,6 @@
 package com.webtoapp.core.i18n
 
-import android.content.Context
 import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalContext
 
 object StringsE {
     val previewNeedsUpdatedWebView: String get() = when (Strings.lang) {
@@ -4170,20 +4168,8 @@ object StringsE {
         AppLanguage.KOREAN -> "Shiaho가 사랑을 담아 제작"
     }
 
-    val shortcutPermissionTitle: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "需要快捷方式权限"
-        AppLanguage.ENGLISH -> "Shortcut Permission Required"
-        AppLanguage.ARABIC -> "مطلوب إذن الاختصار"
-        AppLanguage.PORTUGUESE -> "Permissão de Atalho Necessária"
-        AppLanguage.SPANISH -> "Se Requiere Permiso de Acceso Directo"
-        AppLanguage.FRENCH -> "Autorisation de Raccourci Requise"
-        AppLanguage.GERMAN -> "Verknüpfungsberechtigung erforderlich"
-        AppLanguage.RUSSIAN -> "Требуется разрешение на ярлык"
-        AppLanguage.JAPANESE -> "ショートカット権限が必要です"
-        AppLanguage.KOREAN -> "바로가기 권한 필요"
-    }
 
-    val shortcutPermissionGoToSettings: String get() = when (Strings.lang) {
+    val goToSettings: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "去设置"
         AppLanguage.ENGLISH -> "Go to Settings"
         AppLanguage.ARABIC -> "الذهاب إلى الإعدادات"
@@ -4196,39 +4182,6 @@ object StringsE {
         AppLanguage.KOREAN -> "설정으로 이동"
     }
 
-    val shortcutPermissionLater: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "稍后再说"
-        AppLanguage.ENGLISH -> "Later"
-        AppLanguage.ARABIC -> "لاحقاً"
-        AppLanguage.PORTUGUESE -> "Depois"
-        AppLanguage.SPANISH -> "Más tarde"
-        AppLanguage.FRENCH -> "Plus tard"
-        AppLanguage.GERMAN -> "Später"
-        AppLanguage.RUSSIAN -> "Позже"
-        AppLanguage.JAPANESE -> "後で"
-        AppLanguage.KOREAN -> "나중에"
-    }
-
-    val shortcutPermissionXiaomi: String
-        get() = "Detected Xiaomi/Redmi phone. You need to enable 'Desktop Shortcut' permission to create app shortcuts.\n\nGo to: Settings > App Settings > App Management > WebToApp > Permission Management > Desktop Shortcut"
-
-    val shortcutPermissionHuawei: String
-        get() = "Detected Huawei/Honor phone. You need to enable 'Create Desktop Shortcut' permission.\n\nGo to: Settings > Apps > App Management > WebToApp > Permissions > Create Desktop Shortcut"
-
-    val shortcutPermissionOppo: String
-        get() = "Detected OPPO phone. You need to enable 'Desktop Shortcut' permission.\n\nGo to: Settings > App Management > WebToApp > Permissions > Desktop Shortcut"
-
-    val shortcutPermissionVivo: String
-        get() = "Detected vivo phone. You need to enable 'Desktop Shortcut' permission.\n\nGo to: i Manager > App Management > Permission Management > WebToApp > Desktop Shortcut"
-
-    val shortcutPermissionMeizu: String
-        get() = "Detected Meizu phone. You need to enable 'Desktop Shortcut' permission.\n\nGo to: Phone Manager > Permission Management > WebToApp > Desktop Shortcut"
-
-    val shortcutPermissionSamsung: String
-        get() = "Detected Samsung phone. Please ensure the home screen is unlocked for editing.\n\nYou can also long-press the app icon and select 'Add to Home Screen' to create a shortcut."
-
-    val shortcutPermissionGeneric: String
-        get() = "The current launcher may not support creating shortcuts. Please check home screen settings or app permissions.\n\nClick 'Go to Settings' to open the app details page and check for relevant permission options."
 
     val errorUiSectionTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "错误提示"
@@ -12380,95 +12333,23 @@ object StringsE {
         AppLanguage.KOREAN -> "새 정체성"
     }
 
-    val appModifierOutputMode: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "输出方式"
-        AppLanguage.ENGLISH -> "Output mode"
-        AppLanguage.ARABIC -> "وضع الإخراج"
-        AppLanguage.PORTUGUESE -> "Modo de saída"
-        AppLanguage.SPANISH -> "Modo de salida"
-        AppLanguage.FRENCH -> "Mode de sortie"
-        AppLanguage.GERMAN -> "Ausgabemodus"
-        AppLanguage.RUSSIAN -> "Режим вывода"
-        AppLanguage.JAPANESE -> "出力方式"
-        AppLanguage.KOREAN -> "출력 방식"
-    }
 
-    val appModifierModeShortcutDesc: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "桌面快捷方式，兼容性最好，可附带开屏/激活/公告"
-        AppLanguage.ENGLISH -> "Home-screen shortcut with best compatibility; splash, activation, and notice supported"
-        AppLanguage.ARABIC -> "اختصار على الشاشة الرئيسية بأفضل توافق، مع شاشة افتتاح/تفعيل/إعلان"
-        AppLanguage.PORTUGUESE -> "Atalho na tela inicial com melhor compatibilidade; splash, ativação e aviso suportados"
-        AppLanguage.SPANISH -> "Acceso directo con mejor compatibilidad; admite splash, activación y aviso"
-        AppLanguage.FRENCH -> "Raccourci d'accueil le plus compatible ; splash, activation et annonce pris en charge"
-        AppLanguage.GERMAN -> "Startbildschirm-Verknüpfung mit bester Kompatibilität; Splash, Aktivierung und Hinweis möglich"
-        AppLanguage.RUSSIAN -> "Ярлык на рабочем столе с лучшей совместимостью; splash, активация и объявление"
-        AppLanguage.JAPANESE -> "互換性が高いホーム画面ショートカット。スプラッシュ/認証/お知らせ対応"
-        AppLanguage.KOREAN -> "호환성이 가장 좋은 홈 화면 바로가기. 스플래시/활성화/공지 지원"
-    }
 
-    val appModifierModeCloneDesc: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "重打包并安装独立副本，仅适合无签名校验的应用"
-        AppLanguage.ENGLISH -> "Repackage and install a separate copy; only for apps without signature checks"
-        AppLanguage.ARABIC -> "إعادة تعبئة وتثبيت نسخة منفصلة؛ فقط للتطبيقات بدون تحقق توقيع"
-        AppLanguage.PORTUGUESE -> "Reempacota e instala uma cópia separada; só para apps sem verificação de assinatura"
-        AppLanguage.SPANISH -> "Reempaqueta e instala una copia aparte; solo apps sin verificación de firma"
-        AppLanguage.FRENCH -> "Reconditionne et installe une copie séparée ; uniquement sans vérification de signature"
-        AppLanguage.GERMAN -> "Neu packen und separate Kopie installieren; nur ohne Signaturprüfung"
-        AppLanguage.RUSSIAN -> "Перепаковать и установить отдельную копию; только без проверки подписи"
-        AppLanguage.JAPANESE -> "再パッケージして別コピーをインストール。署名検証のないアプリ向け"
-        AppLanguage.KOREAN -> "재패키징 후 별도 사본 설치. 서명 검증 없는 앱에만 적합"
-    }
 
-    val appModifierRecommended: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "推荐"
-        AppLanguage.ENGLISH -> "Recommended"
-        AppLanguage.ARABIC -> "موصى به"
-        AppLanguage.PORTUGUESE -> "Recomendado"
-        AppLanguage.SPANISH -> "Recomendado"
-        AppLanguage.FRENCH -> "Recommandé"
-        AppLanguage.GERMAN -> "Empfohlen"
-        AppLanguage.RUSSIAN -> "Рекомендуется"
-        AppLanguage.JAPANESE -> "おすすめ"
-        AppLanguage.KOREAN -> "추천"
-    }
 
-    val appModifierCloneNeedsOriginalIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "自定义图标时暂不支持克隆安装，请改用快捷方式或恢复原图标"
-        AppLanguage.ENGLISH -> "Clone install is unavailable with a custom icon. Use shortcut mode or restore the original icon"
-        AppLanguage.ARABIC -> "تثبيت النسخة غير متاح مع أيقونة مخصصة. استخدم الاختصار أو استعد الأيقونة الأصلية"
-        AppLanguage.PORTUGUESE -> "Clone indisponível com ícone personalizado. Use atalho ou restaure o ícone original"
-        AppLanguage.SPANISH -> "El clon no está disponible con icono personalizado. Usa acceso directo o restaura el icono original"
-        AppLanguage.FRENCH -> "Clone indisponible avec une icône personnalisée. Utilisez le raccourci ou restaurez l'icône d'origine"
-        AppLanguage.GERMAN -> "Klon mit benutzerdefiniertem Symbol nicht verfügbar. Verknüpfung nutzen oder Originalsymbol wiederherstellen"
-        AppLanguage.RUSSIAN -> "Клон недоступен с пользовательской иконкой. Используйте ярлык или верните оригинальную иконку"
-        AppLanguage.JAPANESE -> "カスタムアイコン時はクローン不可。ショートカットを使うか元のアイコンに戻す"
-        AppLanguage.KOREAN -> "사용자 지정 아이콘에서는 클론 설치 불가. 바로가기를 쓰거나 원본 아이콘 복원"
-    }
 
-    val appModifierCloneNoEnhancements: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "克隆安装暂不支持开屏、激活码与公告，请改用快捷方式或关闭这些增强"
-        AppLanguage.ENGLISH -> "Clone install does not support splash, activation, or announcement. Use shortcut mode or turn these off"
-        AppLanguage.ARABIC -> "تثبيت النسخة لا يدعم الافتتاح أو التفعيل أو الإعلان. استخدم الاختصار أو أوقف هذه الميزات"
-        AppLanguage.PORTUGUESE -> "O clone não suporta splash, ativação nem anúncio. Use atalho ou desative esses recursos"
-        AppLanguage.SPANISH -> "El clon no admite splash, activación ni aviso. Usa acceso directo o desactiva estas funciones"
-        AppLanguage.FRENCH -> "Le clone ne prend pas en charge splash, activation ni annonce. Utilisez le raccourci ou désactivez-les"
-        AppLanguage.GERMAN -> "Der Klon unterstützt Splash, Aktivierung und Hinweis nicht. Verknüpfung nutzen oder diese deaktivieren"
-        AppLanguage.RUSSIAN -> "Клон не поддерживает splash, активацию и объявление. Используйте ярлык или отключите их"
-        AppLanguage.JAPANESE -> "クローンはスプラッシュ/認証/お知らせに未対応。ショートカットを使うかこれらを無効にしてください"
-        AppLanguage.KOREAN -> "클론 설치는 스플래시, 활성화, 공지를 지원하지 않습니다. 바로가기를 쓰거나 해당 기능을 끄세요"
-    }
 
     val appModifierSplitApkUnsupported: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "此应用由多个 APK 组成，暂不支持克隆。仍可创建快捷方式。"
-        AppLanguage.ENGLISH -> "Cloning split APKs is unsupported. You can still create a shortcut."
-        AppLanguage.ARABIC -> "استنساخ حزم APK المجزأة غير مدعوم. لا يزال بإمكانك إنشاء اختصار."
-        AppLanguage.PORTUGUESE -> "A clonagem de APKs divididos não é compatível. Você ainda pode criar um atalho."
-        AppLanguage.SPANISH -> "No se admite la clonación de APK divididos. Aún puedes crear un acceso directo."
-        AppLanguage.FRENCH -> "Le clonage des APK fractionnés n’est pas pris en charge. Vous pouvez toujours créer un raccourci."
-        AppLanguage.GERMAN -> "Split-APKs können nicht geklont werden. Sie können weiterhin eine Verknüpfung erstellen."
-        AppLanguage.RUSSIAN -> "Клонирование раздельных APK не поддерживается. Вы можете создать ярлык."
-        AppLanguage.JAPANESE -> "分割 APK の複製には対応していません。ショートカットは作成できます。"
-        AppLanguage.KOREAN -> "분할 APK 복제는 지원되지 않습니다. 바로가기는 만들 수 있습니다."
+        AppLanguage.CHINESE -> "此应用由多个 APK 组成，暂不支持生成副本。"
+        AppLanguage.ENGLISH -> "Cloning split APKs is unsupported."
+        AppLanguage.ARABIC -> "استنساخ حزم APK المجزأة غير مدعوم."
+        AppLanguage.PORTUGUESE -> "A clonagem de APKs divididos não é compatível."
+        AppLanguage.SPANISH -> "No se admite la clonación de APK divididos."
+        AppLanguage.FRENCH -> "Le clonage des APK fractionnés n’est pas pris en charge."
+        AppLanguage.GERMAN -> "Split-APKs können nicht geklont werden."
+        AppLanguage.RUSSIAN -> "Клонирование раздельных APK не поддерживается."
+        AppLanguage.JAPANESE -> "分割 APK の複製には対応していません。"
+        AppLanguage.KOREAN -> "분할 APK 복제는 지원되지 않습니다."
     }
 
     val appModifierInstallerUnavailable: String get() = when (Strings.lang) {
@@ -12485,16 +12366,16 @@ object StringsE {
     }
 
     val appModifierCloneEncryptedUnsupported: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "该应用启用了签名绑定加密，克隆后包名与签名改变将无法解密内容。请改用快捷方式，或以内嵌密钥/不加密方式重新导出后再克隆"
-        AppLanguage.ENGLISH -> "This app uses signature-bound encryption. A clone changes the package and signature, so its content can no longer be decrypted. Use shortcut mode, or re-export with an embedded key or without encryption before cloning"
-        AppLanguage.ARABIC -> "يستخدم هذا التطبيق تشفيرًا مرتبطًا بالتوقيع. تغيير الحزمة والتوقيع في النسخة يمنع فك التشفير. استخدم الاختصار أو أعد التصدير بمفتاح مضمّن أو بدون تشفير قبل الاستنساخ"
-        AppLanguage.PORTUGUESE -> "Este app usa criptografia vinculada à assinatura. O clone altera pacote e assinatura, impedindo a descriptografia. Use atalho ou reexporte com chave embutida ou sem criptografia antes de clonar"
-        AppLanguage.SPANISH -> "Esta app usa cifrado ligado a la firma. El clon cambia paquete y firma, impidiendo el descifrado. Usa acceso directo o reexporta con clave incrustada o sin cifrado antes de clonar"
-        AppLanguage.FRENCH -> "Cette app utilise un chiffrement lié à la signature. Le clone change le paquet et la signature, empêchant le déchiffrement. Utilisez le raccourci ou réexportez avec clé intégrée ou sans chiffrement avant de cloner"
-        AppLanguage.GERMAN -> "Diese App nutzt signaturgebundene Verschlüsselung. Der Klon ändert Paket und Signatur, sodass Inhalte nicht mehr entschlüsselt werden können. Verknüpfung nutzen oder mit eingebettetem Schlüssel bzw. ohne Verschlüsselung neu exportieren"
-        AppLanguage.RUSSIAN -> "Это приложение использует шифрование, привязанное к подписи. Клон меняет пакет и подпись, расшифровка станет невозможной. Используйте ярлык или переэкспортируйте со встроенным ключом либо без шифрования"
-        AppLanguage.JAPANESE -> "このアプリは署名紐付き暗号化を使用しています。クローンでパッケージと署名が変わると復号できません。ショートカットを使うか、埋め込み鍵または暗号化なしで再エクスポートしてからクローンしてください"
-        AppLanguage.KOREAN -> "이 앱은 서명 연동 암호화를 사용합니다. 클론 시 패키지와 서명이 바뀌어 복호화할 수 없습니다. 바로가기를 쓰거나 내장 키 또는 암호화 없이 다시 내보낸 후 클론하세요"
+        AppLanguage.CHINESE -> "该应用启用了签名绑定加密，副本会改变包名与签名，内容将无法解密。请以内嵌密钥或不加密方式重新导出后再生成副本。"
+        AppLanguage.ENGLISH -> "This app uses signature-bound encryption. A copy changes the package and signature, so its content can no longer be decrypted. Re-export with an embedded key or without encryption first."
+        AppLanguage.ARABIC -> "يستخدم هذا التطبيق تشفيرًا مرتبطًا بالتوقيع. النسخة تغيّر الحزمة والتوقيع فيتعذّر فك التشفير. أعد التصدير بمفتاح مضمّن أو بدون تشفير أولًا."
+        AppLanguage.PORTUGUESE -> "Este app usa criptografia vinculada à assinatura. A cópia altera pacote e assinatura e o conteúdo não pode ser descriptografado. Reexporte com chave embutida ou sem criptografia."
+        AppLanguage.SPANISH -> "Esta app usa cifrado ligado a la firma. La copia cambia paquete y firma y el contenido ya no se puede descifrar. Reexporta con clave incrustada o sin cifrado."
+        AppLanguage.FRENCH -> "Cette app utilise un chiffrement lié à la signature. La copie change le paquet et la signature, le contenu ne peut plus être déchiffré. Réexportez avec clé intégrée ou sans chiffrement."
+        AppLanguage.GERMAN -> "Diese App nutzt signaturgebundene Verschlüsselung. Die Kopie ändert Paket und Signatur, Inhalte sind nicht mehr entschlüsselbar. Neu exportieren mit eingebettetem Schlüssel oder ohne Verschlüsselung."
+        AppLanguage.RUSSIAN -> "Приложение использует шифрование, привязанное к подписи. Копия меняет пакет и подпись, содержимое не расшифровать. Переэкспортируйте со встроенным ключом или без шифрования."
+        AppLanguage.JAPANESE -> "このアプリは署名紐付き暗号化を使用しています。コピーでパッケージと署名が変わり復号できません。埋め込み鍵または暗号化なしで再エクスポートしてください。"
+        AppLanguage.KOREAN -> "이 앱은 서명 연동 암호화를 사용합니다. 사본은 패키지와 서명이 바뀌어 복호화할 수 없습니다. 내장 키 또는 암호화 없이 다시 내보내세요."
     }
 
     val appModifierPackageInUse: String get() = when (Strings.lang) {
@@ -12510,18 +12391,6 @@ object StringsE {
         AppLanguage.KOREAN -> "이 패키지는 이미 설치되어 있습니다. 다른 패키지를 선택하거나 해당 앱을 먼저 제거하세요"
     }
 
-    val appModifierShortcutHint: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "快捷方式会请求桌面固定权限，并尽量保留开屏、激活码与公告配置。"
-        AppLanguage.ENGLISH -> "Shortcut mode asks to pin on the home screen and keeps splash, activation, and announcement settings when possible."
-        AppLanguage.ARABIC -> "وضع الاختصار يطلب التثبيت على الشاشة الرئيسية ويحتفظ بإعدادات الافتتاح والتفعيل والإعلان قدر الإمكان."
-        AppLanguage.PORTUGUESE -> "O modo atalho pede fixação na tela inicial e mantém splash, ativação e anúncio quando possível."
-        AppLanguage.SPANISH -> "El modo acceso directo pide fijar en el inicio y conserva splash, activación y aviso cuando es posible."
-        AppLanguage.FRENCH -> "Le mode raccourci demande l'épinglage à l'accueil et conserve splash, activation et annonce si possible."
-        AppLanguage.GERMAN -> "Der Verknüpfungsmodus bittet um Anheften und behält Splash, Aktivierung und Hinweis nach Möglichkeit bei."
-        AppLanguage.RUSSIAN -> "Режим ярлыка запрашивает закрепление на рабочем столе и сохраняет splash, активацию и объявление, если возможно."
-        AppLanguage.JAPANESE -> "ショートカットはホーム固定を要求し、可能な限りスプラッシュ/認証/お知らせを保持します。"
-        AppLanguage.KOREAN -> "바로가기 모드는 홈 화면 고정을 요청하며 가능하면 스플래시, 활성화, 공지 설정을 유지합니다."
-    }
 
     val appModifierWorking: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "处理中…"
@@ -16090,6 +15959,2629 @@ object StringsE {
         AppLanguage.RUSSIAN -> "Попробуйте другое ключевое слово"
         AppLanguage.JAPANESE -> "別のキーワードをお試しください"
         AppLanguage.KOREAN -> "다른 키워드를 시도해 보세요"
+    }
+
+
+    val cloneModeDesc: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重新打包并安装独立副本，内置开屏/激活/广告屏与最佳兼容性"
+        AppLanguage.ENGLISH -> "Repackage and install a separate copy with splash, activation, and ad screens plus best compatibility"
+        AppLanguage.ARABIC -> "إعادة تعبئة وتثبيت نسخة منفصلة مع شاشة افتتاح/تفعيل/إعلان وأفضل توافق"
+        AppLanguage.PORTUGUESE -> "Reempacota e instala uma cópia separada com telas de splash, ativação e anúncio, com a melhor compatibilidade"
+        AppLanguage.SPANISH -> "Reempaqueta e instala una copia aparte con pantallas de splash, activación y anuncio, con la mejor compatibilidad"
+        AppLanguage.FRENCH -> "Reconditionne et installe une copie séparée avec écrans de démarrage, activation et annonce, pour une compatibilité maximale"
+        AppLanguage.GERMAN -> "Neu packen und eine separate Kopie mit Splash-, Aktivierungs- und Werbebildschirmen installieren – bestmöglich kompatibel"
+        AppLanguage.RUSSIAN -> "Перепаковать и установить отдельную копию с экранами запуска, активации и рекламы и лучшей совместимостью"
+        AppLanguage.JAPANESE -> "再パッケージして別コピーをインストール。スプラッシュ/認証/広告画面と最高の互換性を内蔵"
+        AppLanguage.KOREAN -> "재패키징 후 스플래시/활성화/광고 화면과 최고 호환성을 갖춘 별도 사본 설치"
+    }
+
+    val cloneStartupOptions: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "启动屏选项"
+        AppLanguage.ENGLISH -> "Startup screens"
+        AppLanguage.ARABIC -> "خيارات شاشات البدء"
+        AppLanguage.PORTUGUESE -> "Telas de inicialização"
+        AppLanguage.SPANISH -> "Pantallas de inicio"
+        AppLanguage.FRENCH -> "Écrans de démarrage"
+        AppLanguage.GERMAN -> "Startbildschirme"
+        AppLanguage.RUSSIAN -> "Экраны запуска"
+        AppLanguage.JAPANESE -> "起動画面オプション"
+        AppLanguage.KOREAN -> "시작 화면 옵션"
+    }
+
+    val cloneOptionAd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "广告屏"
+        AppLanguage.ENGLISH -> "Ad screen"
+        AppLanguage.ARABIC -> "شاشة إعلان"
+        AppLanguage.PORTUGUESE -> "Tela de anúncio"
+        AppLanguage.SPANISH -> "Pantalla de anuncio"
+        AppLanguage.FRENCH -> "Écran d'annonce"
+        AppLanguage.GERMAN -> "Werbebildschirm"
+        AppLanguage.RUSSIAN -> "Экран рекламы"
+        AppLanguage.JAPANESE -> "広告画面"
+        AppLanguage.KOREAN -> "광고 화면"
+    }
+
+    val cloneOptionAdDesc: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "启动时显示全屏、弹窗、底部面板、横幅、Toast 或轮播广告"
+        AppLanguage.ENGLISH -> "Show a fullscreen, dialog, bottom sheet, banner, toast, or carousel ad on launch"
+        AppLanguage.ARABIC -> "اعرض إعلانًا ملء الشاشة أو نافذة أو لوحة سفلية أو شريطًا أو Toast أو دوّارًا عند التشغيل"
+        AppLanguage.PORTUGUESE -> "Exibe anúncio em tela cheia, diálogo, painel inferior, banner, toast ou carrossel na abertura"
+        AppLanguage.SPANISH -> "Muestra un anuncio a pantalla completa, diálogo, panel inferior, banner, toast o carrusel al abrir"
+        AppLanguage.FRENCH -> "Affiche une annonce plein écran, boîte de dialogue, panneau, bannière, toast ou carrousel au lancement"
+        AppLanguage.GERMAN -> "Zeigt beim Start eine Vollbild-, Dialog-, Bottom-Sheet-, Banner-, Toast- oder Karussell-Anzeige"
+        AppLanguage.RUSSIAN -> "Показывать при запуске полноэкранную, диалоговую, нижнюю, баннерную, toast- или карусельную рекламу"
+        AppLanguage.JAPANESE -> "起動時に全画面/ダイアログ/ボトムシート/バナー/Toast/カルーセル広告を表示"
+        AppLanguage.KOREAN -> "실행 시 전체 화면/대화상자/하단 시트/배너/토스트/캐러셀 광고 표시"
+    }
+
+    val cloneAdTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "广告屏"
+        AppLanguage.ENGLISH -> "Ad screen"
+        AppLanguage.ARABIC -> "شاشة إعلان"
+        AppLanguage.PORTUGUESE -> "Tela de anúncio"
+        AppLanguage.SPANISH -> "Pantalla de anuncio"
+        AppLanguage.FRENCH -> "Écran d'annonce"
+        AppLanguage.GERMAN -> "Werbebildschirm"
+        AppLanguage.RUSSIAN -> "Экран рекламы"
+        AppLanguage.JAPANESE -> "広告画面"
+        AppLanguage.KOREAN -> "광고 화면"
+    }
+
+    val cloneAdDesc: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "在副本启动时显示一个或多个广告，可设置形式、内容、时机、定向与外观"
+        AppLanguage.ENGLISH -> "Show one or more ads when the copy launches, with format, content, timing, targeting, and appearance"
+        AppLanguage.ARABIC -> "اعرض إعلانًا أو أكثر عند تشغيل النسخة، مع الشكل والمحتوى والتوقيت والاستهداف والمظهر"
+        AppLanguage.PORTUGUESE -> "Exibe um ou mais anúncios ao abrir a cópia, com formato, conteúdo, momento, segmentação e aparência"
+        AppLanguage.SPANISH -> "Muestra uno o más anuncios al abrir la copia, con formato, contenido, momento, segmentación y apariencia"
+        AppLanguage.FRENCH -> "Affichez une ou plusieurs annonces au lancement de la copie, avec format, contenu, moment, ciblage et apparence"
+        AppLanguage.GERMAN -> "Zeigt beim Start der Kopie eine oder mehrere Anzeigen – mit Format, Inhalt, Zeitpunkt, Zielgruppe und Aussehen"
+        AppLanguage.RUSSIAN -> "Показывать одну или несколько реклам при запуске копии: формат, контент, время, таргетинг и оформление"
+        AppLanguage.JAPANESE -> "コピー起動時に1つ以上の広告を表示。形式・内容・タイミング・ターゲティング・外観を設定"
+        AppLanguage.KOREAN -> "사본 실행 시 하나 이상의 광고를 표시합니다. 형식, 내용, 시점, 타겟팅, 모양 설정"
+    }
+
+    val cloneAdBackgroundColor: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "背景颜色 (AARRGGBB)"
+        AppLanguage.ENGLISH -> "Background color (AARRGGBB)"
+        AppLanguage.ARABIC -> "لون الخلفية (AARRGGBB)"
+        AppLanguage.PORTUGUESE -> "Cor de fundo (AARRGGBB)"
+        AppLanguage.SPANISH -> "Color de fondo (AARRGGBB)"
+        AppLanguage.FRENCH -> "Couleur d'arrière-plan (AARRGGBB)"
+        AppLanguage.GERMAN -> "Hintergrundfarbe (AARRGGBB)"
+        AppLanguage.RUSSIAN -> "Цвет фона (AARRGGBB)"
+        AppLanguage.JAPANESE -> "背景色 (AARRGGBB)"
+        AppLanguage.KOREAN -> "배경 색상 (AARRGGBB)"
+    }
+
+    val cloneAdGradientStart: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "渐变起点 (AARRGGBB)"
+        AppLanguage.ENGLISH -> "Gradient start (AARRGGBB)"
+        AppLanguage.ARABIC -> "بداية التدرج (AARRGGBB)"
+        AppLanguage.PORTUGUESE -> "Início do gradiente (AARRGGBB)"
+        AppLanguage.SPANISH -> "Inicio del degradado (AARRGGBB)"
+        AppLanguage.FRENCH -> "Début du dégradé (AARRGGBB)"
+        AppLanguage.GERMAN -> "Verlaufsanfang (AARRGGBB)"
+        AppLanguage.RUSSIAN -> "Начало градиента (AARRGGBB)"
+        AppLanguage.JAPANESE -> "グラデーション開始 (AARRGGBB)"
+        AppLanguage.KOREAN -> "그라데이션 시작 (AARRGGBB)"
+    }
+
+    val cloneAdGradientEnd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "渐变终点 (AARRGGBB)"
+        AppLanguage.ENGLISH -> "Gradient end (AARRGGBB)"
+        AppLanguage.ARABIC -> "نهاية التدرج (AARRGGBB)"
+        AppLanguage.PORTUGUESE -> "Fim do gradiente (AARRGGBB)"
+        AppLanguage.SPANISH -> "Fin del degradado (AARRGGBB)"
+        AppLanguage.FRENCH -> "Fin du dégradé (AARRGGBB)"
+        AppLanguage.GERMAN -> "Verlaufsende (AARRGGBB)"
+        AppLanguage.RUSSIAN -> "Конец градиента (AARRGGBB)"
+        AppLanguage.JAPANESE -> "グラデーション終了 (AARRGGBB)"
+        AppLanguage.KOREAN -> "그라데이션 끝 (AARRGGBB)"
+    }
+
+    val cloneAdBackgroundImage: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "背景图片"
+        AppLanguage.ENGLISH -> "Background image"
+        AppLanguage.ARABIC -> "صورة الخلفية"
+        AppLanguage.PORTUGUESE -> "Imagem de fundo"
+        AppLanguage.SPANISH -> "Imagen de fondo"
+        AppLanguage.FRENCH -> "Image d'arrière-plan"
+        AppLanguage.GERMAN -> "Hintergrundbild"
+        AppLanguage.RUSSIAN -> "Фоновое изображение"
+        AppLanguage.JAPANESE -> "背景画像"
+        AppLanguage.KOREAN -> "배경 이미지"
+    }
+
+    val cloneAdSlideMedia: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "幻灯片媒体"
+        AppLanguage.ENGLISH -> "Slide media"
+        AppLanguage.ARABIC -> "وسائط الشريحة"
+        AppLanguage.PORTUGUESE -> "Mídia do slide"
+        AppLanguage.SPANISH -> "Multimedia de la diapositiva"
+        AppLanguage.FRENCH -> "Média de la diapositive"
+        AppLanguage.GERMAN -> "Folienmedien"
+        AppLanguage.RUSSIAN -> "Медиа слайда"
+        AppLanguage.JAPANESE -> "スライドのメディア"
+        AppLanguage.KOREAN -> "슬라이드 미디어"
+    }
+
+    val cloneAdSlideBackground: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "幻灯片背景 (AARRGGBB)"
+        AppLanguage.ENGLISH -> "Slide background (AARRGGBB)"
+        AppLanguage.ARABIC -> "خلفية الشريحة (AARRGGBB)"
+        AppLanguage.PORTUGUESE -> "Fundo do slide (AARRGGBB)"
+        AppLanguage.SPANISH -> "Fondo de la diapositiva (AARRGGBB)"
+        AppLanguage.FRENCH -> "Fond de la diapositive (AARRGGBB)"
+        AppLanguage.GERMAN -> "Folienhintergrund (AARRGGBB)"
+        AppLanguage.RUSSIAN -> "Фон слайда (AARRGGBB)"
+        AppLanguage.JAPANESE -> "スライド背景 (AARRGGBB)"
+        AppLanguage.KOREAN -> "슬라이드 배경 (AARRGGBB)"
+    }
+
+    val cloneAdActivationButton: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "激活按钮文字"
+        AppLanguage.ENGLISH -> "Activation button text"
+        AppLanguage.ARABIC -> "نص زر التفعيل"
+        AppLanguage.PORTUGUESE -> "Texto do botão de ativação"
+        AppLanguage.SPANISH -> "Texto del botón de activación"
+        AppLanguage.FRENCH -> "Texte du bouton d'activation"
+        AppLanguage.GERMAN -> "Text der Aktivierungsschaltfläche"
+        AppLanguage.RUSSIAN -> "Текст кнопки активации"
+        AppLanguage.JAPANESE -> "有効化ボタンの文字"
+        AppLanguage.KOREAN -> "활성화 버튼 텍스트"
+    }
+
+    val cloneAdActivationSuccess: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "成功提示"
+        AppLanguage.ENGLISH -> "Success message"
+        AppLanguage.ARABIC -> "رسالة النجاح"
+        AppLanguage.PORTUGUESE -> "Mensagem de sucesso"
+        AppLanguage.SPANISH -> "Mensaje de éxito"
+        AppLanguage.FRENCH -> "Message de réussite"
+        AppLanguage.GERMAN -> "Erfolgsmeldung"
+        AppLanguage.RUSSIAN -> "Сообщение об успехе"
+        AppLanguage.JAPANESE -> "成功メッセージ"
+        AppLanguage.KOREAN -> "성공 메시지"
+    }
+
+    val cloneAdActivationFailure: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "失败提示"
+        AppLanguage.ENGLISH -> "Failure message"
+        AppLanguage.ARABIC -> "رسالة الفشل"
+        AppLanguage.PORTUGUESE -> "Mensagem de falha"
+        AppLanguage.SPANISH -> "Mensaje de fallo"
+        AppLanguage.FRENCH -> "Message d'échec"
+        AppLanguage.GERMAN -> "Fehlermeldung"
+        AppLanguage.RUSSIAN -> "Сообщение об ошибке"
+        AppLanguage.JAPANESE -> "失敗メッセージ"
+        AppLanguage.KOREAN -> "실패 메시지"
+    }
+
+    val cloneAdAdd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "添加广告"
+        AppLanguage.ENGLISH -> "Add ad"
+        AppLanguage.ARABIC -> "إضافة إعلان"
+        AppLanguage.PORTUGUESE -> "Adicionar anúncio"
+        AppLanguage.SPANISH -> "Añadir anuncio"
+        AppLanguage.FRENCH -> "Ajouter une annonce"
+        AppLanguage.GERMAN -> "Anzeige hinzufügen"
+        AppLanguage.RUSSIAN -> "Добавить рекламу"
+        AppLanguage.JAPANESE -> "広告を追加"
+        AppLanguage.KOREAN -> "광고 추가"
+    }
+
+    val cloneAdEmpty: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "还没有广告。添加一个，或从模板开始。"
+        AppLanguage.ENGLISH -> "No ads yet. Add one or start from a template."
+        AppLanguage.ARABIC -> "لا توجد إعلانات بعد. أضف إعلانًا أو ابدأ من قالب."
+        AppLanguage.PORTUGUESE -> "Ainda não há anúncios. Adicione um ou comece por um modelo."
+        AppLanguage.SPANISH -> "Aún no hay anuncios. Añade uno o empieza con una plantilla."
+        AppLanguage.FRENCH -> "Aucune annonce. Ajoutez-en une ou partez d'un modèle."
+        AppLanguage.GERMAN -> "Noch keine Anzeigen. Fügen Sie eine hinzu oder starten Sie mit einer Vorlage."
+        AppLanguage.RUSSIAN -> "Рекламы пока нет. Добавьте её или начните с шаблона."
+        AppLanguage.JAPANESE -> "広告はまだありません。追加するかテンプレートから始めてください。"
+        AppLanguage.KOREAN -> "아직 광고가 없습니다. 추가하거나 템플릿으로 시작하세요."
+    }
+
+    val cloneAdFormat: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "形式"
+        AppLanguage.ENGLISH -> "Format"
+        AppLanguage.ARABIC -> "الشكل"
+        AppLanguage.PORTUGUESE -> "Formato"
+        AppLanguage.SPANISH -> "Formato"
+        AppLanguage.FRENCH -> "Format"
+        AppLanguage.GERMAN -> "Format"
+        AppLanguage.RUSSIAN -> "Формат"
+        AppLanguage.JAPANESE -> "形式"
+        AppLanguage.KOREAN -> "형식"
+    }
+
+    val cloneAdPriority: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "优先级"
+        AppLanguage.ENGLISH -> "Priority"
+        AppLanguage.ARABIC -> "الأولوية"
+        AppLanguage.PORTUGUESE -> "Prioridade"
+        AppLanguage.SPANISH -> "Prioridad"
+        AppLanguage.FRENCH -> "Priorité"
+        AppLanguage.GERMAN -> "Priorität"
+        AppLanguage.RUSSIAN -> "Приоритет"
+        AppLanguage.JAPANESE -> "優先度"
+        AppLanguage.KOREAN -> "우선순위"
+    }
+
+    val cloneAdRichText: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "富文本（HTML）"
+        AppLanguage.ENGLISH -> "Rich text (HTML)"
+        AppLanguage.ARABIC -> "نص منسق (HTML)"
+        AppLanguage.PORTUGUESE -> "Texto rico (HTML)"
+        AppLanguage.SPANISH -> "Texto enriquecido (HTML)"
+        AppLanguage.FRENCH -> "Texte enrichi (HTML)"
+        AppLanguage.GERMAN -> "Formatierter Text (HTML)"
+        AppLanguage.RUSSIAN -> "Форматированный текст (HTML)"
+        AppLanguage.JAPANESE -> "リッチテキスト（HTML）"
+        AppLanguage.KOREAN -> "리치 텍스트(HTML)"
+    }
+
+    val cloneAdMedia: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "媒体"
+        AppLanguage.ENGLISH -> "Media"
+        AppLanguage.ARABIC -> "الوسائط"
+        AppLanguage.PORTUGUESE -> "Mídia"
+        AppLanguage.SPANISH -> "Multimedia"
+        AppLanguage.FRENCH -> "Média"
+        AppLanguage.GERMAN -> "Medien"
+        AppLanguage.RUSSIAN -> "Медиа"
+        AppLanguage.JAPANESE -> "メディア"
+        AppLanguage.KOREAN -> "미디어"
+    }
+
+    val cloneAdButtons: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "按钮（最多 3 个）"
+        AppLanguage.ENGLISH -> "Buttons (up to 3)"
+        AppLanguage.ARABIC -> "أزرار (حتى 3)"
+        AppLanguage.PORTUGUESE -> "Botões (até 3)"
+        AppLanguage.SPANISH -> "Botones (hasta 3)"
+        AppLanguage.FRENCH -> "Boutons (3 max.)"
+        AppLanguage.GERMAN -> "Schaltflächen (max. 3)"
+        AppLanguage.RUSSIAN -> "Кнопки (до 3)"
+        AppLanguage.JAPANESE -> "ボタン（最大3個）"
+        AppLanguage.KOREAN -> "버튼(최대 3개)"
+    }
+
+    val cloneAdButtonLabel: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "按钮文字"
+        AppLanguage.ENGLISH -> "Button label"
+        AppLanguage.ARABIC -> "نص الزر"
+        AppLanguage.PORTUGUESE -> "Rótulo do botão"
+        AppLanguage.SPANISH -> "Texto del botón"
+        AppLanguage.FRENCH -> "Libellé du bouton"
+        AppLanguage.GERMAN -> "Schaltflächentext"
+        AppLanguage.RUSSIAN -> "Текст кнопки"
+        AppLanguage.JAPANESE -> "ボタン文字"
+        AppLanguage.KOREAN -> "버튼 텍스트"
+    }
+
+    val cloneAdButtonValue: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "按钮值"
+        AppLanguage.ENGLISH -> "Button value"
+        AppLanguage.ARABIC -> "قيمة الزر"
+        AppLanguage.PORTUGUESE -> "Valor do botão"
+        AppLanguage.SPANISH -> "Valor del botón"
+        AppLanguage.FRENCH -> "Valeur du bouton"
+        AppLanguage.GERMAN -> "Schaltflächenwert"
+        AppLanguage.RUSSIAN -> "Значение кнопки"
+        AppLanguage.JAPANESE -> "ボタン値"
+        AppLanguage.KOREAN -> "버튼 값"
+    }
+
+    val cloneAdActivationField: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "显示激活码输入框"
+        AppLanguage.ENGLISH -> "Show activation code field"
+        AppLanguage.ARABIC -> "إظهار حقل كود التفعيل"
+        AppLanguage.PORTUGUESE -> "Mostrar campo de código de ativação"
+        AppLanguage.SPANISH -> "Mostrar campo de código de activación"
+        AppLanguage.FRENCH -> "Afficher le champ de code d'activation"
+        AppLanguage.GERMAN -> "Aktivierungscodefeld anzeigen"
+        AppLanguage.RUSSIAN -> "Показать поле кода активации"
+        AppLanguage.JAPANESE -> "認証コード入力欄を表示"
+        AppLanguage.KOREAN -> "활성화 코드 입력란 표시"
+    }
+
+    val cloneAdSlides: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "轮播页"
+        AppLanguage.ENGLISH -> "Slides"
+        AppLanguage.ARABIC -> "الشرائح"
+        AppLanguage.PORTUGUESE -> "Slides"
+        AppLanguage.SPANISH -> "Diapositivas"
+        AppLanguage.FRENCH -> "Diapositives"
+        AppLanguage.GERMAN -> "Folien"
+        AppLanguage.RUSSIAN -> "Слайды"
+        AppLanguage.JAPANESE -> "スライド"
+        AppLanguage.KOREAN -> "슬라이드"
+    }
+
+    val cloneAdAddSlide: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "添加一页"
+        AppLanguage.ENGLISH -> "Add slide"
+        AppLanguage.ARABIC -> "إضافة شريحة"
+        AppLanguage.PORTUGUESE -> "Adicionar slide"
+        AppLanguage.SPANISH -> "Añadir diapositiva"
+        AppLanguage.FRENCH -> "Ajouter une diapositive"
+        AppLanguage.GERMAN -> "Folie hinzufügen"
+        AppLanguage.RUSSIAN -> "Добавить слайд"
+        AppLanguage.JAPANESE -> "スライドを追加"
+        AppLanguage.KOREAN -> "슬라이드 추가"
+    }
+
+    val cloneAdTiming: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "时机"
+        AppLanguage.ENGLISH -> "Timing"
+        AppLanguage.ARABIC -> "التوقيت"
+        AppLanguage.PORTUGUESE -> "Momento"
+        AppLanguage.SPANISH -> "Momento"
+        AppLanguage.FRENCH -> "Moment"
+        AppLanguage.GERMAN -> "Zeitpunkt"
+        AppLanguage.RUSSIAN -> "Время"
+        AppLanguage.JAPANESE -> "タイミング"
+        AppLanguage.KOREAN -> "시점"
+    }
+
+    val cloneAdDelay: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "延迟（毫秒）"
+        AppLanguage.ENGLISH -> "Delay (ms)"
+        AppLanguage.ARABIC -> "التأخير (مللي ثانية)"
+        AppLanguage.PORTUGUESE -> "Atraso (ms)"
+        AppLanguage.SPANISH -> "Retraso (ms)"
+        AppLanguage.FRENCH -> "Délai (ms)"
+        AppLanguage.GERMAN -> "Verzögerung (ms)"
+        AppLanguage.RUSSIAN -> "Задержка (мс)"
+        AppLanguage.JAPANESE -> "遅延（ミリ秒）"
+        AppLanguage.KOREAN -> "지연(ms)"
+    }
+
+    val cloneAdAutoClose: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "自动关闭（毫秒，0 = 不自动）"
+        AppLanguage.ENGLISH -> "Auto-close (ms, 0 = never)"
+        AppLanguage.ARABIC -> "إغلاق تلقائي (مللي ثانية، 0 = أبدًا)"
+        AppLanguage.PORTUGUESE -> "Fechar automático (ms, 0 = nunca)"
+        AppLanguage.SPANISH -> "Cierre automático (ms, 0 = nunca)"
+        AppLanguage.FRENCH -> "Fermeture auto (ms, 0 = jamais)"
+        AppLanguage.GERMAN -> "Auto-Schließen (ms, 0 = nie)"
+        AppLanguage.RUSSIAN -> "Автозакрытие (мс, 0 = никогда)"
+        AppLanguage.JAPANESE -> "自動クローズ（ミリ秒、0 = なし）"
+        AppLanguage.KOREAN -> "자동 닫기(ms, 0 = 없음)"
+    }
+
+    val cloneAdCountdown: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "关闭倒计时（秒）"
+        AppLanguage.ENGLISH -> "Close countdown (s)"
+        AppLanguage.ARABIC -> "عدّاد الإغلاق (ث)"
+        AppLanguage.PORTUGUESE -> "Contagem para fechar (s)"
+        AppLanguage.SPANISH -> "Cuenta atrás para cerrar (s)"
+        AppLanguage.FRENCH -> "Décompte avant fermeture (s)"
+        AppLanguage.GERMAN -> "Schließen-Countdown (s)"
+        AppLanguage.RUSSIAN -> "Отсчёт до закрытия (с)"
+        AppLanguage.JAPANESE -> "閉じるまでのカウントダウン（秒）"
+        AppLanguage.KOREAN -> "닫기 카운트다운(초)"
+    }
+
+    val cloneAdCloseDelay: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "可关闭前等待（毫秒）"
+        AppLanguage.ENGLISH -> "Close enabled after (ms)"
+        AppLanguage.ARABIC -> "تفعيل الإغلاق بعد (مللي ثانية)"
+        AppLanguage.PORTUGUESE -> "Fechar após (ms)"
+        AppLanguage.SPANISH -> "Cerrar tras (ms)"
+        AppLanguage.FRENCH -> "Fermeture après (ms)"
+        AppLanguage.GERMAN -> "Schließen nach (ms)"
+        AppLanguage.RUSSIAN -> "Закрытие доступно через (мс)"
+        AppLanguage.JAPANESE -> "閉じられるまで（ミリ秒）"
+        AppLanguage.KOREAN -> "닫기 가능까지(ms)"
+    }
+
+    val cloneAdNeverShow: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "允许“不再显示”"
+        AppLanguage.ENGLISH -> "Allow \"Don't show again\""
+        AppLanguage.ARABIC -> "السماح بـ\"عدم الإظهار مرة أخرى\""
+        AppLanguage.PORTUGUESE -> "Permitir \"Não mostrar novamente\""
+        AppLanguage.SPANISH -> "Permitir \"No volver a mostrar\""
+        AppLanguage.FRENCH -> "Autoriser « Ne plus afficher »"
+        AppLanguage.GERMAN -> "\"Nicht mehr anzeigen\" erlauben"
+        AppLanguage.RUSSIAN -> "Разрешить «Больше не показывать»"
+        AppLanguage.JAPANESE -> "「今後表示しない」を許可"
+        AppLanguage.KOREAN -> "'다시 표시 안 함' 허용"
+    }
+
+    val cloneAdScheduleWindow: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "排期（yyyy-MM-dd，留空不限制）"
+        AppLanguage.ENGLISH -> "Schedule (yyyy-MM-dd, empty = always)"
+        AppLanguage.ARABIC -> "الجدولة (yyyy-MM-dd، فارغ = دائمًا)"
+        AppLanguage.PORTUGUESE -> "Agenda (yyyy-MM-dd, vazio = sempre)"
+        AppLanguage.SPANISH -> "Programación (yyyy-MM-dd, vacío = siempre)"
+        AppLanguage.FRENCH -> "Planification (yyyy-MM-dd, vide = toujours)"
+        AppLanguage.GERMAN -> "Zeitraum (yyyy-MM-dd, leer = immer)"
+        AppLanguage.RUSSIAN -> "Расписание (yyyy-MM-dd, пусто = всегда)"
+        AppLanguage.JAPANESE -> "スケジュール（yyyy-MM-dd、空欄 = 常時）"
+        AppLanguage.KOREAN -> "일정(yyyy-MM-dd, 비우면 항상)"
+    }
+
+    val cloneAdTargeting: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "定向"
+        AppLanguage.ENGLISH -> "Targeting"
+        AppLanguage.ARABIC -> "الاستهداف"
+        AppLanguage.PORTUGUESE -> "Segmentação"
+        AppLanguage.SPANISH -> "Segmentación"
+        AppLanguage.FRENCH -> "Ciblage"
+        AppLanguage.GERMAN -> "Zielgruppe"
+        AppLanguage.RUSSIAN -> "Таргетинг"
+        AppLanguage.JAPANESE -> "ターゲティング"
+        AppLanguage.KOREAN -> "타겟팅"
+    }
+
+    val cloneAdVersionRange: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "应用版本号范围（0 = 不限）"
+        AppLanguage.ENGLISH -> "App version code range (0 = any)"
+        AppLanguage.ARABIC -> "نطاق إصدار التطبيق (0 = أي)"
+        AppLanguage.PORTUGUESE -> "Intervalo de versão do app (0 = qualquer)"
+        AppLanguage.SPANISH -> "Rango de versión de la app (0 = cualquiera)"
+        AppLanguage.FRENCH -> "Plage de version de l'app (0 = toutes)"
+        AppLanguage.GERMAN -> "App-Versionsbereich (0 = alle)"
+        AppLanguage.RUSSIAN -> "Диапазон версий приложения (0 = любой)"
+        AppLanguage.JAPANESE -> "アプリバージョン範囲（0 = 指定なし）"
+        AppLanguage.KOREAN -> "앱 버전 범위(0 = 제한 없음)"
+    }
+
+    val cloneAdSdkRange: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "Android API 范围（0 = 不限）"
+        AppLanguage.ENGLISH -> "Android API range (0 = any)"
+        AppLanguage.ARABIC -> "نطاق Android API (0 = أي)"
+        AppLanguage.PORTUGUESE -> "Intervalo de API Android (0 = qualquer)"
+        AppLanguage.SPANISH -> "Rango de API Android (0 = cualquiera)"
+        AppLanguage.FRENCH -> "Plage d'API Android (0 = toutes)"
+        AppLanguage.GERMAN -> "Android-API-Bereich (0 = alle)"
+        AppLanguage.RUSSIAN -> "Диапазон Android API (0 = любой)"
+        AppLanguage.JAPANESE -> "Android API 範囲（0 = 指定なし）"
+        AppLanguage.KOREAN -> "Android API 범위(0 = 제한 없음)"
+    }
+
+    val cloneAdLanguages: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "设备语言（逗号分隔，如 zh,en）"
+        AppLanguage.ENGLISH -> "Device languages (comma separated, e.g. zh,en)"
+        AppLanguage.ARABIC -> "لغات الجهاز (مفصولة بفواصل، مثل zh,en)"
+        AppLanguage.PORTUGUESE -> "Idiomas do dispositivo (separados por vírgula, ex.: zh,en)"
+        AppLanguage.SPANISH -> "Idiomas del dispositivo (separados por comas, p. ej. zh,en)"
+        AppLanguage.FRENCH -> "Langues de l'appareil (séparées par des virgules, ex. zh,en)"
+        AppLanguage.GERMAN -> "Gerätesprachen (kommagetrennt, z. B. zh,en)"
+        AppLanguage.RUSSIAN -> "Языки устройства (через запятую, напр. zh,en)"
+        AppLanguage.JAPANESE -> "端末の言語（カンマ区切り、例 zh,en）"
+        AppLanguage.KOREAN -> "기기 언어(쉼표 구분, 예: zh,en)"
+    }
+
+    val cloneAdAppearance: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "外观"
+        AppLanguage.ENGLISH -> "Appearance"
+        AppLanguage.ARABIC -> "المظهر"
+        AppLanguage.PORTUGUESE -> "Aparência"
+        AppLanguage.SPANISH -> "Apariencia"
+        AppLanguage.FRENCH -> "Apparence"
+        AppLanguage.GERMAN -> "Aussehen"
+        AppLanguage.RUSSIAN -> "Оформление"
+        AppLanguage.JAPANESE -> "外観"
+        AppLanguage.KOREAN -> "모양"
+    }
+
+    val cloneAdCornerRadius: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "圆角（dp）"
+        AppLanguage.ENGLISH -> "Corner radius (dp)"
+        AppLanguage.ARABIC -> "نصف قطر الزوايا (dp)"
+        AppLanguage.PORTUGUESE -> "Raio dos cantos (dp)"
+        AppLanguage.SPANISH -> "Radio de esquinas (dp)"
+        AppLanguage.FRENCH -> "Rayon des coins (dp)"
+        AppLanguage.GERMAN -> "Eckenradius (dp)"
+        AppLanguage.RUSSIAN -> "Радиус углов (dp)"
+        AppLanguage.JAPANESE -> "角の丸み（dp）"
+        AppLanguage.KOREAN -> "모서리 반경(dp)"
+    }
+
+    val cloneAdElevation: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "阴影（dp）"
+        AppLanguage.ENGLISH -> "Shadow (dp)"
+        AppLanguage.ARABIC -> "الظل (dp)"
+        AppLanguage.PORTUGUESE -> "Sombra (dp)"
+        AppLanguage.SPANISH -> "Sombra (dp)"
+        AppLanguage.FRENCH -> "Ombre (dp)"
+        AppLanguage.GERMAN -> "Schatten (dp)"
+        AppLanguage.RUSSIAN -> "Тень (dp)"
+        AppLanguage.JAPANESE -> "影（dp）"
+        AppLanguage.KOREAN -> "그림자(dp)"
+    }
+
+    val cloneAdDim: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "背景遮罩（0–0.9）"
+        AppLanguage.ENGLISH -> "Backdrop dim (0–0.9)"
+        AppLanguage.ARABIC -> "تعتيم الخلفية (0–0.9)"
+        AppLanguage.PORTUGUESE -> "Escurecer fundo (0–0.9)"
+        AppLanguage.SPANISH -> "Atenuar fondo (0–0.9)"
+        AppLanguage.FRENCH -> "Assombrir l'arrière-plan (0–0,9)"
+        AppLanguage.GERMAN -> "Hintergrund abdunkeln (0–0,9)"
+        AppLanguage.RUSSIAN -> "Затемнение фона (0–0.9)"
+        AppLanguage.JAPANESE -> "背景の暗さ（0–0.9）"
+        AppLanguage.KOREAN -> "배경 어둡게(0–0.9)"
+    }
+
+    val cloneAdAccent: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "强调色（AARRGGBB，留空跟随主题）"
+        AppLanguage.ENGLISH -> "Accent color (AARRGGBB, empty = theme)"
+        AppLanguage.ARABIC -> "لون التمييز (AARRGGBB، فارغ = السمة)"
+        AppLanguage.PORTUGUESE -> "Cor de destaque (AARRGGBB, vazio = tema)"
+        AppLanguage.SPANISH -> "Color de acento (AARRGGBB, vacío = tema)"
+        AppLanguage.FRENCH -> "Couleur d'accent (AARRGGBB, vide = thème)"
+        AppLanguage.GERMAN -> "Akzentfarbe (AARRGGBB, leer = Theme)"
+        AppLanguage.RUSSIAN -> "Акцентный цвет (AARRGGBB, пусто = тема)"
+        AppLanguage.JAPANESE -> "アクセント色（AARRGGBB、空欄 = テーマ）"
+        AppLanguage.KOREAN -> "강조 색상(AARRGGBB, 비우면 테마)"
+    }
+
+    val cloneAdShowClose: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "显示关闭按钮"
+        AppLanguage.ENGLISH -> "Show close button"
+        AppLanguage.ARABIC -> "إظهار زر الإغلاق"
+        AppLanguage.PORTUGUESE -> "Mostrar botão fechar"
+        AppLanguage.SPANISH -> "Mostrar botón cerrar"
+        AppLanguage.FRENCH -> "Afficher le bouton fermer"
+        AppLanguage.GERMAN -> "Schließen-Schaltfläche anzeigen"
+        AppLanguage.RUSSIAN -> "Показать кнопку закрытия"
+        AppLanguage.JAPANESE -> "閉じるボタンを表示"
+        AppLanguage.KOREAN -> "닫기 버튼 표시"
+    }
+
+    val cloneAdPreview: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "预览"
+        AppLanguage.ENGLISH -> "Preview"
+        AppLanguage.ARABIC -> "معاينة"
+        AppLanguage.PORTUGUESE -> "Pré-visualizar"
+        AppLanguage.SPANISH -> "Vista previa"
+        AppLanguage.FRENCH -> "Aperçu"
+        AppLanguage.GERMAN -> "Vorschau"
+        AppLanguage.RUSSIAN -> "Предпросмотр"
+        AppLanguage.JAPANESE -> "プレビュー"
+        AppLanguage.KOREAN -> "미리보기"
+    }
+
+    val cloneAdTestShow: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "测试显示"
+        AppLanguage.ENGLISH -> "Test show"
+        AppLanguage.ARABIC -> "اختبار العرض"
+        AppLanguage.PORTUGUESE -> "Testar exibição"
+        AppLanguage.SPANISH -> "Probar visualización"
+        AppLanguage.FRENCH -> "Tester l'affichage"
+        AppLanguage.GERMAN -> "Testanzeige"
+        AppLanguage.RUSSIAN -> "Тестовый показ"
+        AppLanguage.JAPANESE -> "テスト表示"
+        AppLanguage.KOREAN -> "테스트 표시"
+    }
+
+    val cloneAdResetState: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重置预览状态"
+        AppLanguage.ENGLISH -> "Reset preview state"
+        AppLanguage.ARABIC -> "إعادة ضبط حالة المعاينة"
+        AppLanguage.PORTUGUESE -> "Redefinir pré-visualização"
+        AppLanguage.SPANISH -> "Restablecer vista previa"
+        AppLanguage.FRENCH -> "Réinitialiser l'aperçu"
+        AppLanguage.GERMAN -> "Vorschau zurücksetzen"
+        AppLanguage.RUSSIAN -> "Сбросить состояние предпросмотра"
+        AppLanguage.JAPANESE -> "プレビュー状態をリセット"
+        AppLanguage.KOREAN -> "미리보기 상태 초기화"
+    }
+
+    val cloneAdExport: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "导出 JSON"
+        AppLanguage.ENGLISH -> "Export JSON"
+        AppLanguage.ARABIC -> "تصدير JSON"
+        AppLanguage.PORTUGUESE -> "Exportar JSON"
+        AppLanguage.SPANISH -> "Exportar JSON"
+        AppLanguage.FRENCH -> "Exporter JSON"
+        AppLanguage.GERMAN -> "JSON exportieren"
+        AppLanguage.RUSSIAN -> "Экспорт JSON"
+        AppLanguage.JAPANESE -> "JSON を書き出す"
+        AppLanguage.KOREAN -> "JSON 내보내기"
+    }
+
+    val cloneAdImport: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "导入 JSON"
+        AppLanguage.ENGLISH -> "Import JSON"
+        AppLanguage.ARABIC -> "استيراد JSON"
+        AppLanguage.PORTUGUESE -> "Importar JSON"
+        AppLanguage.SPANISH -> "Importar JSON"
+        AppLanguage.FRENCH -> "Importer JSON"
+        AppLanguage.GERMAN -> "JSON importieren"
+        AppLanguage.RUSSIAN -> "Импорт JSON"
+        AppLanguage.JAPANESE -> "JSON を読み込む"
+        AppLanguage.KOREAN -> "JSON 가져오기"
+    }
+
+    val cloneAdInvalidJson: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "JSON 无效"
+        AppLanguage.ENGLISH -> "Invalid JSON"
+        AppLanguage.ARABIC -> "JSON غير صالح"
+        AppLanguage.PORTUGUESE -> "JSON inválido"
+        AppLanguage.SPANISH -> "JSON no válido"
+        AppLanguage.FRENCH -> "JSON invalide"
+        AppLanguage.GERMAN -> "Ungültiges JSON"
+        AppLanguage.RUSSIAN -> "Недопустимый JSON"
+        AppLanguage.JAPANESE -> "JSON が無効です"
+        AppLanguage.KOREAN -> "잘못된 JSON"
+    }
+
+    val cloneAdDeleteConfirm: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "删除这个广告？"
+        AppLanguage.ENGLISH -> "Delete this ad?"
+        AppLanguage.ARABIC -> "حذف هذا الإعلان؟"
+        AppLanguage.PORTUGUESE -> "Excluir este anúncio?"
+        AppLanguage.SPANISH -> "¿Eliminar este anuncio?"
+        AppLanguage.FRENCH -> "Supprimer cette annonce ?"
+        AppLanguage.GERMAN -> "Diese Anzeige löschen?"
+        AppLanguage.RUSSIAN -> "Удалить эту рекламу?"
+        AppLanguage.JAPANESE -> "この広告を削除しますか？"
+        AppLanguage.KOREAN -> "이 광고를 삭제할까요?"
+    }
+
+    val cloneAdDuplicate: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "复制"
+        AppLanguage.ENGLISH -> "Duplicate"
+        AppLanguage.ARABIC -> "تكرار"
+        AppLanguage.PORTUGUESE -> "Duplicar"
+        AppLanguage.SPANISH -> "Duplicar"
+        AppLanguage.FRENCH -> "Dupliquer"
+        AppLanguage.GERMAN -> "Duplizieren"
+        AppLanguage.RUSSIAN -> "Дублировать"
+        AppLanguage.JAPANESE -> "複製"
+        AppLanguage.KOREAN -> "복제"
+    }
+
+    val cloneAdEdit: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "编辑"
+        AppLanguage.ENGLISH -> "Edit"
+        AppLanguage.ARABIC -> "تعديل"
+        AppLanguage.PORTUGUESE -> "Editar"
+        AppLanguage.SPANISH -> "Editar"
+        AppLanguage.FRENCH -> "Modifier"
+        AppLanguage.GERMAN -> "Bearbeiten"
+        AppLanguage.RUSSIAN -> "Изменить"
+        AppLanguage.JAPANESE -> "編集"
+        AppLanguage.KOREAN -> "편집"
+    }
+
+    val cloneAdName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "广告名称"
+        AppLanguage.ENGLISH -> "Ad name"
+        AppLanguage.ARABIC -> "اسم الإعلان"
+        AppLanguage.PORTUGUESE -> "Nome do anúncio"
+        AppLanguage.SPANISH -> "Nombre del anuncio"
+        AppLanguage.FRENCH -> "Nom de l'annonce"
+        AppLanguage.GERMAN -> "Anzeigenname"
+        AppLanguage.RUSSIAN -> "Название рекламы"
+        AppLanguage.JAPANESE -> "広告名"
+        AppLanguage.KOREAN -> "광고 이름"
+    }
+
+    val cloneAdTitleField: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "标题"
+        AppLanguage.ENGLISH -> "Title"
+        AppLanguage.ARABIC -> "العنوان"
+        AppLanguage.PORTUGUESE -> "Título"
+        AppLanguage.SPANISH -> "Título"
+        AppLanguage.FRENCH -> "Titre"
+        AppLanguage.GERMAN -> "Titel"
+        AppLanguage.RUSSIAN -> "Заголовок"
+        AppLanguage.JAPANESE -> "タイトル"
+        AppLanguage.KOREAN -> "제목"
+    }
+
+    val cloneAdBodyField: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "内容"
+        AppLanguage.ENGLISH -> "Body"
+        AppLanguage.ARABIC -> "المحتوى"
+        AppLanguage.PORTUGUESE -> "Conteúdo"
+        AppLanguage.SPANISH -> "Contenido"
+        AppLanguage.FRENCH -> "Contenu"
+        AppLanguage.GERMAN -> "Inhalt"
+        AppLanguage.RUSSIAN -> "Текст"
+        AppLanguage.JAPANESE -> "本文"
+        AppLanguage.KOREAN -> "본문"
+    }
+
+    val cloneAdPickImage: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "选择图片"
+        AppLanguage.ENGLISH -> "Pick image"
+        AppLanguage.ARABIC -> "اختيار صورة"
+        AppLanguage.PORTUGUESE -> "Escolher imagem"
+        AppLanguage.SPANISH -> "Elegir imagen"
+        AppLanguage.FRENCH -> "Choisir une image"
+        AppLanguage.GERMAN -> "Bild wählen"
+        AppLanguage.RUSSIAN -> "Выбрать изображение"
+        AppLanguage.JAPANESE -> "画像を選択"
+        AppLanguage.KOREAN -> "이미지 선택"
+    }
+
+    val cloneAdPickVideo: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "选择视频"
+        AppLanguage.ENGLISH -> "Pick video"
+        AppLanguage.ARABIC -> "اختيار فيديو"
+        AppLanguage.PORTUGUESE -> "Escolher vídeo"
+        AppLanguage.SPANISH -> "Elegir vídeo"
+        AppLanguage.FRENCH -> "Choisir une vidéo"
+        AppLanguage.GERMAN -> "Video wählen"
+        AppLanguage.RUSSIAN -> "Выбрать видео"
+        AppLanguage.JAPANESE -> "動画を選択"
+        AppLanguage.KOREAN -> "동영상 선택"
+    }
+
+    val cloneAdClearMedia: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "移除媒体"
+        AppLanguage.ENGLISH -> "Remove media"
+        AppLanguage.ARABIC -> "إزالة الوسائط"
+        AppLanguage.PORTUGUESE -> "Remover mídia"
+        AppLanguage.SPANISH -> "Quitar multimedia"
+        AppLanguage.FRENCH -> "Retirer le média"
+        AppLanguage.GERMAN -> "Medien entfernen"
+        AppLanguage.RUSSIAN -> "Удалить медиа"
+        AppLanguage.JAPANESE -> "メディアを削除"
+        AppLanguage.KOREAN -> "미디어 제거"
+    }
+
+    val cloneBuildLogTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "构建日志"
+        AppLanguage.ENGLISH -> "Build log"
+        AppLanguage.ARABIC -> "سجل البناء"
+        AppLanguage.PORTUGUESE -> "Registro de build"
+        AppLanguage.SPANISH -> "Registro de compilación"
+        AppLanguage.FRENCH -> "Journal de build"
+        AppLanguage.GERMAN -> "Build-Protokoll"
+        AppLanguage.RUSSIAN -> "Журнал сборки"
+        AppLanguage.JAPANESE -> "ビルドログ"
+        AppLanguage.KOREAN -> "빌드 로그"
+    }
+
+    val cloneCopyLog: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "复制日志"
+        AppLanguage.ENGLISH -> "Copy log"
+        AppLanguage.ARABIC -> "نسخ السجل"
+        AppLanguage.PORTUGUESE -> "Copiar registro"
+        AppLanguage.SPANISH -> "Copiar registro"
+        AppLanguage.FRENCH -> "Copier le journal"
+        AppLanguage.GERMAN -> "Protokoll kopieren"
+        AppLanguage.RUSSIAN -> "Копировать журнал"
+        AppLanguage.JAPANESE -> "ログをコピー"
+        AppLanguage.KOREAN -> "로그 복사"
+    }
+
+    val cloneLogCopied: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "日志已复制"
+        AppLanguage.ENGLISH -> "Log copied"
+        AppLanguage.ARABIC -> "تم نسخ السجل"
+        AppLanguage.PORTUGUESE -> "Registro copiado"
+        AppLanguage.SPANISH -> "Registro copiado"
+        AppLanguage.FRENCH -> "Journal copié"
+        AppLanguage.GERMAN -> "Protokoll kopiert"
+        AppLanguage.RUSSIAN -> "Журнал скопирован"
+        AppLanguage.JAPANESE -> "ログをコピーしました"
+        AppLanguage.KOREAN -> "로그 복사됨"
+    }
+
+    val cloneLogEmpty: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "暂无日志"
+        AppLanguage.ENGLISH -> "No entries yet"
+        AppLanguage.ARABIC -> "لا توجد إدخالات"
+        AppLanguage.PORTUGUESE -> "Nenhum registro"
+        AppLanguage.SPANISH -> "Sin registros"
+        AppLanguage.FRENCH -> "Aucune entrée"
+        AppLanguage.GERMAN -> "Keine Einträge"
+        AppLanguage.RUSSIAN -> "Записей нет"
+        AppLanguage.JAPANESE -> "記録はありません"
+        AppLanguage.KOREAN -> "기록 없음"
+    }
+
+    val cloneRuntimeNeverShowAgain: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "不再显示"
+        AppLanguage.ENGLISH -> "Don't show again"
+        AppLanguage.ARABIC -> "عدم الإظهار مرة أخرى"
+        AppLanguage.PORTUGUESE -> "Não mostrar novamente"
+        AppLanguage.SPANISH -> "No volver a mostrar"
+        AppLanguage.FRENCH -> "Ne plus afficher"
+        AppLanguage.GERMAN -> "Nicht mehr anzeigen"
+        AppLanguage.RUSSIAN -> "Больше не показывать"
+        AppLanguage.JAPANESE -> "今後表示しない"
+        AppLanguage.KOREAN -> "다시 표시하지 않기"
+    }
+
+    val cloneRuntimeCloseCountdown: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "关闭 (%d)"
+        AppLanguage.ENGLISH -> "Close (%d)"
+        AppLanguage.ARABIC -> "إغلاق (%d)"
+        AppLanguage.PORTUGUESE -> "Fechar (%d)"
+        AppLanguage.SPANISH -> "Cerrar (%d)"
+        AppLanguage.FRENCH -> "Fermer (%d)"
+        AppLanguage.GERMAN -> "Schließen (%d)"
+        AppLanguage.RUSSIAN -> "Закрыть (%d)"
+        AppLanguage.JAPANESE -> "閉じる (%d)"
+        AppLanguage.KOREAN -> "닫기 (%d)"
+    }
+
+    val cloneRuntimeActivationTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "需要激活"
+        AppLanguage.ENGLISH -> "Activation required"
+        AppLanguage.ARABIC -> "التفعيل مطلوب"
+        AppLanguage.PORTUGUESE -> "Ativação necessária"
+        AppLanguage.SPANISH -> "Se requiere activación"
+        AppLanguage.FRENCH -> "Activation requise"
+        AppLanguage.GERMAN -> "Aktivierung erforderlich"
+        AppLanguage.RUSSIAN -> "Требуется активация"
+        AppLanguage.JAPANESE -> "アクティベーションが必要です"
+        AppLanguage.KOREAN -> "활성화가 필요합니다"
+    }
+
+    val cloneRuntimeActivationSubtitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "输入激活码以继续"
+        AppLanguage.ENGLISH -> "Enter the activation code to continue"
+        AppLanguage.ARABIC -> "أدخل رمز التفعيل للمتابعة"
+        AppLanguage.PORTUGUESE -> "Digite o código de ativação para continuar"
+        AppLanguage.SPANISH -> "Introduce el código de activación para continuar"
+        AppLanguage.FRENCH -> "Saisissez le code d'activation pour continuer"
+        AppLanguage.GERMAN -> "Gib den Aktivierungscode ein, um fortzufahren"
+        AppLanguage.RUSSIAN -> "Введите код активации, чтобы продолжить"
+        AppLanguage.JAPANESE -> "続行するにはアクティベーションコードを入力してください"
+        AppLanguage.KOREAN -> "계속하려면 활성화 코드를 입력하세요"
+    }
+
+    val cloneRuntimeActivationInvalid: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "激活码无效"
+        AppLanguage.ENGLISH -> "Invalid activation code"
+        AppLanguage.ARABIC -> "رمز التفعيل غير صالح"
+        AppLanguage.PORTUGUESE -> "Código de ativação inválido"
+        AppLanguage.SPANISH -> "Código de activación no válido"
+        AppLanguage.FRENCH -> "Code d'activation invalide"
+        AppLanguage.GERMAN -> "Ungültiger Aktivierungscode"
+        AppLanguage.RUSSIAN -> "Неверный код активации"
+        AppLanguage.JAPANESE -> "アクティベーションコードが正しくありません"
+        AppLanguage.KOREAN -> "활성화 코드가 올바르지 않습니다"
+    }
+
+    val cloneRuntimeLinkFailed: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "无法打开链接"
+        AppLanguage.ENGLISH -> "Could not open the link"
+        AppLanguage.ARABIC -> "تعذّر فتح الرابط"
+        AppLanguage.PORTUGUESE -> "Não foi possível abrir o link"
+        AppLanguage.SPANISH -> "No se pudo abrir el enlace"
+        AppLanguage.FRENCH -> "Impossible d'ouvrir le lien"
+        AppLanguage.GERMAN -> "Link konnte nicht geöffnet werden"
+        AppLanguage.RUSSIAN -> "Не удалось открыть ссылку"
+        AppLanguage.JAPANESE -> "リンクを開けませんでした"
+        AppLanguage.KOREAN -> "링크를 열 수 없습니다"
+    }
+
+    val cloneRuntimeLinkUnsafe: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "此链接不是 HTTPS，可能不安全"
+        AppLanguage.ENGLISH -> "This link is not HTTPS and may be unsafe"
+        AppLanguage.ARABIC -> "هذا الرابط ليس HTTPS وقد يكون غير آمن"
+        AppLanguage.PORTUGUESE -> "Este link não é HTTPS e pode ser inseguro"
+        AppLanguage.SPANISH -> "Este enlace no es HTTPS y puede ser inseguro"
+        AppLanguage.FRENCH -> "Ce lien n'est pas HTTPS et peut être dangereux"
+        AppLanguage.GERMAN -> "Dieser Link ist kein HTTPS und kann unsicher sein"
+        AppLanguage.RUSSIAN -> "Эта ссылка не HTTPS и может быть небезопасной"
+        AppLanguage.JAPANESE -> "このリンクはHTTPSではないため安全でない可能性があります"
+        AppLanguage.KOREAN -> "이 링크는 HTTPS가 아니어서 안전하지 않을 수 있습니다"
+    }
+
+    val cloneRuntimeLinksTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "链接"
+        AppLanguage.ENGLISH -> "Links"
+        AppLanguage.ARABIC -> "الروابط"
+        AppLanguage.PORTUGUESE -> "Links"
+        AppLanguage.SPANISH -> "Enlaces"
+        AppLanguage.FRENCH -> "Liens"
+        AppLanguage.GERMAN -> "Links"
+        AppLanguage.RUSSIAN -> "Ссылки"
+        AppLanguage.JAPANESE -> "リンク"
+        AppLanguage.KOREAN -> "링크"
+    }
+
+    val cloneLinks: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "链接"
+        AppLanguage.ENGLISH -> "Links"
+        AppLanguage.ARABIC -> "الروابط"
+        AppLanguage.PORTUGUESE -> "Links"
+        AppLanguage.SPANISH -> "Enlaces"
+        AppLanguage.FRENCH -> "Liens"
+        AppLanguage.GERMAN -> "Links"
+        AppLanguage.RUSSIAN -> "Ссылки"
+        AppLanguage.JAPANESE -> "リンク"
+        AppLanguage.KOREAN -> "링크"
+    }
+
+    val cloneLinkAdd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "添加链接"
+        AppLanguage.ENGLISH -> "Add link"
+        AppLanguage.ARABIC -> "إضافة رابط"
+        AppLanguage.PORTUGUESE -> "Adicionar link"
+        AppLanguage.SPANISH -> "Añadir enlace"
+        AppLanguage.FRENCH -> "Ajouter un lien"
+        AppLanguage.GERMAN -> "Link hinzufügen"
+        AppLanguage.RUSSIAN -> "Добавить ссылку"
+        AppLanguage.JAPANESE -> "リンクを追加"
+        AppLanguage.KOREAN -> "링크 추가"
+    }
+
+    val cloneLinkTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "链接标题"
+        AppLanguage.ENGLISH -> "Link title"
+        AppLanguage.ARABIC -> "عنوان الرابط"
+        AppLanguage.PORTUGUESE -> "Título do link"
+        AppLanguage.SPANISH -> "Título del enlace"
+        AppLanguage.FRENCH -> "Titre du lien"
+        AppLanguage.GERMAN -> "Link-Titel"
+        AppLanguage.RUSSIAN -> "Название ссылки"
+        AppLanguage.JAPANESE -> "リンクのタイトル"
+        AppLanguage.KOREAN -> "링크 제목"
+    }
+
+    val cloneLinkUrl: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "链接地址"
+        AppLanguage.ENGLISH -> "Link URL"
+        AppLanguage.ARABIC -> "عنوان URL"
+        AppLanguage.PORTUGUESE -> "URL do link"
+        AppLanguage.SPANISH -> "URL del enlace"
+        AppLanguage.FRENCH -> "URL du lien"
+        AppLanguage.GERMAN -> "Link-URL"
+        AppLanguage.RUSSIAN -> "URL ссылки"
+        AppLanguage.JAPANESE -> "リンクURL"
+        AppLanguage.KOREAN -> "링크 URL"
+    }
+
+    val cloneLinkDescription: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "描述"
+        AppLanguage.ENGLISH -> "Description"
+        AppLanguage.ARABIC -> "الوصف"
+        AppLanguage.PORTUGUESE -> "Descrição"
+        AppLanguage.SPANISH -> "Descripción"
+        AppLanguage.FRENCH -> "Description"
+        AppLanguage.GERMAN -> "Beschreibung"
+        AppLanguage.RUSSIAN -> "Описание"
+        AppLanguage.JAPANESE -> "説明"
+        AppLanguage.KOREAN -> "설명"
+    }
+
+    val cloneLinkIcon: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "图标（表情）"
+        AppLanguage.ENGLISH -> "Icon (emoji)"
+        AppLanguage.ARABIC -> "الأيقونة (إيموجي)"
+        AppLanguage.PORTUGUESE -> "Ícone (emoji)"
+        AppLanguage.SPANISH -> "Icono (emoji)"
+        AppLanguage.FRENCH -> "Icône (emoji)"
+        AppLanguage.GERMAN -> "Symbol (Emoji)"
+        AppLanguage.RUSSIAN -> "Значок (эмодзи)"
+        AppLanguage.JAPANESE -> "アイコン（絵文字）"
+        AppLanguage.KOREAN -> "아이콘(이모지)"
+    }
+
+    val cloneLinkShape: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "形状"
+        AppLanguage.ENGLISH -> "Shape"
+        AppLanguage.ARABIC -> "الشكل"
+        AppLanguage.PORTUGUESE -> "Forma"
+        AppLanguage.SPANISH -> "Forma"
+        AppLanguage.FRENCH -> "Forme"
+        AppLanguage.GERMAN -> "Form"
+        AppLanguage.RUSSIAN -> "Форма"
+        AppLanguage.JAPANESE -> "形状"
+        AppLanguage.KOREAN -> "모양"
+    }
+
+    val cloneLinkOpenMode: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "打开方式"
+        AppLanguage.ENGLISH -> "Open with"
+        AppLanguage.ARABIC -> "طريقة الفتح"
+        AppLanguage.PORTUGUESE -> "Abrir com"
+        AppLanguage.SPANISH -> "Abrir con"
+        AppLanguage.FRENCH -> "Ouvrir avec"
+        AppLanguage.GERMAN -> "Öffnen mit"
+        AppLanguage.RUSSIAN -> "Открыть через"
+        AppLanguage.JAPANESE -> "開き方"
+        AppLanguage.KOREAN -> "여는 방식"
+    }
+
+    val cloneLinkKind: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "链接类型"
+        AppLanguage.ENGLISH -> "Link type"
+        AppLanguage.ARABIC -> "نوع الرابط"
+        AppLanguage.PORTUGUESE -> "Tipo de link"
+        AppLanguage.SPANISH -> "Tipo de enlace"
+        AppLanguage.FRENCH -> "Type de lien"
+        AppLanguage.GERMAN -> "Link-Typ"
+        AppLanguage.RUSSIAN -> "Тип ссылки"
+        AppLanguage.JAPANESE -> "リンク種別"
+        AppLanguage.KOREAN -> "링크 유형"
+    }
+
+    val cloneLinkFallback: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "备用链接"
+        AppLanguage.ENGLISH -> "Fallback URL"
+        AppLanguage.ARABIC -> "رابط بديل"
+        AppLanguage.PORTUGUESE -> "URL alternativo"
+        AppLanguage.SPANISH -> "URL alternativo"
+        AppLanguage.FRENCH -> "URL de secours"
+        AppLanguage.GERMAN -> "Ersatz-URL"
+        AppLanguage.RUSSIAN -> "Резервный URL"
+        AppLanguage.JAPANESE -> "代替URL"
+        AppLanguage.KOREAN -> "대체 URL"
+    }
+
+    val cloneLinkLayout: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "排列方式"
+        AppLanguage.ENGLISH -> "Layout"
+        AppLanguage.ARABIC -> "الترتيب"
+        AppLanguage.PORTUGUESE -> "Layout"
+        AppLanguage.SPANISH -> "Diseño"
+        AppLanguage.FRENCH -> "Disposition"
+        AppLanguage.GERMAN -> "Anordnung"
+        AppLanguage.RUSSIAN -> "Раскладка"
+        AppLanguage.JAPANESE -> "レイアウト"
+        AppLanguage.KOREAN -> "배치"
+    }
+
+    val cloneLinkImport: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "批量导入链接"
+        AppLanguage.ENGLISH -> "Import links"
+        AppLanguage.ARABIC -> "استيراد الروابط"
+        AppLanguage.PORTUGUESE -> "Importar links"
+        AppLanguage.SPANISH -> "Importar enlaces"
+        AppLanguage.FRENCH -> "Importer des liens"
+        AppLanguage.GERMAN -> "Links importieren"
+        AppLanguage.RUSSIAN -> "Импорт ссылок"
+        AppLanguage.JAPANESE -> "リンクを一括読み込み"
+        AppLanguage.KOREAN -> "링크 가져오기"
+    }
+
+    val cloneLinkImportHint: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "每行一个：标题 | 链接"
+        AppLanguage.ENGLISH -> "One per line: title | url"
+        AppLanguage.ARABIC -> "سطر لكل رابط: العنوان | الرابط"
+        AppLanguage.PORTUGUESE -> "Um por linha: título | url"
+        AppLanguage.SPANISH -> "Uno por línea: título | url"
+        AppLanguage.FRENCH -> "Un par ligne : titre | url"
+        AppLanguage.GERMAN -> "Eine pro Zeile: Titel | URL"
+        AppLanguage.RUSSIAN -> "По одной в строке: название | url"
+        AppLanguage.JAPANESE -> "1行に1件：タイトル | URL"
+        AppLanguage.KOREAN -> "한 줄에 하나: 제목 | URL"
+    }
+
+    val cloneLinkInvalid: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "请输入有效链接"
+        AppLanguage.ENGLISH -> "Enter a valid link"
+        AppLanguage.ARABIC -> "أدخل رابطًا صالحًا"
+        AppLanguage.PORTUGUESE -> "Insira um link válido"
+        AppLanguage.SPANISH -> "Introduce un enlace válido"
+        AppLanguage.FRENCH -> "Saisissez un lien valide"
+        AppLanguage.GERMAN -> "Gültigen Link eingeben"
+        AppLanguage.RUSSIAN -> "Введите корректную ссылку"
+        AppLanguage.JAPANESE -> "有効なリンクを入力してください"
+        AppLanguage.KOREAN -> "유효한 링크를 입력하세요"
+    }
+
+    val cloneLinkInsecure: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "非 HTTPS，可能不安全"
+        AppLanguage.ENGLISH -> "Not HTTPS — may be unsafe"
+        AppLanguage.ARABIC -> "ليس HTTPS — قد يكون غير آمن"
+        AppLanguage.PORTUGUESE -> "Não é HTTPS — pode ser inseguro"
+        AppLanguage.SPANISH -> "No es HTTPS — puede ser inseguro"
+        AppLanguage.FRENCH -> "Pas HTTPS — peut être dangereux"
+        AppLanguage.GERMAN -> "Kein HTTPS — evtl. unsicher"
+        AppLanguage.RUSSIAN -> "Не HTTPS — может быть небезопасно"
+        AppLanguage.JAPANESE -> "HTTPSではないため安全でない可能性"
+        AppLanguage.KOREAN -> "HTTPS가 아니어서 안전하지 않을 수 있음"
+    }
+
+    val cloneLinkPackage: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "应用包名"
+        AppLanguage.ENGLISH -> "App package"
+        AppLanguage.ARABIC -> "حزمة التطبيق"
+        AppLanguage.PORTUGUESE -> "Pacote do app"
+        AppLanguage.SPANISH -> "Paquete de la app"
+        AppLanguage.FRENCH -> "Package de l'app"
+        AppLanguage.GERMAN -> "App-Paket"
+        AppLanguage.RUSSIAN -> "Пакет приложения"
+        AppLanguage.JAPANESE -> "アプリのパッケージ"
+        AppLanguage.KOREAN -> "앱 패키지"
+    }
+
+    val cloneLinkConditions: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "显示条件"
+        AppLanguage.ENGLISH -> "Show conditions"
+        AppLanguage.ARABIC -> "شروط الظهور"
+        AppLanguage.PORTUGUESE -> "Condições de exibição"
+        AppLanguage.SPANISH -> "Condiciones de visualización"
+        AppLanguage.FRENCH -> "Conditions d'affichage"
+        AppLanguage.GERMAN -> "Anzeigebedingungen"
+        AppLanguage.RUSSIAN -> "Условия показа"
+        AppLanguage.JAPANESE -> "表示条件"
+        AppLanguage.KOREAN -> "표시 조건"
+    }
+
+    val cloneLinkLanguage: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "语言（逗号分隔）"
+        AppLanguage.ENGLISH -> "Languages (comma separated)"
+        AppLanguage.ARABIC -> "اللغات (مفصولة بفواصل)"
+        AppLanguage.PORTUGUESE -> "Idiomas (separados por vírgula)"
+        AppLanguage.SPANISH -> "Idiomas (separados por coma)"
+        AppLanguage.FRENCH -> "Langues (séparées par des virgules)"
+        AppLanguage.GERMAN -> "Sprachen (kommagetrennt)"
+        AppLanguage.RUSSIAN -> "Языки (через запятую)"
+        AppLanguage.JAPANESE -> "言語（カンマ区切り）"
+        AppLanguage.KOREAN -> "언어(쉼표 구분)"
+    }
+
+    val cloneStyle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "广告样式"
+        AppLanguage.ENGLISH -> "Ad style"
+        AppLanguage.ARABIC -> "نمط الإعلان"
+        AppLanguage.PORTUGUESE -> "Estilo do anúncio"
+        AppLanguage.SPANISH -> "Estilo del anuncio"
+        AppLanguage.FRENCH -> "Style de l'annonce"
+        AppLanguage.GERMAN -> "Anzeigenstil"
+        AppLanguage.RUSSIAN -> "Стиль объявления"
+        AppLanguage.JAPANESE -> "広告スタイル"
+        AppLanguage.KOREAN -> "광고 스타일"
+    }
+
+    val cloneButtonSteps: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "动作链"
+        AppLanguage.ENGLISH -> "Action chain"
+        AppLanguage.ARABIC -> "سلسلة الإجراءات"
+        AppLanguage.PORTUGUESE -> "Cadeia de ações"
+        AppLanguage.SPANISH -> "Cadena de acciones"
+        AppLanguage.FRENCH -> "Chaîne d'actions"
+        AppLanguage.GERMAN -> "Aktionskette"
+        AppLanguage.RUSSIAN -> "Цепочка действий"
+        AppLanguage.JAPANESE -> "アクション連鎖"
+        AppLanguage.KOREAN -> "액션 체인"
+    }
+
+    val cloneStepAdd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "添加动作"
+        AppLanguage.ENGLISH -> "Add action"
+        AppLanguage.ARABIC -> "إضافة إجراء"
+        AppLanguage.PORTUGUESE -> "Adicionar ação"
+        AppLanguage.SPANISH -> "Añadir acción"
+        AppLanguage.FRENCH -> "Ajouter une action"
+        AppLanguage.GERMAN -> "Aktion hinzufügen"
+        AppLanguage.RUSSIAN -> "Добавить действие"
+        AppLanguage.JAPANESE -> "アクションを追加"
+        AppLanguage.KOREAN -> "액션 추가"
+    }
+
+    val cloneStepType: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "动作"
+        AppLanguage.ENGLISH -> "Action"
+        AppLanguage.ARABIC -> "الإجراء"
+        AppLanguage.PORTUGUESE -> "Ação"
+        AppLanguage.SPANISH -> "Acción"
+        AppLanguage.FRENCH -> "Action"
+        AppLanguage.GERMAN -> "Aktion"
+        AppLanguage.RUSSIAN -> "Действие"
+        AppLanguage.JAPANESE -> "アクション"
+        AppLanguage.KOREAN -> "액션"
+    }
+
+    val cloneStepTarget: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "目标"
+        AppLanguage.ENGLISH -> "Target"
+        AppLanguage.ARABIC -> "الهدف"
+        AppLanguage.PORTUGUESE -> "Alvo"
+        AppLanguage.SPANISH -> "Destino"
+        AppLanguage.FRENCH -> "Cible"
+        AppLanguage.GERMAN -> "Ziel"
+        AppLanguage.RUSSIAN -> "Цель"
+        AppLanguage.JAPANESE -> "対象"
+        AppLanguage.KOREAN -> "대상"
+    }
+
+    val cloneStepValue: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "值"
+        AppLanguage.ENGLISH -> "Value"
+        AppLanguage.ARABIC -> "القيمة"
+        AppLanguage.PORTUGUESE -> "Valor"
+        AppLanguage.SPANISH -> "Valor"
+        AppLanguage.FRENCH -> "Valeur"
+        AppLanguage.GERMAN -> "Wert"
+        AppLanguage.RUSSIAN -> "Значение"
+        AppLanguage.JAPANESE -> "値"
+        AppLanguage.KOREAN -> "값"
+    }
+
+    val cloneStepCondition: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "条件"
+        AppLanguage.ENGLISH -> "Condition"
+        AppLanguage.ARABIC -> "الشرط"
+        AppLanguage.PORTUGUESE -> "Condição"
+        AppLanguage.SPANISH -> "Condición"
+        AppLanguage.FRENCH -> "Condition"
+        AppLanguage.GERMAN -> "Bedingung"
+        AppLanguage.RUSSIAN -> "Условие"
+        AppLanguage.JAPANESE -> "条件"
+        AppLanguage.KOREAN -> "조건"
+    }
+
+    val cloneVariables: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "变量"
+        AppLanguage.ENGLISH -> "Variables"
+        AppLanguage.ARABIC -> "المتغيرات"
+        AppLanguage.PORTUGUESE -> "Variáveis"
+        AppLanguage.SPANISH -> "Variables"
+        AppLanguage.FRENCH -> "Variables"
+        AppLanguage.GERMAN -> "Variablen"
+        AppLanguage.RUSSIAN -> "Переменные"
+        AppLanguage.JAPANESE -> "変数"
+        AppLanguage.KOREAN -> "변수"
+    }
+
+    val cloneVariableName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "变量名"
+        AppLanguage.ENGLISH -> "Variable name"
+        AppLanguage.ARABIC -> "اسم المتغير"
+        AppLanguage.PORTUGUESE -> "Nome da variável"
+        AppLanguage.SPANISH -> "Nombre de la variable"
+        AppLanguage.FRENCH -> "Nom de la variable"
+        AppLanguage.GERMAN -> "Variablenname"
+        AppLanguage.RUSSIAN -> "Имя переменной"
+        AppLanguage.JAPANESE -> "変数名"
+        AppLanguage.KOREAN -> "변수 이름"
+    }
+
+    val cloneVariableDefault: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "默认值"
+        AppLanguage.ENGLISH -> "Default value"
+        AppLanguage.ARABIC -> "القيمة الافتراضية"
+        AppLanguage.PORTUGUESE -> "Valor padrão"
+        AppLanguage.SPANISH -> "Valor por defecto"
+        AppLanguage.FRENCH -> "Valeur par défaut"
+        AppLanguage.GERMAN -> "Standardwert"
+        AppLanguage.RUSSIAN -> "Значение по умолчанию"
+        AppLanguage.JAPANESE -> "既定値"
+        AppLanguage.KOREAN -> "기본값"
+    }
+
+    val cloneTestRun: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "测试运行"
+        AppLanguage.ENGLISH -> "Test run"
+        AppLanguage.ARABIC -> "تشغيل تجريبي"
+        AppLanguage.PORTUGUESE -> "Executar teste"
+        AppLanguage.SPANISH -> "Ejecutar prueba"
+        AppLanguage.FRENCH -> "Lancer le test"
+        AppLanguage.GERMAN -> "Testlauf"
+        AppLanguage.RUSSIAN -> "Тестовый запуск"
+        AppLanguage.JAPANESE -> "テスト実行"
+        AppLanguage.KOREAN -> "테스트 실행"
+    }
+
+    val cloneTestSimulated: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "仅模拟：不会真正发送到系统"
+        AppLanguage.ENGLISH -> "Simulation only — nothing is sent to the system"
+        AppLanguage.ARABIC -> "محاكاة فقط — لا يُرسل شيء إلى النظام"
+        AppLanguage.PORTUGUESE -> "Apenas simulação — nada é enviado ao sistema"
+        AppLanguage.SPANISH -> "Solo simulación — no se envía nada al sistema"
+        AppLanguage.FRENCH -> "Simulation uniquement — rien n'est envoyé au système"
+        AppLanguage.GERMAN -> "Nur Simulation — nichts wird gesendet"
+        AppLanguage.RUSSIAN -> "Только симуляция — ничего не отправляется"
+        AppLanguage.JAPANESE -> "シミュレーションのみ — 送信されません"
+        AppLanguage.KOREAN -> "시뮬레이션 전용 — 전송되지 않습니다"
+    }
+
+    val cloneResetShown: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重置“已显示”状态"
+        AppLanguage.ENGLISH -> "Reset “already shown”"
+        AppLanguage.ARABIC -> "إعادة ضبط «تم العرض»"
+        AppLanguage.PORTUGUESE -> "Redefinir “já exibido”"
+        AppLanguage.SPANISH -> "Restablecer “ya mostrado”"
+        AppLanguage.FRENCH -> "Réinitialiser « déjà affiché »"
+        AppLanguage.GERMAN -> "„Bereits gezeigt“ zurücksetzen"
+        AppLanguage.RUSSIAN -> "Сбросить «уже показано»"
+        AppLanguage.JAPANESE -> "「表示済み」をリセット"
+        AppLanguage.KOREAN -> "“표시됨” 초기화"
+    }
+
+    val cloneAnalysisTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "源应用分析"
+        AppLanguage.ENGLISH -> "Source analysis"
+        AppLanguage.ARABIC -> "تحليل التطبيق المصدر"
+        AppLanguage.PORTUGUESE -> "Análise do app de origem"
+        AppLanguage.SPANISH -> "Análisis de la app de origen"
+        AppLanguage.FRENCH -> "Analyse de l'app source"
+        AppLanguage.GERMAN -> "Quell-App-Analyse"
+        AppLanguage.RUSSIAN -> "Анализ исходного приложения"
+        AppLanguage.JAPANESE -> "元アプリの分析"
+        AppLanguage.KOREAN -> "원본 앱 분석"
+    }
+
+    val cloneAnalysisPermissions: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "权限"
+        AppLanguage.ENGLISH -> "Permissions"
+        AppLanguage.ARABIC -> "الأذونات"
+        AppLanguage.PORTUGUESE -> "Permissões"
+        AppLanguage.SPANISH -> "Permisos"
+        AppLanguage.FRENCH -> "Autorisations"
+        AppLanguage.GERMAN -> "Berechtigungen"
+        AppLanguage.RUSSIAN -> "Разрешения"
+        AppLanguage.JAPANESE -> "権限"
+        AppLanguage.KOREAN -> "권한"
+    }
+
+    val cloneAnalysisArch: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "架构"
+        AppLanguage.ENGLISH -> "Architectures"
+        AppLanguage.ARABIC -> "المعمارية"
+        AppLanguage.PORTUGUESE -> "Arquiteturas"
+        AppLanguage.SPANISH -> "Arquitecturas"
+        AppLanguage.FRENCH -> "Architectures"
+        AppLanguage.GERMAN -> "Architekturen"
+        AppLanguage.RUSSIAN -> "Архитектуры"
+        AppLanguage.JAPANESE -> "アーキテクチャ"
+        AppLanguage.KOREAN -> "아키텍처"
+    }
+
+    val cloneAnalysisSize: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "大小"
+        AppLanguage.ENGLISH -> "Size"
+        AppLanguage.ARABIC -> "الحجم"
+        AppLanguage.PORTUGUESE -> "Tamanho"
+        AppLanguage.SPANISH -> "Tamaño"
+        AppLanguage.FRENCH -> "Taille"
+        AppLanguage.GERMAN -> "Größe"
+        AppLanguage.RUSSIAN -> "Размер"
+        AppLanguage.JAPANESE -> "サイズ"
+        AppLanguage.KOREAN -> "크기"
+    }
+
+    val cloneAnalysisConflict: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "该包名已安装，建议使用：%s"
+        AppLanguage.ENGLISH -> "Package already installed — suggested: %s"
+        AppLanguage.ARABIC -> "الحزمة مثبّتة مسبقًا — المقترح: %s"
+        AppLanguage.PORTUGUESE -> "Pacote já instalado — sugerido: %s"
+        AppLanguage.SPANISH -> "Paquete ya instalado — sugerido: %s"
+        AppLanguage.FRENCH -> "Paquet déjà installé — suggéré : %s"
+        AppLanguage.GERMAN -> "Paket bereits installiert — Vorschlag: %s"
+        AppLanguage.RUSSIAN -> "Пакет уже установлен — предложено: %s"
+        AppLanguage.JAPANESE -> "このパッケージは既にインストール済み — 提案: %s"
+        AppLanguage.KOREAN -> "이미 설치된 패키지 — 제안: %s"
+    }
+
+    val cloneOutputName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "输出文件名"
+        AppLanguage.ENGLISH -> "Output file name"
+        AppLanguage.ARABIC -> "اسم ملف الإخراج"
+        AppLanguage.PORTUGUESE -> "Nome do arquivo de saída"
+        AppLanguage.SPANISH -> "Nombre del archivo de salida"
+        AppLanguage.FRENCH -> "Nom du fichier de sortie"
+        AppLanguage.GERMAN -> "Name der Ausgabedatei"
+        AppLanguage.RUSSIAN -> "Имя выходного файла"
+        AppLanguage.JAPANESE -> "出力ファイル名"
+        AppLanguage.KOREAN -> "출력 파일 이름"
+    }
+
+    val clonePresetSave: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "保存预设"
+        AppLanguage.ENGLISH -> "Save preset"
+        AppLanguage.ARABIC -> "حفظ إعداد مسبق"
+        AppLanguage.PORTUGUESE -> "Salvar predefinição"
+        AppLanguage.SPANISH -> "Guardar preajuste"
+        AppLanguage.FRENCH -> "Enregistrer le préréglage"
+        AppLanguage.GERMAN -> "Voreinstellung speichern"
+        AppLanguage.RUSSIAN -> "Сохранить пресет"
+        AppLanguage.JAPANESE -> "プリセットを保存"
+        AppLanguage.KOREAN -> "프리셋 저장"
+    }
+
+    val clonePresetLoad: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "加载预设"
+        AppLanguage.ENGLISH -> "Load preset"
+        AppLanguage.ARABIC -> "تحميل إعداد مسبق"
+        AppLanguage.PORTUGUESE -> "Carregar predefinição"
+        AppLanguage.SPANISH -> "Cargar preajuste"
+        AppLanguage.FRENCH -> "Charger le préréglage"
+        AppLanguage.GERMAN -> "Voreinstellung laden"
+        AppLanguage.RUSSIAN -> "Загрузить пресет"
+        AppLanguage.JAPANESE -> "プリセットを読み込み"
+        AppLanguage.KOREAN -> "프리셋 불러오기"
+    }
+
+    val cloneAdMinVersionCode: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "最低版本号"
+        AppLanguage.ENGLISH -> "Min version code"
+        AppLanguage.ARABIC -> "الحد الأدنى لرمز الإصدار"
+        AppLanguage.PORTUGUESE -> "Código mínimo de versão"
+        AppLanguage.SPANISH -> "Código mínimo de versión"
+        AppLanguage.FRENCH -> "Code de version minimal"
+        AppLanguage.GERMAN -> "Min. Versionscode"
+        AppLanguage.RUSSIAN -> "Мин. код версии"
+        AppLanguage.JAPANESE -> "最小バージョンコード"
+        AppLanguage.KOREAN -> "최소 버전 코드"
+    }
+
+    val cloneAdRetries: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重试次数"
+        AppLanguage.ENGLISH -> "Retries"
+        AppLanguage.ARABIC -> "عدد المحاولات"
+        AppLanguage.PORTUGUESE -> "Tentativas"
+        AppLanguage.SPANISH -> "Reintentos"
+        AppLanguage.FRENCH -> "Tentatives"
+        AppLanguage.GERMAN -> "Wiederholungen"
+        AppLanguage.RUSSIAN -> "Повторы"
+        AppLanguage.JAPANESE -> "再試行回数"
+        AppLanguage.KOREAN -> "재시도 횟수"
+    }
+
+    val cloneAdButtonStyle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "按钮样式"
+        AppLanguage.ENGLISH -> "Button style"
+        AppLanguage.ARABIC -> "نمط الزر"
+        AppLanguage.PORTUGUESE -> "Estilo do botão"
+        AppLanguage.SPANISH -> "Estilo del botón"
+        AppLanguage.FRENCH -> "Style du bouton"
+        AppLanguage.GERMAN -> "Button-Stil"
+        AppLanguage.RUSSIAN -> "Стиль кнопки"
+        AppLanguage.JAPANESE -> "ボタンスタイル"
+        AppLanguage.KOREAN -> "버튼 스타일"
+    }
+
+    val cloneRuntimeLaunchFailedTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "此副本无法启动原应用"
+        AppLanguage.ENGLISH -> "This copy could not start the original app"
+        AppLanguage.ARABIC -> "تعذّر على هذه النسخة تشغيل التطبيق الأصلي"
+        AppLanguage.PORTUGUESE -> "Esta cópia não conseguiu iniciar o aplicativo original"
+        AppLanguage.SPANISH -> "Esta copia no pudo iniciar la aplicación original"
+        AppLanguage.FRENCH -> "Cette copie n'a pas pu démarrer l'application d'origine"
+        AppLanguage.GERMAN -> "Diese Kopie konnte die Original-App nicht starten"
+        AppLanguage.RUSSIAN -> "Эта копия не смогла запустить исходное приложение"
+        AppLanguage.JAPANESE -> "このコピーは元のアプリを起動できませんでした"
+        AppLanguage.KOREAN -> "이 복사본은 원본 앱을 시작하지 못했습니다"
+    }
+
+    val cloneRuntimeLaunchFailedMessage: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "启动器找不到应用入口。请重试，或复制日志后反馈。"
+        AppLanguage.ENGLISH -> "The launcher could not find the app's entry point. Retry, or copy the log and report it."
+        AppLanguage.ARABIC -> "لم يتمكن المشغّل من العثور على نقطة دخول التطبيق. أعد المحاولة أو انسخ السجل وأبلغ عنه."
+        AppLanguage.PORTUGUESE -> "O inicializador não encontrou o ponto de entrada do aplicativo. Tente novamente ou copie o registro e informe."
+        AppLanguage.SPANISH -> "El iniciador no encontró el punto de entrada de la aplicación. Reintenta o copia el registro e infórmalo."
+        AppLanguage.FRENCH -> "Le lanceur n'a pas trouvé le point d'entrée de l'application. Réessayez ou copiez le journal et signalez-le."
+        AppLanguage.GERMAN -> "Der Launcher konnte den Einstiegspunkt der App nicht finden. Erneut versuchen oder das Protokoll kopieren und melden."
+        AppLanguage.RUSSIAN -> "Запускающий компонент не нашёл точку входа приложения. Повторите попытку или скопируйте журнал и сообщите о проблеме."
+        AppLanguage.JAPANESE -> "ランチャーがアプリのエントリポイントを見つけられませんでした。再試行するか、ログをコピーして報告してください。"
+        AppLanguage.KOREAN -> "런처가 앱의 진입점을 찾지 못했습니다. 다시 시도하거나 로그를 복사해 알려주세요."
+    }
+
+    val cloneStepPreflight: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "检查源应用"
+        AppLanguage.ENGLISH -> "Checking the source app"
+        AppLanguage.ARABIC -> "فحص التطبيق المصدر"
+        AppLanguage.PORTUGUESE -> "Verificando o app de origem"
+        AppLanguage.SPANISH -> "Comprobando la app de origen"
+        AppLanguage.FRENCH -> "Vérification de l'app source"
+        AppLanguage.GERMAN -> "Quell-App wird geprüft"
+        AppLanguage.RUSSIAN -> "Проверка исходного приложения"
+        AppLanguage.JAPANESE -> "元アプリを確認中"
+        AppLanguage.KOREAN -> "원본 앱 확인 중"
+    }
+
+    val cloneStepIdentity: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "应用新身份"
+        AppLanguage.ENGLISH -> "Applying identity"
+        AppLanguage.ARABIC -> "تطبيق الهوية"
+        AppLanguage.PORTUGUESE -> "Aplicando identidade"
+        AppLanguage.SPANISH -> "Aplicando identidad"
+        AppLanguage.FRENCH -> "Application de l'identité"
+        AppLanguage.GERMAN -> "Identität wird angewendet"
+        AppLanguage.RUSSIAN -> "Применение идентичности"
+        AppLanguage.JAPANESE -> "新しいIDを適用中"
+        AppLanguage.KOREAN -> "새 ID 적용 중"
+    }
+
+    val cloneStepRepackaging: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重新打包 APK"
+        AppLanguage.ENGLISH -> "Repackaging APK"
+        AppLanguage.ARABIC -> "إعادة تعبئة APK"
+        AppLanguage.PORTUGUESE -> "Reempacotando APK"
+        AppLanguage.SPANISH -> "Reempaquetando APK"
+        AppLanguage.FRENCH -> "Reconditionnement de l'APK"
+        AppLanguage.GERMAN -> "APK wird neu gepackt"
+        AppLanguage.RUSSIAN -> "Перепаковка APK"
+        AppLanguage.JAPANESE -> "APK を再パッケージ中"
+        AppLanguage.KOREAN -> "APK 재패키징 중"
+    }
+
+    val cloneStepAlign: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "对齐 APK"
+        AppLanguage.ENGLISH -> "Aligning APK"
+        AppLanguage.ARABIC -> "محاذاة APK"
+        AppLanguage.PORTUGUESE -> "Alinhando APK"
+        AppLanguage.SPANISH -> "Alineando APK"
+        AppLanguage.FRENCH -> "Alignement de l'APK"
+        AppLanguage.GERMAN -> "APK wird ausgerichtet"
+        AppLanguage.RUSSIAN -> "Выравнивание APK"
+        AppLanguage.JAPANESE -> "APK を整列中"
+        AppLanguage.KOREAN -> "APK 정렬 중"
+    }
+
+    val cloneStepSigning: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "签名 APK"
+        AppLanguage.ENGLISH -> "Signing APK"
+        AppLanguage.ARABIC -> "توقيع APK"
+        AppLanguage.PORTUGUESE -> "Assinando APK"
+        AppLanguage.SPANISH -> "Firmando APK"
+        AppLanguage.FRENCH -> "Signature de l'APK"
+        AppLanguage.GERMAN -> "APK wird signiert"
+        AppLanguage.RUSSIAN -> "Подпись APK"
+        AppLanguage.JAPANESE -> "APK に署名中"
+        AppLanguage.KOREAN -> "APK 서명 중"
+    }
+
+    val cloneStepVerifying: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "校验 APK"
+        AppLanguage.ENGLISH -> "Verifying APK"
+        AppLanguage.ARABIC -> "التحقق من APK"
+        AppLanguage.PORTUGUESE -> "Verificando APK"
+        AppLanguage.SPANISH -> "Verificando APK"
+        AppLanguage.FRENCH -> "Vérification de l'APK"
+        AppLanguage.GERMAN -> "APK wird geprüft"
+        AppLanguage.RUSSIAN -> "Проверка APK"
+        AppLanguage.JAPANESE -> "APK を検証中"
+        AppLanguage.KOREAN -> "APK 검증 중"
+    }
+
+    val cloneStepInstalling: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "打开安装程序"
+        AppLanguage.ENGLISH -> "Opening installer"
+        AppLanguage.ARABIC -> "فتح المثبّت"
+        AppLanguage.PORTUGUESE -> "Abrindo instalador"
+        AppLanguage.SPANISH -> "Abriendo instalador"
+        AppLanguage.FRENCH -> "Ouverture de l'installateur"
+        AppLanguage.GERMAN -> "Installationsprogramm wird geöffnet"
+        AppLanguage.RUSSIAN -> "Открытие установщика"
+        AppLanguage.JAPANESE -> "インストーラーを起動中"
+        AppLanguage.KOREAN -> "설치 프로그램 여는 중"
+    }
+
+    val cloneStepInstallerOpened: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "已打开安装程序"
+        AppLanguage.ENGLISH -> "Installer opened"
+        AppLanguage.ARABIC -> "تم فتح المثبّت"
+        AppLanguage.PORTUGUESE -> "Instalador aberto"
+        AppLanguage.SPANISH -> "Instalador abierto"
+        AppLanguage.FRENCH -> "Installateur ouvert"
+        AppLanguage.GERMAN -> "Installationsprogramm geöffnet"
+        AppLanguage.RUSSIAN -> "Установщик открыт"
+        AppLanguage.JAPANESE -> "インストーラーを起動しました"
+        AppLanguage.KOREAN -> "설치 프로그램 열림"
+    }
+
+    val cloneStepInstallerManual: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "安装程序未打开，请稍后从文件管理器安装"
+        AppLanguage.ENGLISH -> "Installer did not open; install the saved APK from File Manager"
+        AppLanguage.ARABIC -> "لم يفتح المثبّت؛ ثبّت APK المحفوظ من مدير الملفات"
+        AppLanguage.PORTUGUESE -> "O instalador não abriu; instale o APK salvo no Gerenciador de arquivos"
+        AppLanguage.SPANISH -> "El instalador no se abrió; instala el APK guardado desde el gestor de archivos"
+        AppLanguage.FRENCH -> "L'installateur ne s'est pas ouvert ; installez l'APK enregistré depuis le gestionnaire de fichiers"
+        AppLanguage.GERMAN -> "Installationsprogramm nicht geöffnet; installieren Sie die gespeicherte APK über den Dateimanager"
+        AppLanguage.RUSSIAN -> "Установщик не открылся; установите сохранённый APK через файловый менеджер"
+        AppLanguage.JAPANESE -> "インストーラーが開きません。保存した APK をファイル管理からインストールしてください"
+        AppLanguage.KOREAN -> "설치 프로그램이 열리지 않았습니다. 저장된 APK를 파일 관리자에서 설치하세요"
+    }
+
+    val cloneErrorEnhancementUnavailable: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "无法加载启动屏组件，因此无法生成开屏、激活或广告页面。请重新安装或重新构建应用后重试。"
+        AppLanguage.ENGLISH -> "The launch-screen component could not be loaded, so the splash, activation, or ad screen cannot be built. Reinstall or rebuild the app and try again."
+        AppLanguage.ARABIC -> "تعذّر تحميل مكوّن شاشات البدء، لذلك لا يمكن بناء شاشة الافتتاح أو التفعيل أو الإعلان. أعد تثبيت التطبيق أو أعد بنائه ثم حاول مجددًا."
+        AppLanguage.PORTUGUESE -> "Não foi possível carregar o componente de tela de abertura, então a tela de abertura, ativação ou anúncio não pode ser criada. Reinstale ou recompile o app e tente novamente."
+        AppLanguage.SPANISH -> "No se pudo cargar el componente de pantalla de inicio, así que no se puede crear la pantalla de apertura, activación o anuncio. Reinstala o recompila la app e inténtalo de nuevo."
+        AppLanguage.FRENCH -> "Le composant d'écran de démarrage n'a pas pu être chargé ; l'écran d'ouverture, d'activation ou de publicité ne peut donc pas être créé. Réinstallez ou recompilez l'application, puis réessayez."
+        AppLanguage.GERMAN -> "Die Startbildschirm-Komponente konnte nicht geladen werden, daher kann der Start-, Aktivierungs- oder Werbebildschirm nicht erstellt werden. Installieren oder kompilieren Sie die App neu und versuchen Sie es erneut."
+        AppLanguage.RUSSIAN -> "Не удалось загрузить компонент экранов запуска, поэтому экран запуска, активации или рекламы создать нельзя. Переустановите или пересоберите приложение и повторите попытку."
+        AppLanguage.JAPANESE -> "起動画面コンポーネントを読み込めなかったため、スプラッシュ・アクティベーション・広告画面を作成できません。アプリを再インストールまたは再ビルドしてから、もう一度お試しください。"
+        AppLanguage.KOREAN -> "시작 화면 구성 요소를 불러오지 못해 스플래시, 활성화 또는 광고 화면을 만들 수 없습니다. 앱을 다시 설치하거나 다시 빌드한 후 다시 시도하세요."
+    }
+
+    val cloneNoteEnhancementsUnavailable: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "当前构建不包含启动屏组件，副本将以纯身份方式创建"
+        AppLanguage.ENGLISH -> "This build has no launch-screen component; the copy is created with identity changes only"
+        AppLanguage.ARABIC -> "هذا البناء لا يحتوي على مكوّن شاشات البدء؛ ستُنشأ النسخة بتغيير الهوية فقط"
+        AppLanguage.PORTUGUESE -> "Esta build não inclui o componente de tela de abertura; a cópia será criada apenas com a nova identidade"
+        AppLanguage.SPANISH -> "Esta compilación no incluye el componente de pantalla de inicio; la copia se creará solo con la identidad"
+        AppLanguage.FRENCH -> "Cette build n'inclut pas le composant d'écran de démarrage ; la copie sera créée avec la seule identité"
+        AppLanguage.GERMAN -> "Dieser Build enthält keine Startbildschirm-Komponente; die Kopie wird nur mit neuer Identität erstellt"
+        AppLanguage.RUSSIAN -> "В этой сборке нет компонента экранов запуска; копия будет создана только со сменой идентичности"
+        AppLanguage.JAPANESE -> "このビルドには起動画面コンポーネントがありません。コピーはID変更のみで作成されます"
+        AppLanguage.KOREAN -> "이 빌드에는 시작 화면 구성 요소가 없습니다. 사본은 ID 변경만으로 생성됩니다"
+    }
+
+    val cloneNoteAlignFailed: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "未能确认对齐，Android 11+ 可能无法解析资源"
+        AppLanguage.ENGLISH -> "Alignment could not be confirmed; Android 11+ may fail to parse resources"
+        AppLanguage.ARABIC -> "لم يتم تأكيد المحاذاة؛ قد يفشل Android 11+ في قراءة الموارد"
+        AppLanguage.PORTUGUESE -> "Não foi possível confirmar o alinhamento; o Android 11+ pode não ler os recursos"
+        AppLanguage.SPANISH -> "No se pudo confirmar la alineación; Android 11+ podría no leer los recursos"
+        AppLanguage.FRENCH -> "Alignement non confirmé ; Android 11+ peut ne pas lire les ressources"
+        AppLanguage.GERMAN -> "Ausrichtung nicht bestätigt; Android 11+ kann Ressourcen nicht lesen"
+        AppLanguage.RUSSIAN -> "Выравнивание не подтверждено; Android 11+ может не прочитать ресурсы"
+        AppLanguage.JAPANESE -> "整列を確認できません。Android 11+ でリソースを読めない可能性があります"
+        AppLanguage.KOREAN -> "정렬을 확인하지 못했습니다. Android 11+에서 리소스를 읽지 못할 수 있습니다"
+    }
+
+    val cloneErrorSourceMissing: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "无法访问源 APK"
+        AppLanguage.ENGLISH -> "The source APK is not accessible"
+        AppLanguage.ARABIC -> "لا يمكن الوصول إلى APK المصدر"
+        AppLanguage.PORTUGUESE -> "O APK de origem não está acessível"
+        AppLanguage.SPANISH -> "No se puede acceder al APK de origen"
+        AppLanguage.FRENCH -> "L'APK source est inaccessible"
+        AppLanguage.GERMAN -> "Die Quell-APK ist nicht zugänglich"
+        AppLanguage.RUSSIAN -> "Исходный APK недоступен"
+        AppLanguage.JAPANESE -> "元の APK にアクセスできません"
+        AppLanguage.KOREAN -> "원본 APK에 접근할 수 없습니다"
+    }
+
+    val cloneErrorLauncherNotFound: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "找不到原应用的启动 Activity"
+        AppLanguage.ENGLISH -> "The original launch activity could not be located"
+        AppLanguage.ARABIC -> "تعذّر العثور على Activity التشغيل الأصلية"
+        AppLanguage.PORTUGUESE -> "Não foi possível localizar a Activity de abertura original"
+        AppLanguage.SPANISH -> "No se encontró la Activity de inicio original"
+        AppLanguage.FRENCH -> "L'activité de lancement d'origine est introuvable"
+        AppLanguage.GERMAN -> "Die ursprüngliche Start-Activity wurde nicht gefunden"
+        AppLanguage.RUSSIAN -> "Не удалось найти исходную Activity запуска"
+        AppLanguage.JAPANESE -> "元の起動 Activity が見つかりません"
+        AppLanguage.KOREAN -> "원본 시작 Activity를 찾을 수 없습니다"
+    }
+
+    val cloneErrorSignFailed: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "APK 签名失败"
+        AppLanguage.ENGLISH -> "APK signing failed"
+        AppLanguage.ARABIC -> "فشل توقيع APK"
+        AppLanguage.PORTUGUESE -> "Falha ao assinar o APK"
+        AppLanguage.SPANISH -> "Error al firmar el APK"
+        AppLanguage.FRENCH -> "Échec de la signature de l'APK"
+        AppLanguage.GERMAN -> "APK-Signierung fehlgeschlagen"
+        AppLanguage.RUSSIAN -> "Не удалось подписать APK"
+        AppLanguage.JAPANESE -> "APK の署名に失敗しました"
+        AppLanguage.KOREAN -> "APK 서명 실패"
+    }
+
+    val cloneCompatTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "兼容性"
+        AppLanguage.ENGLISH -> "Compatibility"
+        AppLanguage.ARABIC -> "التوافق"
+        AppLanguage.PORTUGUESE -> "Compatibilidade"
+        AppLanguage.SPANISH -> "Compatibilidad"
+        AppLanguage.FRENCH -> "Compatibilité"
+        AppLanguage.GERMAN -> "Kompatibilität"
+        AppLanguage.RUSSIAN -> "Совместимость"
+        AppLanguage.JAPANESE -> "互換性"
+        AppLanguage.KOREAN -> "호환성"
+    }
+
+    val cloneCompatUnknownSources: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "需要在系统设置中允许“安装未知应用”"
+        AppLanguage.ENGLISH -> "Allow \"Install unknown apps\" for WebToApp in system settings"
+        AppLanguage.ARABIC -> "اسمح بـ\"تثبيت تطبيقات غير معروفة\" لـ WebToApp في إعدادات النظام"
+        AppLanguage.PORTUGUESE -> "Permita \"Instalar apps desconhecidos\" para o WebToApp nas configurações"
+        AppLanguage.SPANISH -> "Permite \"Instalar apps desconocidas\" para WebToApp en los ajustes"
+        AppLanguage.FRENCH -> "Autorisez « Installer des applis inconnues » pour WebToApp dans les réglages"
+        AppLanguage.GERMAN -> "Erlauben Sie „Unbekannte Apps installieren“ für WebToApp in den Einstellungen"
+        AppLanguage.RUSSIAN -> "Разрешите «Установка неизвестных приложений» для WebToApp в настройках"
+        AppLanguage.JAPANESE -> "システム設定で WebToApp に「不明なアプリのインストール」を許可してください"
+        AppLanguage.KOREAN -> "시스템 설정에서 WebToApp에 '알 수 없는 앱 설치'를 허용하세요"
+    }
+
+    val cloneCompatVendorGuard: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "厂商安全中心可能拦截安装，请在弹窗中选择“仍然安装”"
+        AppLanguage.ENGLISH -> "The vendor security center may block the install; choose \"Install anyway\""
+        AppLanguage.ARABIC -> "قد يمنع مركز الأمان من الشركة المصنّعة التثبيت؛ اختر \"التثبيت على أي حال\""
+        AppLanguage.PORTUGUESE -> "O centro de segurança do fabricante pode bloquear; escolha \"Instalar mesmo assim\""
+        AppLanguage.SPANISH -> "El centro de seguridad del fabricante puede bloquear; elige \"Instalar de todos modos\""
+        AppLanguage.FRENCH -> "Le centre de sécurité du fabricant peut bloquer ; choisissez « Installer quand même »"
+        AppLanguage.GERMAN -> "Die Hersteller-Sicherheitszentrale kann blockieren; wählen Sie „Trotzdem installieren“"
+        AppLanguage.RUSSIAN -> "Центр безопасности производителя может блокировать установку; выберите «Всё равно установить»"
+        AppLanguage.JAPANESE -> "メーカーのセキュリティセンターがブロックする場合があります。「それでもインストール」を選択してください"
+        AppLanguage.KOREAN -> "제조사 보안 센터가 차단할 수 있습니다. '그래도 설치'를 선택하세요"
+    }
+
+    val cloneCompatRestrictedSettings: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "Android 14+ 可能限制侧载，请在应用信息中解除“受限设置”"
+        AppLanguage.ENGLISH -> "Android 14+ may restrict sideloading; lift \"Restricted settings\" in App info"
+        AppLanguage.ARABIC -> "قد يقيّد Android 14+ التثبيت الجانبي؛ أزل \"الإعدادات المقيّدة\" من معلومات التطبيق"
+        AppLanguage.PORTUGUESE -> "O Android 14+ pode restringir a instalação; remova \"Configurações restritas\" nas informações do app"
+        AppLanguage.SPANISH -> "Android 14+ puede restringir la instalación; quita \"Ajustes restringidos\" en la información de la app"
+        AppLanguage.FRENCH -> "Android 14+ peut restreindre l'installation ; retirez « Paramètres restreints » dans les infos de l'app"
+        AppLanguage.GERMAN -> "Android 14+ kann Sideloading einschränken; heben Sie „Eingeschränkte Einstellungen“ auf"
+        AppLanguage.RUSSIAN -> "Android 14+ может ограничивать установку; снимите «Ограниченные настройки» в свойствах приложения"
+        AppLanguage.JAPANESE -> "Android 14+ ではサイドロードが制限される場合があります。アプリ情報で「制限付き設定」を解除してください"
+        AppLanguage.KOREAN -> "Android 14+에서는 사이드로드가 제한될 수 있습니다. 앱 정보에서 '제한된 설정'을 해제하세요"
+    }
+
+    val cloneCompatSideloadHardening: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "Android 11+ 要求已对齐且已签名的 APK"
+        AppLanguage.ENGLISH -> "Android 11+ requires an aligned, signed APK"
+        AppLanguage.ARABIC -> "يتطلب Android 11+ حزمة APK محاذاة وموقّعة"
+        AppLanguage.PORTUGUESE -> "O Android 11+ exige um APK alinhado e assinado"
+        AppLanguage.SPANISH -> "Android 11+ exige un APK alineado y firmado"
+        AppLanguage.FRENCH -> "Android 11+ exige un APK aligné et signé"
+        AppLanguage.GERMAN -> "Android 11+ verlangt eine ausgerichtete, signierte APK"
+        AppLanguage.RUSSIAN -> "Android 11+ требует выровненный и подписанный APK"
+        AppLanguage.JAPANESE -> "Android 11+ では整列・署名済みの APK が必要です"
+        AppLanguage.KOREAN -> "Android 11+에서는 정렬되고 서명된 APK가 필요합니다"
+    }
+
+    fun cloneNoteStrategy(strategies: String): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "构建策略：$strategies"
+        AppLanguage.ENGLISH -> "Build strategies: $strategies"
+        AppLanguage.ARABIC -> "استراتيجيات البناء: $strategies"
+        AppLanguage.PORTUGUESE -> "Estratégias de build: $strategies"
+        AppLanguage.SPANISH -> "Estrategias de compilación: $strategies"
+        AppLanguage.FRENCH -> "Stratégies de build : $strategies"
+        AppLanguage.GERMAN -> "Build-Strategien: $strategies"
+        AppLanguage.RUSSIAN -> "Стратегии сборки: $strategies"
+        AppLanguage.JAPANESE -> "ビルド戦略：$strategies"
+        AppLanguage.KOREAN -> "빌드 전략: $strategies"
+    }
+
+    fun cloneNoteStrategyFailed(strategy: String, reason: String): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "策略 $strategy 失败：$reason"
+        AppLanguage.ENGLISH -> "Strategy $strategy failed: $reason"
+        AppLanguage.ARABIC -> "فشلت الاستراتيجية $strategy: $reason"
+        AppLanguage.PORTUGUESE -> "Estratégia $strategy falhou: $reason"
+        AppLanguage.SPANISH -> "La estrategia $strategy falló: $reason"
+        AppLanguage.FRENCH -> "Stratégie $strategy échouée : $reason"
+        AppLanguage.GERMAN -> "Strategie $strategy fehlgeschlagen: $reason"
+        AppLanguage.RUSSIAN -> "Стратегия $strategy не удалась: $reason"
+        AppLanguage.JAPANESE -> "戦略 $strategy が失敗：$reason"
+        AppLanguage.KOREAN -> "$strategy 전략 실패: $reason"
+    }
+
+    fun cloneNoteVerified(activity: String): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "入口已校验：$activity"
+        AppLanguage.ENGLISH -> "Entry point verified: $activity"
+        AppLanguage.ARABIC -> "تم التحقق من نقطة الدخول: $activity"
+        AppLanguage.PORTUGUESE -> "Ponto de entrada verificado: $activity"
+        AppLanguage.SPANISH -> "Punto de entrada verificado: $activity"
+        AppLanguage.FRENCH -> "Point d'entrée vérifié : $activity"
+        AppLanguage.GERMAN -> "Einstiegspunkt geprüft: $activity"
+        AppLanguage.RUSSIAN -> "Точка входа проверена: $activity"
+        AppLanguage.JAPANESE -> "エントリーポイントを検証：$activity"
+        AppLanguage.KOREAN -> "진입점 확인됨: $activity"
+    }
+
+    fun cloneNoteIncluded(list: String): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "包含：$list"
+        AppLanguage.ENGLISH -> "Included: $list"
+        AppLanguage.ARABIC -> "مضمّن: $list"
+        AppLanguage.PORTUGUESE -> "Incluído: $list"
+        AppLanguage.SPANISH -> "Incluido: $list"
+        AppLanguage.FRENCH -> "Inclus : $list"
+        AppLanguage.GERMAN -> "Enthalten: $list"
+        AppLanguage.RUSSIAN -> "Включено: $list"
+        AppLanguage.JAPANESE -> "含まれるもの：$list"
+        AppLanguage.KOREAN -> "포함: $list"
+    }
+
+    fun cloneAdPreviewShown(count: Int): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "预览已显示 $count 次"
+        AppLanguage.ENGLISH -> "Shown $count time(s) in preview"
+        AppLanguage.ARABIC -> "تم العرض $count مرة في المعاينة"
+        AppLanguage.PORTUGUESE -> "Exibido $count vez(es) na pré-visualização"
+        AppLanguage.SPANISH -> "Mostrado $count vez/veces en la vista previa"
+        AppLanguage.FRENCH -> "Affiché $count fois en aperçu"
+        AppLanguage.GERMAN -> "$count-mal in der Vorschau gezeigt"
+        AppLanguage.RUSSIAN -> "Показано $count раз в предпросмотре"
+        AppLanguage.JAPANESE -> "プレビューで $count 回表示"
+        AppLanguage.KOREAN -> "미리보기에서 ${count}회 표시됨"
+    }
+
+    fun cloneCompatDevice(sdk: Int, vendor: String): String = when (Strings.lang) {
+        AppLanguage.CHINESE -> "Android $sdk · $vendor"
+        AppLanguage.ENGLISH -> "Android $sdk · $vendor"
+        AppLanguage.ARABIC -> "Android $sdk · $vendor"
+        AppLanguage.PORTUGUESE -> "Android $sdk · $vendor"
+        AppLanguage.SPANISH -> "Android $sdk · $vendor"
+        AppLanguage.FRENCH -> "Android $sdk · $vendor"
+        AppLanguage.GERMAN -> "Android $sdk · $vendor"
+        AppLanguage.RUSSIAN -> "Android $sdk · $vendor"
+        AppLanguage.JAPANESE -> "Android $sdk · $vendor"
+        AppLanguage.KOREAN -> "Android $sdk · $vendor"
+    }
+
+    fun cloneAdFormatLabel(name: String): String =         when (name) {
+            "FULLSCREEN" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "全屏"
+                AppLanguage.ENGLISH -> "Fullscreen"
+                AppLanguage.ARABIC -> "ملء الشاشة"
+                AppLanguage.PORTUGUESE -> "Tela cheia"
+                AppLanguage.SPANISH -> "Pantalla completa"
+                AppLanguage.FRENCH -> "Plein écran"
+                AppLanguage.GERMAN -> "Vollbild"
+                AppLanguage.RUSSIAN -> "Полный экран"
+                AppLanguage.JAPANESE -> "全画面"
+                AppLanguage.KOREAN -> "전체 화면"
+            }
+            "DIALOG" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "弹窗"
+                AppLanguage.ENGLISH -> "Dialog"
+                AppLanguage.ARABIC -> "نافذة"
+                AppLanguage.PORTUGUESE -> "Diálogo"
+                AppLanguage.SPANISH -> "Diálogo"
+                AppLanguage.FRENCH -> "Boîte de dialogue"
+                AppLanguage.GERMAN -> "Dialog"
+                AppLanguage.RUSSIAN -> "Диалог"
+                AppLanguage.JAPANESE -> "ダイアログ"
+                AppLanguage.KOREAN -> "대화상자"
+            }
+            "BOTTOM_SHEET" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "底部面板"
+                AppLanguage.ENGLISH -> "Bottom sheet"
+                AppLanguage.ARABIC -> "لوحة سفلية"
+                AppLanguage.PORTUGUESE -> "Painel inferior"
+                AppLanguage.SPANISH -> "Panel inferior"
+                AppLanguage.FRENCH -> "Panneau inférieur"
+                AppLanguage.GERMAN -> "Bottom-Sheet"
+                AppLanguage.RUSSIAN -> "Нижняя панель"
+                AppLanguage.JAPANESE -> "ボトムシート"
+                AppLanguage.KOREAN -> "하단 시트"
+            }
+            "BANNER" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "横幅"
+                AppLanguage.ENGLISH -> "Banner"
+                AppLanguage.ARABIC -> "شريط"
+                AppLanguage.PORTUGUESE -> "Banner"
+                AppLanguage.SPANISH -> "Banner"
+                AppLanguage.FRENCH -> "Bannière"
+                AppLanguage.GERMAN -> "Banner"
+                AppLanguage.RUSSIAN -> "Баннер"
+                AppLanguage.JAPANESE -> "バナー"
+                AppLanguage.KOREAN -> "배너"
+            }
+            "TOAST" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "Toast"
+                AppLanguage.ENGLISH -> "Toast"
+                AppLanguage.ARABIC -> "Toast"
+                AppLanguage.PORTUGUESE -> "Toast"
+                AppLanguage.SPANISH -> "Toast"
+                AppLanguage.FRENCH -> "Toast"
+                AppLanguage.GERMAN -> "Toast"
+                AppLanguage.RUSSIAN -> "Toast"
+                AppLanguage.JAPANESE -> "Toast"
+                AppLanguage.KOREAN -> "토스트"
+            }
+            "CAROUSEL" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "轮播"
+                AppLanguage.ENGLISH -> "Carousel"
+                AppLanguage.ARABIC -> "دوّار"
+                AppLanguage.PORTUGUESE -> "Carrossel"
+                AppLanguage.SPANISH -> "Carrusel"
+                AppLanguage.FRENCH -> "Carrousel"
+                AppLanguage.GERMAN -> "Karussell"
+                AppLanguage.RUSSIAN -> "Карусель"
+                AppLanguage.JAPANESE -> "カルーセル"
+                AppLanguage.KOREAN -> "캐러셀"
+            }
+            else -> name
+        }
+
+    fun cloneAdTriggerLabel(name: String): String =         when (name) {
+            "FIRST_LAUNCH" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "首次启动"
+                AppLanguage.ENGLISH -> "First launch"
+                AppLanguage.ARABIC -> "أول تشغيل"
+                AppLanguage.PORTUGUESE -> "Primeira abertura"
+                AppLanguage.SPANISH -> "Primer inicio"
+                AppLanguage.FRENCH -> "Premier lancement"
+                AppLanguage.GERMAN -> "Erster Start"
+                AppLanguage.RUSSIAN -> "Первый запуск"
+                AppLanguage.JAPANESE -> "初回起動"
+                AppLanguage.KOREAN -> "첫 실행"
+            }
+            "EVERY_LAUNCH" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "每次启动"
+                AppLanguage.ENGLISH -> "Every launch"
+                AppLanguage.ARABIC -> "كل تشغيل"
+                AppLanguage.PORTUGUESE -> "Toda abertura"
+                AppLanguage.SPANISH -> "Cada inicio"
+                AppLanguage.FRENCH -> "À chaque lancement"
+                AppLanguage.GERMAN -> "Bei jedem Start"
+                AppLanguage.RUSSIAN -> "Каждый запуск"
+                AppLanguage.JAPANESE -> "毎回の起動"
+                AppLanguage.KOREAN -> "매 실행"
+            }
+            "EVERY_N_LAUNCHES" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "每 N 次启动"
+                AppLanguage.ENGLISH -> "Every N launches"
+                AppLanguage.ARABIC -> "كل N تشغيل"
+                AppLanguage.PORTUGUESE -> "A cada N aberturas"
+                AppLanguage.SPANISH -> "Cada N inicios"
+                AppLanguage.FRENCH -> "Tous les N lancements"
+                AppLanguage.GERMAN -> "Alle N Starts"
+                AppLanguage.RUSSIAN -> "Каждые N запусков"
+                AppLanguage.JAPANESE -> "N 回ごと"
+                AppLanguage.KOREAN -> "N회마다"
+            }
+            "ONCE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "仅一次"
+                AppLanguage.ENGLISH -> "Once"
+                AppLanguage.ARABIC -> "مرة واحدة"
+                AppLanguage.PORTUGUESE -> "Uma vez"
+                AppLanguage.SPANISH -> "Una vez"
+                AppLanguage.FRENCH -> "Une fois"
+                AppLanguage.GERMAN -> "Einmal"
+                AppLanguage.RUSSIAN -> "Один раз"
+                AppLanguage.JAPANESE -> "1回のみ"
+                AppLanguage.KOREAN -> "한 번만"
+            }
+            "ON_UPDATE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "更新后"
+                AppLanguage.ENGLISH -> "After update"
+                AppLanguage.ARABIC -> "بعد التحديث"
+                AppLanguage.PORTUGUESE -> "Após atualização"
+                AppLanguage.SPANISH -> "Tras actualizar"
+                AppLanguage.FRENCH -> "Après mise à jour"
+                AppLanguage.GERMAN -> "Nach Update"
+                AppLanguage.RUSSIAN -> "После обновления"
+                AppLanguage.JAPANESE -> "更新後"
+                AppLanguage.KOREAN -> "업데이트 후"
+            }
+            "SCHEDULED" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "排期内"
+                AppLanguage.ENGLISH -> "Within schedule"
+                AppLanguage.ARABIC -> "داخل الجدولة"
+                AppLanguage.PORTUGUESE -> "Dentro do período"
+                AppLanguage.SPANISH -> "Dentro del periodo"
+                AppLanguage.FRENCH -> "Dans la plage"
+                AppLanguage.GERMAN -> "Im Zeitraum"
+                AppLanguage.RUSSIAN -> "В расписании"
+                AppLanguage.JAPANESE -> "期間内"
+                AppLanguage.KOREAN -> "일정 내"
+            }
+            else -> name
+        }
+
+    fun cloneAdActionLabel(name: String): String =         when (name) {
+            "OPEN_URL" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "打开链接"
+                AppLanguage.ENGLISH -> "Open URL"
+                AppLanguage.ARABIC -> "فتح رابط"
+                AppLanguage.PORTUGUESE -> "Abrir link"
+                AppLanguage.SPANISH -> "Abrir enlace"
+                AppLanguage.FRENCH -> "Ouvrir le lien"
+                AppLanguage.GERMAN -> "URL öffnen"
+                AppLanguage.RUSSIAN -> "Открыть ссылку"
+                AppLanguage.JAPANESE -> "リンクを開く"
+                AppLanguage.KOREAN -> "링크 열기"
+            }
+            "OPEN_APP" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "打开应用"
+                AppLanguage.ENGLISH -> "Open app"
+                AppLanguage.ARABIC -> "فتح التطبيق"
+                AppLanguage.PORTUGUESE -> "Abrir app"
+                AppLanguage.SPANISH -> "Abrir app"
+                AppLanguage.FRENCH -> "Ouvrir l'app"
+                AppLanguage.GERMAN -> "App öffnen"
+                AppLanguage.RUSSIAN -> "Открыть приложение"
+                AppLanguage.JAPANESE -> "アプリを開く"
+                AppLanguage.KOREAN -> "앱 열기"
+            }
+            "COPY_TEXT" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "复制文本"
+                AppLanguage.ENGLISH -> "Copy text"
+                AppLanguage.ARABIC -> "نسخ النص"
+                AppLanguage.PORTUGUESE -> "Copiar texto"
+                AppLanguage.SPANISH -> "Copiar texto"
+                AppLanguage.FRENCH -> "Copier le texte"
+                AppLanguage.GERMAN -> "Text kopieren"
+                AppLanguage.RUSSIAN -> "Копировать текст"
+                AppLanguage.JAPANESE -> "テキストをコピー"
+                AppLanguage.KOREAN -> "텍스트 복사"
+            }
+            "SHARE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "分享"
+                AppLanguage.ENGLISH -> "Share"
+                AppLanguage.ARABIC -> "مشاركة"
+                AppLanguage.PORTUGUESE -> "Compartilhar"
+                AppLanguage.SPANISH -> "Compartir"
+                AppLanguage.FRENCH -> "Partager"
+                AppLanguage.GERMAN -> "Teilen"
+                AppLanguage.RUSSIAN -> "Поделиться"
+                AppLanguage.JAPANESE -> "共有"
+                AppLanguage.KOREAN -> "공유"
+            }
+            "CLOSE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "关闭"
+                AppLanguage.ENGLISH -> "Close"
+                AppLanguage.ARABIC -> "إغلاق"
+                AppLanguage.PORTUGUESE -> "Fechar"
+                AppLanguage.SPANISH -> "Cerrar"
+                AppLanguage.FRENCH -> "Fermer"
+                AppLanguage.GERMAN -> "Schließen"
+                AppLanguage.RUSSIAN -> "Закрыть"
+                AppLanguage.JAPANESE -> "閉じる"
+                AppLanguage.KOREAN -> "닫기"
+            }
+            "CONTINUE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "继续"
+                AppLanguage.ENGLISH -> "Continue"
+                AppLanguage.ARABIC -> "متابعة"
+                AppLanguage.PORTUGUESE -> "Continuar"
+                AppLanguage.SPANISH -> "Continuar"
+                AppLanguage.FRENCH -> "Continuer"
+                AppLanguage.GERMAN -> "Weiter"
+                AppLanguage.RUSSIAN -> "Продолжить"
+                AppLanguage.JAPANESE -> "続行"
+                AppLanguage.KOREAN -> "계속"
+            }
+            else -> name
+        }
+
+    fun cloneAdThemeLabel(name: String): String =         when (name) {
+            "SYSTEM" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "跟随系统"
+                AppLanguage.ENGLISH -> "System"
+                AppLanguage.ARABIC -> "النظام"
+                AppLanguage.PORTUGUESE -> "Sistema"
+                AppLanguage.SPANISH -> "Sistema"
+                AppLanguage.FRENCH -> "Système"
+                AppLanguage.GERMAN -> "System"
+                AppLanguage.RUSSIAN -> "Система"
+                AppLanguage.JAPANESE -> "システム"
+                AppLanguage.KOREAN -> "시스템"
+            }
+            "LIGHT" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "浅色"
+                AppLanguage.ENGLISH -> "Light"
+                AppLanguage.ARABIC -> "فاتح"
+                AppLanguage.PORTUGUESE -> "Claro"
+                AppLanguage.SPANISH -> "Claro"
+                AppLanguage.FRENCH -> "Clair"
+                AppLanguage.GERMAN -> "Hell"
+                AppLanguage.RUSSIAN -> "Светлая"
+                AppLanguage.JAPANESE -> "ライト"
+                AppLanguage.KOREAN -> "라이트"
+            }
+            "DARK" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "深色"
+                AppLanguage.ENGLISH -> "Dark"
+                AppLanguage.ARABIC -> "داكن"
+                AppLanguage.PORTUGUESE -> "Escuro"
+                AppLanguage.SPANISH -> "Oscuro"
+                AppLanguage.FRENCH -> "Sombre"
+                AppLanguage.GERMAN -> "Dunkel"
+                AppLanguage.RUSSIAN -> "Тёмная"
+                AppLanguage.JAPANESE -> "ダーク"
+                AppLanguage.KOREAN -> "다크"
+            }
+            else -> name
+        }
+
+    fun cloneAdAnimationLabel(name: String): String =         when (name) {
+            "NONE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "无"
+                AppLanguage.ENGLISH -> "None"
+                AppLanguage.ARABIC -> "بدون"
+                AppLanguage.PORTUGUESE -> "Nenhuma"
+                AppLanguage.SPANISH -> "Ninguna"
+                AppLanguage.FRENCH -> "Aucune"
+                AppLanguage.GERMAN -> "Keine"
+                AppLanguage.RUSSIAN -> "Нет"
+                AppLanguage.JAPANESE -> "なし"
+                AppLanguage.KOREAN -> "없음"
+            }
+            "FADE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "淡入"
+                AppLanguage.ENGLISH -> "Fade"
+                AppLanguage.ARABIC -> "تلاشي"
+                AppLanguage.PORTUGUESE -> "Fade"
+                AppLanguage.SPANISH -> "Fundido"
+                AppLanguage.FRENCH -> "Fondu"
+                AppLanguage.GERMAN -> "Einblenden"
+                AppLanguage.RUSSIAN -> "Затухание"
+                AppLanguage.JAPANESE -> "フェード"
+                AppLanguage.KOREAN -> "페이드"
+            }
+            "SLIDE_UP" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "上滑"
+                AppLanguage.ENGLISH -> "Slide up"
+                AppLanguage.ARABIC -> "انزلاق لأعلى"
+                AppLanguage.PORTUGUESE -> "Deslizar"
+                AppLanguage.SPANISH -> "Deslizar"
+                AppLanguage.FRENCH -> "Glissement"
+                AppLanguage.GERMAN -> "Hereingleiten"
+                AppLanguage.RUSSIAN -> "Сдвиг вверх"
+                AppLanguage.JAPANESE -> "スライドアップ"
+                AppLanguage.KOREAN -> "슬라이드 업"
+            }
+            "SCALE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "缩放"
+                AppLanguage.ENGLISH -> "Scale"
+                AppLanguage.ARABIC -> "تكبير"
+                AppLanguage.PORTUGUESE -> "Escala"
+                AppLanguage.SPANISH -> "Escala"
+                AppLanguage.FRENCH -> "Zoom"
+                AppLanguage.GERMAN -> "Skalieren"
+                AppLanguage.RUSSIAN -> "Масштаб"
+                AppLanguage.JAPANESE -> "スケール"
+                AppLanguage.KOREAN -> "확대"
+            }
+            else -> name
+        }
+
+    fun cloneAdTemplateLabel(name: String): String =         when (name) {
+            "NONE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "空白"
+                AppLanguage.ENGLISH -> "Blank"
+                AppLanguage.ARABIC -> "فارغ"
+                AppLanguage.PORTUGUESE -> "Em branco"
+                AppLanguage.SPANISH -> "En blanco"
+                AppLanguage.FRENCH -> "Vide"
+                AppLanguage.GERMAN -> "Leer"
+                AppLanguage.RUSSIAN -> "Пусто"
+                AppLanguage.JAPANESE -> "空白"
+                AppLanguage.KOREAN -> "비어 있음"
+            }
+            "WELCOME" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "欢迎"
+                AppLanguage.ENGLISH -> "Welcome"
+                AppLanguage.ARABIC -> "ترحيب"
+                AppLanguage.PORTUGUESE -> "Boas-vindas"
+                AppLanguage.SPANISH -> "Bienvenida"
+                AppLanguage.FRENCH -> "Bienvenue"
+                AppLanguage.GERMAN -> "Willkommen"
+                AppLanguage.RUSSIAN -> "Приветствие"
+                AppLanguage.JAPANESE -> "ウェルカム"
+                AppLanguage.KOREAN -> "환영"
+            }
+            "UPDATE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "更新"
+                AppLanguage.ENGLISH -> "Update"
+                AppLanguage.ARABIC -> "تحديث"
+                AppLanguage.PORTUGUESE -> "Atualização"
+                AppLanguage.SPANISH -> "Actualización"
+                AppLanguage.FRENCH -> "Mise à jour"
+                AppLanguage.GERMAN -> "Update"
+                AppLanguage.RUSSIAN -> "Обновление"
+                AppLanguage.JAPANESE -> "更新"
+                AppLanguage.KOREAN -> "업데이트"
+            }
+            "ACTIVATION" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "激活"
+                AppLanguage.ENGLISH -> "Activation"
+                AppLanguage.ARABIC -> "تفعيل"
+                AppLanguage.PORTUGUESE -> "Ativação"
+                AppLanguage.SPANISH -> "Activación"
+                AppLanguage.FRENCH -> "Activation"
+                AppLanguage.GERMAN -> "Aktivierung"
+                AppLanguage.RUSSIAN -> "Активация"
+                AppLanguage.JAPANESE -> "認証"
+                AppLanguage.KOREAN -> "활성화"
+            }
+            "PROMO" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "推广"
+                AppLanguage.ENGLISH -> "Promo"
+                AppLanguage.ARABIC -> "عرض"
+                AppLanguage.PORTUGUESE -> "Promoção"
+                AppLanguage.SPANISH -> "Promoción"
+                AppLanguage.FRENCH -> "Promo"
+                AppLanguage.GERMAN -> "Aktion"
+                AppLanguage.RUSSIAN -> "Промо"
+                AppLanguage.JAPANESE -> "プロモ"
+                AppLanguage.KOREAN -> "프로모"
+            }
+            "MAINTENANCE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "维护"
+                AppLanguage.ENGLISH -> "Maintenance"
+                AppLanguage.ARABIC -> "صيانة"
+                AppLanguage.PORTUGUESE -> "Manutenção"
+                AppLanguage.SPANISH -> "Mantenimiento"
+                AppLanguage.FRENCH -> "Maintenance"
+                AppLanguage.GERMAN -> "Wartung"
+                AppLanguage.RUSSIAN -> "Обслуживание"
+                AppLanguage.JAPANESE -> "メンテナンス"
+                AppLanguage.KOREAN -> "점검"
+            }
+            else -> name
+        }
+
+    fun cloneAdBackgroundLabel(name: String): String =         when (name) {
+            "COLOR" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "纯色"
+                AppLanguage.ENGLISH -> "Color"
+                AppLanguage.ARABIC -> "لون"
+                AppLanguage.PORTUGUESE -> "Cor"
+                AppLanguage.SPANISH -> "Color"
+                AppLanguage.FRENCH -> "Couleur"
+                AppLanguage.GERMAN -> "Farbe"
+                AppLanguage.RUSSIAN -> "Цвет"
+                AppLanguage.JAPANESE -> "単色"
+                AppLanguage.KOREAN -> "단색"
+            }
+            "GRADIENT" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "渐变"
+                AppLanguage.ENGLISH -> "Gradient"
+                AppLanguage.ARABIC -> "تدرج"
+                AppLanguage.PORTUGUESE -> "Gradiente"
+                AppLanguage.SPANISH -> "Degradado"
+                AppLanguage.FRENCH -> "Dégradé"
+                AppLanguage.GERMAN -> "Verlauf"
+                AppLanguage.RUSSIAN -> "Градиент"
+                AppLanguage.JAPANESE -> "グラデーション"
+                AppLanguage.KOREAN -> "그라데이션"
+            }
+            "IMAGE" -> when (Strings.lang) {
+                AppLanguage.CHINESE -> "图片"
+                AppLanguage.ENGLISH -> "Image"
+                AppLanguage.ARABIC -> "صورة"
+                AppLanguage.PORTUGUESE -> "Imagem"
+                AppLanguage.SPANISH -> "Imagen"
+                AppLanguage.FRENCH -> "Image"
+                AppLanguage.GERMAN -> "Bild"
+                AppLanguage.RUSSIAN -> "Изображение"
+                AppLanguage.JAPANESE -> "画像"
+                AppLanguage.KOREAN -> "이미지"
+            }
+            else -> name
+        }
+
+
+    val cloneAdTemplate: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "模板"
+        AppLanguage.ENGLISH -> "Template"
+        AppLanguage.ARABIC -> "القالب"
+        AppLanguage.PORTUGUESE -> "Modelo"
+        AppLanguage.SPANISH -> "Plantilla"
+        AppLanguage.FRENCH -> "Modèle"
+        AppLanguage.GERMAN -> "Vorlage"
+        AppLanguage.RUSSIAN -> "Шаблон"
+        AppLanguage.JAPANESE -> "テンプレート"
+        AppLanguage.KOREAN -> "템플릿"
+    }
+
+    val cloneAdTrigger: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "触发时机"
+        AppLanguage.ENGLISH -> "Trigger"
+        AppLanguage.ARABIC -> "المشغّل"
+        AppLanguage.PORTUGUESE -> "Gatilho"
+        AppLanguage.SPANISH -> "Disparador"
+        AppLanguage.FRENCH -> "Déclencheur"
+        AppLanguage.GERMAN -> "Auslöser"
+        AppLanguage.RUSSIAN -> "Триггер"
+        AppLanguage.JAPANESE -> "トリガー"
+        AppLanguage.KOREAN -> "트리거"
+    }
+
+    val cloneAdAction: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "动作"
+        AppLanguage.ENGLISH -> "Action"
+        AppLanguage.ARABIC -> "الإجراء"
+        AppLanguage.PORTUGUESE -> "Ação"
+        AppLanguage.SPANISH -> "Acción"
+        AppLanguage.FRENCH -> "Action"
+        AppLanguage.GERMAN -> "Aktion"
+        AppLanguage.RUSSIAN -> "Действие"
+        AppLanguage.JAPANESE -> "アクション"
+        AppLanguage.KOREAN -> "동작"
+    }
+
+    val cloneAdTheme: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "主题"
+        AppLanguage.ENGLISH -> "Theme"
+        AppLanguage.ARABIC -> "السمة"
+        AppLanguage.PORTUGUESE -> "Tema"
+        AppLanguage.SPANISH -> "Tema"
+        AppLanguage.FRENCH -> "Thème"
+        AppLanguage.GERMAN -> "Theme"
+        AppLanguage.RUSSIAN -> "Тема"
+        AppLanguage.JAPANESE -> "テーマ"
+        AppLanguage.KOREAN -> "테마"
+    }
+
+    val cloneAdAnimation: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "动画"
+        AppLanguage.ENGLISH -> "Animation"
+        AppLanguage.ARABIC -> "الحركة"
+        AppLanguage.PORTUGUESE -> "Animação"
+        AppLanguage.SPANISH -> "Animación"
+        AppLanguage.FRENCH -> "Animation"
+        AppLanguage.GERMAN -> "Animation"
+        AppLanguage.RUSSIAN -> "Анимация"
+        AppLanguage.JAPANESE -> "アニメーション"
+        AppLanguage.KOREAN -> "애니메이션"
+    }
+
+    val cloneAdEnterAnimation: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "进入动画"
+        AppLanguage.ENGLISH -> "Enter animation"
+        AppLanguage.ARABIC -> "حركة الدخول"
+        AppLanguage.PORTUGUESE -> "Animação de entrada"
+        AppLanguage.SPANISH -> "Animación de entrada"
+        AppLanguage.FRENCH -> "Animation d'entrée"
+        AppLanguage.GERMAN -> "Eintrittsanimation"
+        AppLanguage.RUSSIAN -> "Анимация появления"
+        AppLanguage.JAPANESE -> "開始アニメーション"
+        AppLanguage.KOREAN -> "등장 애니메이션"
+    }
+
+    val cloneAdExitAnimation: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "退出动画"
+        AppLanguage.ENGLISH -> "Exit animation"
+        AppLanguage.ARABIC -> "حركة الخروج"
+        AppLanguage.PORTUGUESE -> "Animação de saída"
+        AppLanguage.SPANISH -> "Animación de salida"
+        AppLanguage.FRENCH -> "Animation de sortie"
+        AppLanguage.GERMAN -> "Austrittsanimation"
+        AppLanguage.RUSSIAN -> "Анимация исчезновения"
+        AppLanguage.JAPANESE -> "終了アニメーション"
+        AppLanguage.KOREAN -> "퇴장 애니메이션"
+    }
+
+    val cloneAdBackground: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "背景"
+        AppLanguage.ENGLISH -> "Background"
+        AppLanguage.ARABIC -> "الخلفية"
+        AppLanguage.PORTUGUESE -> "Fundo"
+        AppLanguage.SPANISH -> "Fondo"
+        AppLanguage.FRENCH -> "Arrière-plan"
+        AppLanguage.GERMAN -> "Hintergrund"
+        AppLanguage.RUSSIAN -> "Фон"
+        AppLanguage.JAPANESE -> "背景"
+        AppLanguage.KOREAN -> "배경"
+    }
+
+    val cloneAdEveryN: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "每 N 次启动（N）"
+        AppLanguage.ENGLISH -> "Every N launches (N)"
+        AppLanguage.ARABIC -> "كل N تشغيل (N)"
+        AppLanguage.PORTUGUESE -> "A cada N aberturas (N)"
+        AppLanguage.SPANISH -> "Cada N inicios (N)"
+        AppLanguage.FRENCH -> "Tous les N lancements (N)"
+        AppLanguage.GERMAN -> "Alle N Starts (N)"
+        AppLanguage.RUSSIAN -> "Каждые N запусков (N)"
+        AppLanguage.JAPANESE -> "N 回ごと（N）"
+        AppLanguage.KOREAN -> "N회마다(N)"
+    }
+
+    val cloneAdWindowStart: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "开始日期（yyyy-MM-dd）"
+        AppLanguage.ENGLISH -> "Start date (yyyy-MM-dd)"
+        AppLanguage.ARABIC -> "تاريخ البداية (yyyy-MM-dd)"
+        AppLanguage.PORTUGUESE -> "Data inicial (yyyy-MM-dd)"
+        AppLanguage.SPANISH -> "Fecha de inicio (yyyy-MM-dd)"
+        AppLanguage.FRENCH -> "Date de début (yyyy-MM-dd)"
+        AppLanguage.GERMAN -> "Startdatum (yyyy-MM-dd)"
+        AppLanguage.RUSSIAN -> "Дата начала (yyyy-MM-dd)"
+        AppLanguage.JAPANESE -> "開始日（yyyy-MM-dd）"
+        AppLanguage.KOREAN -> "시작 날짜(yyyy-MM-dd)"
+    }
+
+    val cloneAdWindowEnd: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "结束日期（yyyy-MM-dd）"
+        AppLanguage.ENGLISH -> "End date (yyyy-MM-dd)"
+        AppLanguage.ARABIC -> "تاريخ النهاية (yyyy-MM-dd)"
+        AppLanguage.PORTUGUESE -> "Data final (yyyy-MM-dd)"
+        AppLanguage.SPANISH -> "Fecha de fin (yyyy-MM-dd)"
+        AppLanguage.FRENCH -> "Date de fin (yyyy-MM-dd)"
+        AppLanguage.GERMAN -> "Enddatum (yyyy-MM-dd)"
+        AppLanguage.RUSSIAN -> "Дата окончания (yyyy-MM-dd)"
+        AppLanguage.JAPANESE -> "終了日（yyyy-MM-dd）"
+        AppLanguage.KOREAN -> "종료 날짜(yyyy-MM-dd)"
+    }
+
+    val cloneAdMinVersion: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "最低应用版本号"
+        AppLanguage.ENGLISH -> "Min app version code"
+        AppLanguage.ARABIC -> "أدنى إصدار للتطبيق"
+        AppLanguage.PORTUGUESE -> "Versão mínima do app"
+        AppLanguage.SPANISH -> "Versión mínima de la app"
+        AppLanguage.FRENCH -> "Version min. de l'app"
+        AppLanguage.GERMAN -> "Min. App-Version"
+        AppLanguage.RUSSIAN -> "Мин. версия приложения"
+        AppLanguage.JAPANESE -> "最小アプリバージョン"
+        AppLanguage.KOREAN -> "최소 앱 버전"
+    }
+
+    val cloneAdMaxVersion: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "最高应用版本号"
+        AppLanguage.ENGLISH -> "Max app version code"
+        AppLanguage.ARABIC -> "أقصى إصدار للتطبيق"
+        AppLanguage.PORTUGUESE -> "Versão máxima do app"
+        AppLanguage.SPANISH -> "Versión máxima de la app"
+        AppLanguage.FRENCH -> "Version max. de l'app"
+        AppLanguage.GERMAN -> "Max. App-Version"
+        AppLanguage.RUSSIAN -> "Макс. версия приложения"
+        AppLanguage.JAPANESE -> "最大アプリバージョン"
+        AppLanguage.KOREAN -> "최대 앱 버전"
+    }
+
+    val cloneAdMinSdk: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "最低 Android API"
+        AppLanguage.ENGLISH -> "Min Android API"
+        AppLanguage.ARABIC -> "أدنى Android API"
+        AppLanguage.PORTUGUESE -> "API Android mínima"
+        AppLanguage.SPANISH -> "API Android mínima"
+        AppLanguage.FRENCH -> "API Android min."
+        AppLanguage.GERMAN -> "Min. Android-API"
+        AppLanguage.RUSSIAN -> "Мин. Android API"
+        AppLanguage.JAPANESE -> "最小 Android API"
+        AppLanguage.KOREAN -> "최소 Android API"
+    }
+
+    val cloneAdMaxSdk: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "最高 Android API"
+        AppLanguage.ENGLISH -> "Max Android API"
+        AppLanguage.ARABIC -> "أقصى Android API"
+        AppLanguage.PORTUGUESE -> "API Android máxima"
+        AppLanguage.SPANISH -> "API Android máxima"
+        AppLanguage.FRENCH -> "API Android max."
+        AppLanguage.GERMAN -> "Max. Android-API"
+        AppLanguage.RUSSIAN -> "Макс. Android API"
+        AppLanguage.JAPANESE -> "最大 Android API"
+        AppLanguage.KOREAN -> "최대 Android API"
+    }
+
+
+    val splitApkLabel: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "拆分 APK"
+        AppLanguage.ENGLISH -> "Split APK"
+        AppLanguage.ARABIC -> "APK مجزأ"
+        AppLanguage.PORTUGUESE -> "APK dividido"
+        AppLanguage.SPANISH -> "APK dividido"
+        AppLanguage.FRENCH -> "APK fractionné"
+        AppLanguage.GERMAN -> "Split-APK"
+        AppLanguage.RUSSIAN -> "Split APK"
+        AppLanguage.JAPANESE -> "分割 APK"
+        AppLanguage.KOREAN -> "분할 APK"
+    }
+
+    val systemApp: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "系统"
+        AppLanguage.ENGLISH -> "System"
+        AppLanguage.ARABIC -> "نظام"
+        AppLanguage.PORTUGUESE -> "Sistema"
+        AppLanguage.SPANISH -> "Sistema"
+        AppLanguage.FRENCH -> "Système"
+        AppLanguage.GERMAN -> "System"
+        AppLanguage.RUSSIAN -> "Системное"
+        AppLanguage.JAPANESE -> "システム"
+        AppLanguage.KOREAN -> "시스템"
+    }
+
+    val userApp: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "用户"
+        AppLanguage.ENGLISH -> "User"
+        AppLanguage.ARABIC -> "مستخدم"
+        AppLanguage.PORTUGUESE -> "Usuário"
+        AppLanguage.SPANISH -> "Usuario"
+        AppLanguage.FRENCH -> "Utilisateur"
+        AppLanguage.GERMAN -> "Benutzer"
+        AppLanguage.RUSSIAN -> "Пользовательское"
+        AppLanguage.JAPANESE -> "ユーザー"
+        AppLanguage.KOREAN -> "사용자"
+    }
+
+    val searchApp: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "搜索应用"
+        AppLanguage.ENGLISH -> "Search apps"
+        AppLanguage.ARABIC -> "بحث عن تطبيقات"
+        AppLanguage.PORTUGUESE -> "Pesquisar apps"
+        AppLanguage.SPANISH -> "Buscar apps"
+        AppLanguage.FRENCH -> "Rechercher des apps"
+        AppLanguage.GERMAN -> "Apps durchsuchen"
+        AppLanguage.RUSSIAN -> "Поиск приложений"
+        AppLanguage.JAPANESE -> "アプリを検索"
+        AppLanguage.KOREAN -> "앱 검색"
+    }
+
+    val noAppsFound: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "没有找到应用"
+        AppLanguage.ENGLISH -> "No apps found"
+        AppLanguage.ARABIC -> "لم يتم العثور على تطبيقات"
+        AppLanguage.PORTUGUESE -> "Nenhum app encontrado"
+        AppLanguage.SPANISH -> "No se encontraron apps"
+        AppLanguage.FRENCH -> "Aucune app trouvée"
+        AppLanguage.GERMAN -> "Keine Apps gefunden"
+        AppLanguage.RUSSIAN -> "Приложения не найдены"
+        AppLanguage.JAPANESE -> "アプリが見つかりません"
+        AppLanguage.KOREAN -> "앱을 찾을 수 없습니다"
+    }
+
+    val sortByName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "名称"
+        AppLanguage.ENGLISH -> "Name"
+        AppLanguage.ARABIC -> "الاسم"
+        AppLanguage.PORTUGUESE -> "Nome"
+        AppLanguage.SPANISH -> "Nombre"
+        AppLanguage.FRENCH -> "Nom"
+        AppLanguage.GERMAN -> "Name"
+        AppLanguage.RUSSIAN -> "Имя"
+        AppLanguage.JAPANESE -> "名前"
+        AppLanguage.KOREAN -> "이름"
+    }
+
+    val sortBySize: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "大小"
+        AppLanguage.ENGLISH -> "Size"
+        AppLanguage.ARABIC -> "الحجم"
+        AppLanguage.PORTUGUESE -> "Tamanho"
+        AppLanguage.SPANISH -> "Tamaño"
+        AppLanguage.FRENCH -> "Taille"
+        AppLanguage.GERMAN -> "Größe"
+        AppLanguage.RUSSIAN -> "Размер"
+        AppLanguage.JAPANESE -> "サイズ"
+        AppLanguage.KOREAN -> "크기"
+    }
+
+    val sortByTime: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "时间"
+        AppLanguage.ENGLISH -> "Time"
+        AppLanguage.ARABIC -> "الوقت"
+        AppLanguage.PORTUGUESE -> "Data"
+        AppLanguage.SPANISH -> "Fecha"
+        AppLanguage.FRENCH -> "Date"
+        AppLanguage.GERMAN -> "Zeit"
+        AppLanguage.RUSSIAN -> "Время"
+        AppLanguage.JAPANESE -> "日時"
+        AppLanguage.KOREAN -> "시간"
+    }
+
+    val newIcon: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "新图标"
+        AppLanguage.ENGLISH -> "New icon"
+        AppLanguage.ARABIC -> "أيقونة جديدة"
+        AppLanguage.PORTUGUESE -> "Novo ícone"
+        AppLanguage.SPANISH -> "Icono nuevo"
+        AppLanguage.FRENCH -> "Nouvelle icône"
+        AppLanguage.GERMAN -> "Neues Symbol"
+        AppLanguage.RUSSIAN -> "Новая иконка"
+        AppLanguage.JAPANESE -> "新しいアイコン"
+        AppLanguage.KOREAN -> "새 아이콘"
+    }
+
+    val reset: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重置"
+        AppLanguage.ENGLISH -> "Reset"
+        AppLanguage.ARABIC -> "إعادة ضبط"
+        AppLanguage.PORTUGUESE -> "Redefinir"
+        AppLanguage.SPANISH -> "Restablecer"
+        AppLanguage.FRENCH -> "Réinitialiser"
+        AppLanguage.GERMAN -> "Zurücksetzen"
+        AppLanguage.RUSSIAN -> "Сбросить"
+        AppLanguage.JAPANESE -> "リセット"
+        AppLanguage.KOREAN -> "초기화"
+    }
+
+    val newAppName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "新名称"
+        AppLanguage.ENGLISH -> "New name"
+        AppLanguage.ARABIC -> "الاسم الجديد"
+        AppLanguage.PORTUGUESE -> "Novo nome"
+        AppLanguage.SPANISH -> "Nombre nuevo"
+        AppLanguage.FRENCH -> "Nouveau nom"
+        AppLanguage.GERMAN -> "Neuer Name"
+        AppLanguage.RUSSIAN -> "Новое имя"
+        AppLanguage.JAPANESE -> "新しい名前"
+        AppLanguage.KOREAN -> "새 이름"
+    }
+
+    val newPackageName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "新包名"
+        AppLanguage.ENGLISH -> "New package name"
+        AppLanguage.ARABIC -> "اسم الحزمة الجديد"
+        AppLanguage.PORTUGUESE -> "Novo nome de pacote"
+        AppLanguage.SPANISH -> "Nuevo nombre de paquete"
+        AppLanguage.FRENCH -> "Nouveau nom de paquet"
+        AppLanguage.GERMAN -> "Neuer Paketname"
+        AppLanguage.RUSSIAN -> "Новое имя пакета"
+        AppLanguage.JAPANESE -> "新しいパッケージ名"
+        AppLanguage.KOREAN -> "새 패키지 이름"
     }
 
 }

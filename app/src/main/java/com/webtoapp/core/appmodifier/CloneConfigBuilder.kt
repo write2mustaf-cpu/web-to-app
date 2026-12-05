@@ -1,73 +1,129 @@
 package com.webtoapp.core.appmodifier
 
-import com.webtoapp.data.model.SplashType
+import com.webtoapp.core.i18n.Strings
 import com.webtoapp.data.model.SplashOrientation
-import com.webtoapp.util.GsonProvider
+import com.webtoapp.data.model.SplashType
 
 object CloneConfigBuilder {
 
-    fun buildJson(config: AppModifyConfig): String {
-        val splashConfig = config.splashConfig
-        val splashType = if (splashConfig.type == SplashType.VIDEO) "VIDEO" else "IMAGE"
-        val splashOrientation = if (splashConfig.orientation == SplashOrientation.LANDSCAPE) "LANDSCAPE" else "PORTRAIT"
+    fun buildRuntimeConfig(
+        config: AppModifyConfig,
+        media: CloneMediaPlan,
+        targetPackage: String
+    ): CloneRuntimeConfig {
+        val splash = config.splashConfig
+        val ads = config.ads.sanitized()
+        val splashAsset = if (config.splashEnabled && !splash.mediaPath.isNullOrBlank()) {
+            media.register(splash.mediaPath, splash.type == SplashType.VIDEO)
+        } else null
 
-        val activationDialog = mapOf(
-            "title" to config.activationDialogConfig.title,
-            "subtitle" to config.activationDialogConfig.subtitle,
-            "inputLabel" to config.activationDialogConfig.inputLabel,
-            "buttonText" to config.activationDialogConfig.buttonText
+        val runtimeAds = CloneAdConfig(
+            enabled = ads.enabled && ads.activeItems().isNotEmpty(),
+            items = ads.items.map { item ->
+                item.copy(
+                    mediaAsset = media.register(item.mediaAsset, item.mediaIsVideo),
+                    background = item.background.copy(
+                        imageAsset = media.register(item.background.imageAsset)
+                    ),
+                    slides = item.slides.map { slide ->
+                        slide.copy(
+                            imageAsset = media.register(slide.imageAsset),
+                            videoAsset = media.register(slide.videoAsset, isVideo = true)
+                        )
+                    }
+                )
+            }
         )
 
-        val remoteConfig = config.activationRemoteConfig
-
-        val announcement = config.announcement
-
-        val cloneConfig = mapOf(
-            "targetPackage" to config.originalApp.packageName,
-            "splashEnabled" to (config.splashEnabled && !splashConfig.mediaPath.isNullOrBlank()),
-            "splashType" to splashType,
-            "splashDuration" to splashConfig.duration,
-            "splashClickToSkip" to splashConfig.clickToSkip,
-            "splashOrientation" to splashOrientation,
-            "splashFillScreen" to splashConfig.fillScreen,
-            "splashEnableAudio" to splashConfig.enableAudio,
-            "splashVideoStartMs" to splashConfig.videoStartMs,
-            "splashVideoEndMs" to splashConfig.videoEndMs,
-            "activationEnabled" to config.activationEnabled,
-            "activationCodes" to config.activationCodes.map { it.code },
-            "activationRequireEveryTime" to config.activationRequireEveryTime,
-            "activationDialog" to activationDialog,
-            "remoteActivationEnabled" to remoteConfig.enabled,
-            "remoteVerifyUrl" to remoteConfig.verifyUrl,
-            "remoteOfflinePolicy" to remoteConfig.offlinePolicy.name,
-            "announcementEnabled" to config.announcementEnabled,
-            "announcementTitle" to announcement.title,
-            "announcementContent" to announcement.content,
-            "announcementContentIsHtml" to announcement.contentIsHtml,
-            "announcementLinkUrl" to (announcement.linkUrl ?: ""),
-            "announcementLinkText" to (announcement.linkText ?: "")
+        val announcement = CloneRuntimeAnnouncement(
+            enabled = config.announcementEnabled && config.announcement.title.isNotBlank(),
+            title = config.announcement.title,
+            content = config.announcement.content,
+            contentIsHtml = config.announcement.contentIsHtml,
+            linkUrl = config.announcement.linkUrl.orEmpty(),
+            linkText = config.announcement.linkText.orEmpty(),
+            showOnce = config.announcement.showOnce
         )
 
-        return GsonProvider.gson.toJson(cloneConfig)
+        val activation = CloneRuntimeActivation(
+            enabled = config.activationEnabled,
+            codes = config.activationCodes.map { it.code },
+            requireEveryTime = config.activationRequireEveryTime,
+            dialog = CloneRuntimeActivationDialog(
+                title = config.activationDialogConfig.title,
+                subtitle = config.activationDialogConfig.subtitle,
+                inputLabel = config.activationDialogConfig.inputLabel,
+                buttonText = config.activationDialogConfig.buttonText
+            ),
+            remote = CloneRuntimeRemoteActivation(
+                enabled = config.activationRemoteConfig.enabled,
+                verifyUrl = config.activationRemoteConfig.verifyUrl,
+                offlinePolicy = config.activationRemoteConfig.offlinePolicy.name
+            )
+        )
+
+        return CloneRuntimeConfig(
+            targetPackage = targetPackage,
+            appVersionCode = config.originalApp.versionCode,
+            splash = CloneRuntimeSplash(
+                enabled = splashAsset != null,
+                asset = splashAsset,
+                type = if (splash.type == SplashType.VIDEO) "VIDEO" else "IMAGE",
+                durationSec = splash.duration,
+                clickToSkip = splash.clickToSkip,
+                orientation = if (splash.orientation == SplashOrientation.LANDSCAPE) "LANDSCAPE" else "PORTRAIT",
+                fillScreen = splash.fillScreen,
+                enableAudio = splash.enableAudio,
+                videoStartMs = splash.videoStartMs,
+                videoEndMs = splash.videoEndMs,
+                showCountdown = splash.showCountdown
+            ),
+            activation = activation,
+            announcement = announcement,
+            ads = runtimeAds,
+            labels = CloneRuntimeLabels(
+                neverShowAgain = Strings.cloneRuntimeNeverShowAgain,
+                closeCountdown = Strings.cloneRuntimeCloseCountdown,
+                activationTitle = Strings.cloneRuntimeActivationTitle,
+                activationSubtitle = Strings.cloneRuntimeActivationSubtitle,
+                activationInputLabel = Strings.activationCode,
+                activationButton = Strings.activate,
+                activationInvalid = Strings.cloneRuntimeActivationInvalid,
+                activationSuccess = Strings.activationSuccess,
+                launchFailedTitle = Strings.cloneRuntimeLaunchFailedTitle,
+                launchFailedMessage = Strings.cloneRuntimeLaunchFailedMessage,
+                copyLog = Strings.cloneCopyLog,
+                logCopied = Strings.cloneLogCopied,
+                logEmpty = Strings.cloneLogEmpty,
+                retry = Strings.retry,
+                close = Strings.close,
+                cancel = Strings.cancel,
+                linkFailed = Strings.cloneRuntimeLinkFailed,
+                linkUnsafe = Strings.cloneRuntimeLinkUnsafe,
+                linksTitle = Strings.cloneRuntimeLinksTitle
+            )
+        )
     }
 
-    fun needsSplashMedia(config: AppModifyConfig): Boolean {
-        return config.splashEnabled && !config.splashConfig.mediaPath.isNullOrBlank()
-    }
-
-    fun getSplashMediaPath(config: AppModifyConfig): String? {
-        return config.splashConfig.mediaPath
-    }
-
-    fun getSplashType(config: AppModifyConfig): String {
-        return if (config.splashConfig.type == SplashType.VIDEO) "VIDEO" else "IMAGE"
-    }
-
-    fun hasAnyModification(config: AppModifyConfig): Boolean {
+    fun hasAnyEnhancement(config: AppModifyConfig): Boolean {
         val hasSplash = config.splashEnabled && !config.splashConfig.mediaPath.isNullOrBlank()
         val hasActivation = config.activationEnabled &&
             (config.activationCodes.isNotEmpty() || config.activationRemoteConfig.enabled)
         val hasAnnouncement = config.announcementEnabled && config.announcement.title.isNotBlank()
-        return hasSplash || hasActivation || hasAnnouncement
+        val hasAds = config.ads.enabled && config.ads.activeItems().isNotEmpty()
+        return hasSplash || hasActivation || hasAnnouncement || hasAds
+    }
+
+    fun enhancementSummary(config: AppModifyConfig): List<String> {
+        val items = mutableListOf<String>()
+        if (config.splashEnabled && !config.splashConfig.mediaPath.isNullOrBlank()) items += "splash"
+        if (config.activationEnabled &&
+            (config.activationCodes.isNotEmpty() || config.activationRemoteConfig.enabled)
+        ) {
+            items += "activation"
+        }
+        if (config.announcementEnabled && config.announcement.title.isNotBlank()) items += "announcement"
+        if (config.ads.enabled && config.ads.activeItems().isNotEmpty()) items += "ads"
+        return items
     }
 }

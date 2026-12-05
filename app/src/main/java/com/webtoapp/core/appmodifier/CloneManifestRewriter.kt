@@ -29,6 +29,100 @@ class CloneManifestRewriter {
         val originalLauncherActivity: String?
     )
 
+    data class ManifestInspection(
+        val packageName: String?,
+        val launcherActivity: String?,
+        val hasApplication: Boolean,
+        val hasCloneLauncher: Boolean
+    )
+
+    fun inspect(axmlData: ByteArray): ManifestInspection? {
+        val parsed = parseAxml(axmlData) ?: return null
+        val hasApplication = parsed.chunks.any { chunk ->
+            chunk.type == CHUNK_START_ELEMENT &&
+                parsed.stringPool.strings.getOrNull(readElementNameIndex(chunk)) == "application"
+        }
+        return ManifestInspection(
+            packageName = findPackageName(parsed),
+            launcherActivity = findLauncherActivityName(parsed),
+            hasApplication = hasApplication,
+            hasCloneLauncher = parsed.stringPool.strings.contains(CLONE_LAUNCHER_CLASS)
+        )
+    }
+
+    private fun findPackageName(parsed: ParsedAxml): String? {
+        for (chunk in parsed.chunks) {
+            if (chunk.type != CHUNK_START_ELEMENT) continue
+            if (parsed.stringPool.strings.getOrNull(readElementNameIndex(chunk)) != "manifest") continue
+            return readStringAttributeByName(parsed, chunk, "package")
+        }
+        return null
+    }
+
+    private fun findLauncherActivityName(parsed: ParsedAxml): String? {
+        var currentActivity: String? = null
+        for (i in parsed.chunks.indices) {
+            val chunk = parsed.chunks[i]
+            if (chunk.type != CHUNK_START_ELEMENT) continue
+            val elementName = parsed.stringPool.strings.getOrNull(readElementNameIndex(chunk))
+            if (elementName == "activity" || elementName == "activity-alias") {
+                currentActivity = readStringAttributeByName(parsed, chunk, "name")
+            } else if (elementName == "service" || elementName == "receiver" ||
+                elementName == "provider" || elementName == "application"
+            ) {
+                currentActivity = null
+            }
+            if (elementName == "intent-filter" && currentActivity != null &&
+                intentFilterHasMainAndLauncher(parsed, i)
+            ) {
+                return currentActivity
+            }
+        }
+        return null
+    }
+
+    private fun intentFilterHasMainAndLauncher(parsed: ParsedAxml, startIndex: Int): Boolean {
+        val endIndex = findMatchingEndElementIndex(parsed, startIndex)
+        if (endIndex < 0) return false
+        var hasMain = false
+        var hasLauncher = false
+        for (i in (startIndex + 1) until endIndex) {
+            val chunk = parsed.chunks[i]
+            if (chunk.type != CHUNK_START_ELEMENT) continue
+            val elementName = parsed.stringPool.strings.getOrNull(readElementNameIndex(chunk))
+            val nameValue = readStringAttributeByName(parsed, chunk, "name")
+            if (elementName == "action" && nameValue == "android.intent.action.MAIN") hasMain = true
+            if (elementName == "category" && nameValue == "android.intent.category.LAUNCHER") {
+                hasLauncher = true
+            }
+        }
+        return hasMain && hasLauncher
+    }
+
+    private fun readStringAttributeByName(
+        parsed: ParsedAxml,
+        chunk: Chunk,
+        attributeName: String
+    ): String? {
+        if (chunk.type != CHUNK_START_ELEMENT || chunk.data.size < 36) return null
+        val buffer = ByteBuffer.wrap(chunk.data).order(ByteOrder.LITTLE_ENDIAN)
+        val attrStart = buffer.getShort(24).toInt() and 0xFFFF
+        val attrSize = buffer.getShort(26).toInt() and 0xFFFF
+        val attrCount = buffer.getShort(28).toInt() and 0xFFFF
+        if (attrSize == 0 || attrCount == 0) return null
+
+        for (i in 0 until attrCount) {
+            val attrOffset = 16 + attrStart + i * attrSize
+            if (attrOffset + 20 > chunk.data.size) break
+            val attrNameIndex = buffer.getInt(attrOffset + 4)
+            if (parsed.stringPool.strings.getOrNull(attrNameIndex) != attributeName) continue
+            val attrValueType = buffer.get(attrOffset + 15).toInt() and 0xFF
+            if (attrValueType != 0x03) return null
+            return parsed.stringPool.strings.getOrNull(buffer.getInt(attrOffset + 16))
+        }
+        return null
+    }
+
     fun rewrite(
         axmlData: ByteArray,
         originalPackage: String,
@@ -189,10 +283,8 @@ class CloneManifestRewriter {
     }
 
     private fun addCloneLauncherActivity(parsed: ParsedAxml, packageName: String) {
-        val resourceMap = parsed.resourceMap ?: return
-
-        val nameAttrIndex = resourceMap.indexOf(ATTR_NAME)
-        val exportedAttrIndex = resourceMap.indexOf(ATTR_EXPORTED)
+        val nameAttrIndex = ensureAttributeIndex(parsed, "name", ATTR_NAME)
+        val exportedAttrIndex = ensureAttributeIndex(parsed, "exported", ATTR_EXPORTED)
         if (nameAttrIndex < 0 || exportedAttrIndex < 0) {
             AppLogger.e(TAG, "Missing required attribute indices for CloneLauncherActivity")
             return
@@ -235,6 +327,21 @@ class CloneManifestRewriter {
 
         parsed.chunks.addAll(appEndIndex, newChunks)
         AppLogger.d(TAG, "Injected CloneLauncherActivity with ${newChunks.size} chunks")
+    }
+
+    private fun ensureAttributeIndex(parsed: ParsedAxml, attributeName: String, resourceId: Int): Int {
+        val stringIndex = getOrAddString(parsed.stringPool, attributeName)
+        val current = parsed.resourceMap ?: IntArray(0)
+        if (stringIndex >= current.size) {
+            val grown = IntArray(stringIndex + 1)
+            current.copyInto(grown)
+            parsed.resourceMap = grown
+        }
+        val map = parsed.resourceMap ?: return -1
+        if (map[stringIndex] != resourceId) {
+            map[stringIndex] = resourceId
+        }
+        return stringIndex
     }
 
     private fun buildActivityStartElement(
@@ -539,7 +646,7 @@ class CloneManifestRewriter {
             if (elementNameStr !in listOf("activity", "service", "receiver", "provider", "application", "activity-alias")) continue
 
             for (i in 0 until attrCount) {
-                val attrOffset = 36 + i * attrSize
+                val attrOffset = 16 + attrStart + i * attrSize
                 if (attrOffset + 20 > chunk.data.size) break
                 buffer.position(attrOffset)
                 buffer.int
@@ -728,13 +835,13 @@ class CloneManifestRewriter {
         if (offset >= data.size) return ""
         var o = offset
         var charLen = data[o].toInt() and 0x7F
-        if (data[o].toInt() and 0x80 != 0) {
+        if ((data[o].toInt() and 0x80) != 0) {
             if (o + 1 >= data.size) return ""
             charLen = ((data[o].toInt() and 0x7F) shl 8) or (data[o + 1].toInt() and 0xFF)
             o += 2
         } else o += 1
         var byteLen = data[o].toInt() and 0x7F
-        if (data[o].toInt() and 0x80 != 0) {
+        if ((data[o].toInt() and 0x80) != 0) {
             if (o + 1 >= data.size) return ""
             byteLen = ((data[o].toInt() and 0x7F) shl 8) or (data[o + 1].toInt() and 0xFF)
             o += 2
@@ -748,7 +855,7 @@ class CloneManifestRewriter {
         val buffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN)
         buffer.position(offset)
         var length = buffer.short.toInt() and 0xFFFF
-        if (length and 0x8000 != 0) {
+        if ((length and 0x8000) != 0) {
             if (offset + 4 > data.size) return ""
             length = ((length and 0x7FFF) shl 16) or (buffer.short.toInt() and 0xFFFF)
         }
@@ -774,10 +881,10 @@ class CloneManifestRewriter {
     private fun writeUtf16String(output: java.io.ByteArrayOutputStream, str: String) {
         val length = str.length
         if (length > 0x7FFF) {
-            output.write(0x80 or ((length shr 24) and 0x7F))
             output.write((length shr 16) and 0xFF)
-            output.write((length shr 8) and 0xFF)
+            output.write(0x80 or ((length shr 24) and 0x7F))
             output.write(length and 0xFF)
+            output.write((length shr 8) and 0xFF)
         } else {
             output.write(length and 0xFF)
             output.write((length shr 8) and 0xFF)

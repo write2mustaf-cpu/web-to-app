@@ -43,14 +43,14 @@ class WebViewDocumentLaunchTest {
     }
 
     @Test
-    fun `desktop shortcut always opens one document task for that app`() {
+    fun `separate-task launch opens one document task for that app`() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val intent = WebViewActivity.buildShortcutLaunchIntent(context, 42L)
+        val intent = WebViewActivity.buildSeparateTaskLaunchIntent(context, 42L)
 
         assertThat(intent.component?.className).isEqualTo(WebViewDocumentActivity::class.java.name)
         assertThat(intent.data).isEqualTo(Uri.parse("webtoapp://webapp/42"))
         assertThat(intent.getLongExtra("app_id", -1L)).isEqualTo(42L)
-        assertThat(intent.getBooleanExtra(WebViewActivity.EXTRA_SHORTCUT_TASK, false)).isTrue()
+        assertThat(intent.getBooleanExtra(WebViewActivity.EXTRA_SEPARATE_TASK, false)).isTrue()
         assertThat(intent.flags and Intent.FLAG_ACTIVITY_NEW_DOCUMENT).isNotEqualTo(0)
         assertThat(intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK).isNotEqualTo(0)
         assertThat(intent.flags and Intent.FLAG_ACTIVITY_MULTIPLE_TASK).isEqualTo(0)
@@ -65,7 +65,7 @@ class WebViewDocumentLaunchTest {
     }
 
     @Test
-    fun `old shortcut stacked on the builder detaches onto a document task`() {
+    fun `stacked preview on the builder detaches onto a document task`() {
         val stacked = Intent().apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra("app_id", 7L)

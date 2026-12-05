@@ -25,7 +25,6 @@ import android.view.ViewGroup
 import android.webkit.*
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,10 +39,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.ZoomIn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -128,7 +123,6 @@ import com.webtoapp.core.wordpress.WordPressManager
 import com.webtoapp.data.model.WordPressConfig
 import com.webtoapp.core.php.PhpAppRuntime
 import com.webtoapp.core.stats.AppUsageTracker
-import androidx.compose.ui.text.style.TextOverflow
 import com.webtoapp.ui.components.announcement.toUiTemplate
 
 private fun isOwnInjectionMarker(message: String): Boolean =
@@ -175,7 +169,7 @@ open class WebViewActivity : AppCompatActivity() {
         private const val EXTRA_TEST_MODULE_IDS = "test_module_ids"
         private const val EXTRA_PREVIEW_APP_JSON = "preview_app_json"
 
-        internal const val EXTRA_SHORTCUT_TASK = "shortcut_task"
+        internal const val EXTRA_SEPARATE_TASK = "separate_task"
 
         internal const val EXTRA_SHARED_TASK_PREVIEW = "shared_task_preview"
 
@@ -252,14 +246,14 @@ open class WebViewActivity : AppCompatActivity() {
             }
         }
 
-        fun buildShortcutLaunchIntent(context: Context, appId: Long): Intent {
+        fun buildSeparateTaskLaunchIntent(context: Context, appId: Long): Intent {
             return buildLaunchIntent(
                 context = context,
                 separateTasks = true,
                 documentUri = Uri.parse("webtoapp://webapp/$appId")
             ) {
                 putExtra(EXTRA_APP_ID, appId)
-                putExtra(EXTRA_SHORTCUT_TASK, true)
+                putExtra(EXTRA_SEPARATE_TASK, true)
             }.apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -1385,7 +1379,7 @@ open class WebViewActivity : AppCompatActivity() {
                 finish()
                 return@post
             }
-            startActivity(buildShortcutLaunchIntent(this, appId))
+            startActivity(buildSeparateTaskLaunchIntent(this, appId))
             moveTaskToBack(true)
             finish()
         }

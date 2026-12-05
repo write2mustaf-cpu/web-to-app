@@ -762,7 +762,7 @@ fun AppNavigation() {
             composable(Routes.APP_MODIFIER) {
                 AppModifierScreen(
                     onBack = { navController.popBackStackSafely() },
-                    onSelectApp = { packageName ->
+                    onModifyApp = { packageName ->
                         navController.navigate(Routes.appModifierModify(packageName))
                     }
                 )

@@ -72,7 +72,6 @@ const t = {
       appActions: 'App Actions',
       editCore: 'Edit Core Config',
       editCommon: 'Edit Common Config',
-      createShortcut: 'Create Shortcut',
       buildApk: 'Build APK',
       shareApk: 'Share APK',
       exportApk: 'Export',
@@ -194,7 +193,6 @@ const t = {
       appActions: '应用功能',
       editCore: '编辑核心配置',
       editCommon: '编辑通用配置',
-      createShortcut: '创建快捷方式',
       buildApk: '构建 APK',
       shareApk: '分享 APK',
       exportApk: '导出',
@@ -310,7 +308,6 @@ function sidebar(lang: Lang, prefix: string) {
         items: [
           { text: s.guide.editCore, link: `${prefix}/guide/app-actions/edit-core-config` },
           { text: s.guide.editCommon, link: `${prefix}/guide/app-actions/edit-common-config` },
-          { text: s.guide.createShortcut, link: `${prefix}/guide/app-actions/create-shortcut` },
           { text: s.guide.buildApk, link: `${prefix}/guide/app-actions/build-apk` },
           { text: s.guide.shareApk, link: `${prefix}/guide/app-actions/share-apk` },
           { text: s.guide.exportApk, link: `${prefix}/guide/app-actions/export-apk` },

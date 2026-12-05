@@ -69,7 +69,7 @@ class FirstFiveMinutesGateTest {
         assertWithMessage("A startup dialog must not interrupt language selection or the tour")
             .that(main)
             .contains("val startupReady = hasSelectedLanguage == true && onboardingCompleted == true")
-        listOf("requestNecessaryPermissions()", "checkShortcutPermission()").forEach { check ->
+        listOf("requestNecessaryPermissions()").forEach { check ->
             assertWithMessage("$check must run inside the startup gate")
                 .that(main.substringAfter("LaunchedEffect(startupReady)").substringBefore("CompositionLocalProvider("))
                 .contains(check)
