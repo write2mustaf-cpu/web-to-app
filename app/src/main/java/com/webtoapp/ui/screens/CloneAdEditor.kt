@@ -633,12 +633,12 @@ private fun CloneAdEditorDialog(
                                     )
                                 }
                             }
-                            TextButton(onClick = { stepsTarget = button }) {
-                                Text(
-                                    "${Strings.cloneButtonSteps} (${button.steps.size})",
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            }
+                            WtaButton(
+                                onClick = { stepsTarget = button },
+                                text = "${Strings.cloneButtonSteps} (${button.steps.size})",
+                                variant = WtaButtonVariant.Text,
+                                size = WtaButtonSize.Small
+                            )
                         }
                     }
                     if (draft.buttons.size < CloneAdItem.MAX_BUTTONS) {
@@ -657,9 +657,12 @@ private fun CloneAdEditorDialog(
                         )
                     }
                     if (draft.buttons.isNotEmpty()) {
-                        TextButton(onClick = { draft = draft.copy(buttons = draft.buttons.dropLast(1)) }) {
-                            Text(Strings.delete, style = MaterialTheme.typography.labelSmall)
-                        }
+                        WtaButton(
+                            onClick = { draft = draft.copy(buttons = draft.buttons.dropLast(1)) },
+                            text = Strings.delete,
+                            variant = WtaButtonVariant.Text,
+                            size = WtaButtonSize.Small
+                        )
                     }
 
                     CloneStyleSelector(draft.style) { style -> draft = draft.copy(style = style) }

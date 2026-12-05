@@ -1,5 +1,6 @@
 package com.webtoapp.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,7 +76,10 @@ internal fun CloneLinksSection(item: CloneAdItem, onChange: (CloneAdItem) -> Uni
 
         item.links.sortedBy { it.order }.forEach { link ->
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { editing = link }
+                    .padding(vertical = WtaSpacing.Tiny),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -104,38 +108,25 @@ internal fun CloneLinksSection(item: CloneAdItem, onChange: (CloneAdItem) -> Uni
                         }
                     )
                 }
-                TextButton(onClick = { editing = link }) { Text(Strings.edit) }
-                TextButton(
+                WtaButton(
                     onClick = {
-                        onChange(
-                            item.copy(
-                                links = item.links.toMutableList().also {
-                                    val index = it.indexOf(link)
-                                    if (index > 0) {
-                                        val moved = it.removeAt(index)
-                                        it.add(index - 1, moved)
-                                    }
-                                }.mapIndexed { index, value -> value.copy(order = index) }
-                            )
-                        )
-                    }
-                ) { Text("↑") }
-                TextButton(
+                        onChange(item.moveLink(link, -1))
+                    },
+                    text = "\u2191",
+                    variant = WtaButtonVariant.Text,
+                    size = WtaButtonSize.Small,
+                    enabled = item.links.sortedBy { it.order }.firstOrNull()?.id != link.id
+                )
+                WtaButton(
                     onClick = {
-                        onChange(
-                            item.copy(
-                                links = item.links.toMutableList().also {
-                                    val index = it.indexOf(link)
-                                    if (index in 0 until it.size - 1) {
-                                        val moved = it.removeAt(index)
-                                        it.add(index + 1, moved)
-                                    }
-                                }.mapIndexed { index, value -> value.copy(order = index) }
-                            )
-                        )
-                    }
-                ) { Text("↓") }
-                TextButton(
+                        onChange(item.moveLink(link, 1))
+                    },
+                    text = "\u2193",
+                    variant = WtaButtonVariant.Text,
+                    size = WtaButtonSize.Small,
+                    enabled = item.links.sortedBy { it.order }.lastOrNull()?.id != link.id
+                )
+                WtaButton(
                     onClick = {
                         onChange(
                             item.copy(
@@ -143,8 +134,11 @@ internal fun CloneLinksSection(item: CloneAdItem, onChange: (CloneAdItem) -> Uni
                                     .mapIndexed { index, value -> value.copy(order = index) }
                             )
                         )
-                    }
-                ) { Text(Strings.delete) }
+                    },
+                    text = Strings.delete,
+                    variant = WtaButtonVariant.Text,
+                    size = WtaButtonSize.Small
+                )
             }
         }
 
@@ -804,4 +798,14 @@ private fun LinkEnumList(
             }
         }
     }
+}
+
+internal fun CloneAdItem.moveLink(link: CloneAdLink, delta: Int): CloneAdItem {
+    val ordered = links.sortedBy { it.order }.toMutableList()
+    val index = ordered.indexOfFirst { it.id == link.id }
+    val target = index + delta
+    if (index < 0 || target !in ordered.indices) return this
+    val moved = ordered.removeAt(index)
+    ordered.add(target, moved)
+    return copy(links = ordered.mapIndexed { position, value -> value.copy(order = position) })
 }
