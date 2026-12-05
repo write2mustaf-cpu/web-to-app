@@ -38,6 +38,8 @@ data class AppModifyConfig(
     val newAppName: String,
     val newPackageName: String? = null,
     val newIconPath: String? = null,
+    val removedPermissions: List<String> = emptyList(),
+    val outputFileName: String? = null,
 
     val splashEnabled: Boolean = false,
     val splashConfig: SplashConfig = SplashConfig(),

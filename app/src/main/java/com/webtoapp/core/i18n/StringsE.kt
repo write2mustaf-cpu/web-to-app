@@ -17431,6 +17431,175 @@ object StringsE {
         AppLanguage.KOREAN -> "버튼 스타일"
     }
 
+    val cloneSourceTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "مصدر الحزمة"
+        AppLanguage.ENGLISH -> "Source package"
+        AppLanguage.ARABIC -> "حزمة المصدر"
+        AppLanguage.PORTUGUESE -> "Pacote de origem"
+        AppLanguage.SPANISH -> "Paquete de origen"
+        AppLanguage.FRENCH -> "Paquet source"
+        AppLanguage.GERMAN -> "Quellpaket"
+        AppLanguage.RUSSIAN -> "Исходный пакет"
+        AppLanguage.JAPANESE -> "ソースパッケージ"
+        AppLanguage.KOREAN -> "소스 패키지"
+    }
+
+    val cloneSourceVersion: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "الإصدار"
+        AppLanguage.ENGLISH -> "Version"
+        AppLanguage.ARABIC -> "الإصدار"
+        AppLanguage.PORTUGUESE -> "Versão"
+        AppLanguage.SPANISH -> "Versión"
+        AppLanguage.FRENCH -> "Version"
+        AppLanguage.GERMAN -> "Version"
+        AppLanguage.RUSSIAN -> "Версия"
+        AppLanguage.JAPANESE -> "バージョン"
+        AppLanguage.KOREAN -> "버전"
+    }
+
+    val cloneSourceSize: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "الحجم"
+        AppLanguage.ENGLISH -> "Size"
+        AppLanguage.ARABIC -> "الحجم"
+        AppLanguage.PORTUGUESE -> "Tamanho"
+        AppLanguage.SPANISH -> "Tamaño"
+        AppLanguage.FRENCH -> "Taille"
+        AppLanguage.GERMAN -> "Größe"
+        AppLanguage.RUSSIAN -> "Размер"
+        AppLanguage.JAPANESE -> "サイズ"
+        AppLanguage.KOREAN -> "크기"
+    }
+
+    val cloneSourceSdk: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "أدنى/هدف SDK"
+        AppLanguage.ENGLISH -> "Min/target SDK"
+        AppLanguage.ARABIC -> "أدنى/هدف SDK"
+        AppLanguage.PORTUGUESE -> "SDK mín./alvo"
+        AppLanguage.SPANISH -> "SDK mín./dest."
+        AppLanguage.FRENCH -> "SDK min./cible"
+        AppLanguage.GERMAN -> "Min./Ziel-SDK"
+        AppLanguage.RUSSIAN -> "Мин./целевой SDK"
+        AppLanguage.JAPANESE -> "最小/対象SDK"
+        AppLanguage.KOREAN -> "최소/대상 SDK"
+    }
+
+    val cloneSourceArch: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "المعماريات"
+        AppLanguage.ENGLISH -> "Architectures"
+        AppLanguage.ARABIC -> "المعماريات"
+        AppLanguage.PORTUGUESE -> "Arquiteturas"
+        AppLanguage.SPANISH -> "Arquitecturas"
+        AppLanguage.FRENCH -> "Architectures"
+        AppLanguage.GERMAN -> "Architekturen"
+        AppLanguage.RUSSIAN -> "Архитектуры"
+        AppLanguage.JAPANESE -> "アーキテクチャ"
+        AppLanguage.KOREAN -> "아키텍처"
+    }
+
+    val cloneSourceComponents: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "المكوّنات (شاشة/خدمة/مستقبل)"
+        AppLanguage.ENGLISH -> "Components (act/svc/rcv)"
+        AppLanguage.ARABIC -> "المكوّنات"
+        AppLanguage.PORTUGUESE -> "Componentes"
+        AppLanguage.SPANISH -> "Componentes"
+        AppLanguage.FRENCH -> "Composants"
+        AppLanguage.GERMAN -> "Komponenten"
+        AppLanguage.RUSSIAN -> "Компоненты"
+        AppLanguage.JAPANESE -> "コンポーネント"
+        AppLanguage.KOREAN -> "구성 요소"
+    }
+
+    val cloneSourcePermissions: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "الأذونات"
+        AppLanguage.ENGLISH -> "Permissions"
+        AppLanguage.ARABIC -> "الأذونات"
+        AppLanguage.PORTUGUESE -> "Permissões"
+        AppLanguage.SPANISH -> "Permisos"
+        AppLanguage.FRENCH -> "Autorisations"
+        AppLanguage.GERMAN -> "Berechtigungen"
+        AppLanguage.RUSSIAN -> "Разрешения"
+        AppLanguage.JAPANESE -> "権限"
+        AppLanguage.KOREAN -> "권한"
+    }
+
+    val cloneSourceManagePermissions: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "إدارة الأذونات"
+        AppLanguage.ENGLISH -> "Manage permissions"
+        AppLanguage.ARABIC -> "إدارة الأذونات"
+        AppLanguage.PORTUGUESE -> "Gerenciar permissões"
+        AppLanguage.SPANISH -> "Gestionar permisos"
+        AppLanguage.FRENCH -> "Gérer les autorisations"
+        AppLanguage.GERMAN -> "Berechtigungen verwalten"
+        AppLanguage.RUSSIAN -> "Управление разрешениями"
+        AppLanguage.JAPANESE -> "権限を管理"
+        AppLanguage.KOREAN -> "권한 관리"
+    }
+
+    val cloneSourceRemoveWarning: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "إزالة إذن قد تعطّل ميزة تعتمد عليه داخل النسخة."
+        AppLanguage.ENGLISH -> "Removing a permission can break a feature that depends on it in the copy."
+        AppLanguage.ARABIC -> "قد تؤدي إزالة إذن إلى تعطيل ميزة تعتمد عليه."
+        AppLanguage.PORTUGUESE -> "Remover uma permissão pode quebrar um recurso que depende dela."
+        AppLanguage.SPANISH -> "Quitar un permiso puede romper una función que depende de él."
+        AppLanguage.FRENCH -> "Retirer une autorisation peut casser une fonction qui en dépend."
+        AppLanguage.GERMAN -> "Das Entfernen einer Berechtigung kann eine Funktion beschädigen."
+        AppLanguage.RUSSIAN -> "Удаление разрешения может сломать зависящую от него функцию."
+        AppLanguage.JAPANESE -> "権限を削除すると、それに依存する機能が壊れる場合があります。"
+        AppLanguage.KOREAN -> "권한을 제거하면 해당 권한에 의존하는 기능이 깨질 수 있습니다."
+    }
+
+    val cloneSourceOutputName: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "اسم ملف الإخراج"
+        AppLanguage.ENGLISH -> "Output file name"
+        AppLanguage.ARABIC -> "اسم ملف الإخراج"
+        AppLanguage.PORTUGUESE -> "Nome do arquivo de saída"
+        AppLanguage.SPANISH -> "Nombre del archivo de salida"
+        AppLanguage.FRENCH -> "Nom du fichier de sortie"
+        AppLanguage.GERMAN -> "Name der Ausgabedatei"
+        AppLanguage.RUSSIAN -> "Имя выходного файла"
+        AppLanguage.JAPANESE -> "出力ファイル名"
+        AppLanguage.KOREAN -> "출력 파일 이름"
+    }
+
+    val cloneSourceOutputNameHint: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "اتركه فارغًا للاسم الافتراضي"
+        AppLanguage.ENGLISH -> "Leave empty for the default name"
+        AppLanguage.ARABIC -> "اتركه فارغًا للاسم الافتراضي"
+        AppLanguage.PORTUGUESE -> "Deixe vazio para o nome padrão"
+        AppLanguage.SPANISH -> "Déjalo vacío para el nombre predeterminado"
+        AppLanguage.FRENCH -> "Laisser vide pour le nom par défaut"
+        AppLanguage.GERMAN -> "Leer lassen für den Standardnamen"
+        AppLanguage.RUSSIAN -> "Оставьте пустым для имени по умолчанию"
+        AppLanguage.JAPANESE -> "空欄で既定の名前"
+        AppLanguage.KOREAN -> "비워 두면 기본 이름"
+    }
+
+    val cloneSourceNone: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "لا يوجد"
+        AppLanguage.ENGLISH -> "None"
+        AppLanguage.ARABIC -> "لا يوجد"
+        AppLanguage.PORTUGUESE -> "Nenhum"
+        AppLanguage.SPANISH -> "Ninguno"
+        AppLanguage.FRENCH -> "Aucun"
+        AppLanguage.GERMAN -> "Keine"
+        AppLanguage.RUSSIAN -> "Нет"
+        AppLanguage.JAPANESE -> "なし"
+        AppLanguage.KOREAN -> "없음"
+    }
+
+    val cloneSourceRisky: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "حساس"
+        AppLanguage.ENGLISH -> "Sensitive"
+        AppLanguage.ARABIC -> "حساس"
+        AppLanguage.PORTUGUESE -> "Sensível"
+        AppLanguage.SPANISH -> "Sensible"
+        AppLanguage.FRENCH -> "Sensible"
+        AppLanguage.GERMAN -> "Sensibel"
+        AppLanguage.RUSSIAN -> "Чувствительное"
+        AppLanguage.JAPANESE -> "機密"
+        AppLanguage.KOREAN -> "민감"
+    }
+
     val cloneRuntimeLaunchFailedTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "此副本无法启动原应用"
         AppLanguage.ENGLISH -> "This copy could not start the original app"

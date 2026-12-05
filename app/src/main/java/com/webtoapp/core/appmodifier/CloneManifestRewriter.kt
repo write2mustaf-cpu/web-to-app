@@ -126,7 +126,8 @@ class CloneManifestRewriter {
     fun rewrite(
         axmlData: ByteArray,
         originalPackage: String,
-        newPackage: String
+        newPackage: String,
+        removedPermissions: Set<String> = emptySet()
     ): RewriteResult {
         return try {
             val parsed = parseAxml(axmlData) ?: return RewriteResult(axmlData, null)
@@ -141,6 +142,10 @@ class CloneManifestRewriter {
             rewriteProviderAuthorities(parsed, originalPackage, newPackage)
 
             val originalLauncher = findOriginalLauncherActivity(parsed, originalPackage)
+
+            if (removedPermissions.isNotEmpty()) {
+                removePermissions(parsed, removedPermissions)
+            }
 
             removeLauncherIntentFilters(parsed)
 
@@ -199,6 +204,44 @@ class CloneManifestRewriter {
             }
         }
         return null
+    }
+
+    private fun removePermissions(parsed: ParsedAxml, names: Set<String>) {
+        val resourceMap = parsed.resourceMap ?: return
+        val nameAttrIndex = resourceMap.indexOf(ATTR_NAME)
+        if (nameAttrIndex < 0) return
+
+        val targets = names.map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        if (targets.isEmpty()) return
+
+        val indicesToRemove = mutableSetOf<Int>()
+        var i = 0
+        while (i < parsed.chunks.size) {
+            val chunk = parsed.chunks[i]
+            if (chunk.type == CHUNK_START_ELEMENT) {
+                val elementName = parsed.stringPool.strings.getOrNull(readElementNameIndex(chunk))
+                if (elementName == "uses-permission" || elementName == "uses-permission-sdk-23") {
+                    val declared = readStringAttribute(parsed, chunk, nameAttrIndex)
+                    if (declared != null && declared in targets) {
+                        val endIndex = findMatchingEndElementIndex(parsed, i)
+                        if (endIndex > i) {
+                            for (idx in i..endIndex) indicesToRemove.add(idx)
+                            i = endIndex + 1
+                            continue
+                        }
+                        indicesToRemove.add(i)
+                    }
+                }
+            }
+            i++
+        }
+
+        if (indicesToRemove.isNotEmpty()) {
+            for (idx in indicesToRemove.sortedDescending()) {
+                parsed.chunks.removeAt(idx)
+            }
+            AppLogger.d(TAG, "Removed ${indicesToRemove.size} chunks for ${targets.size} permissions")
+        }
     }
 
     private fun removeLauncherIntentFilters(parsed: ParsedAxml) {

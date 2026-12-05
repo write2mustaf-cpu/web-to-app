@@ -169,10 +169,11 @@ class AppCloner(private val context: Context) {
                 }
                 if (outcome is BuildOutcome.Success) {
                     report.done("build", "${strategy.name} · ${File(outcome.apkPath).length()} bytes")
+                    val apkFile = applyOutputName(File(outcome.apkPath), config.outputFileName)
                     progress(90, Strings.cloneStepInstalling)
                     report.start("install", Strings.cloneStepInstalling)
                     val installerLaunched = withContext(Dispatchers.Main) {
-                        runCatching { ApkInstaller.install(context, File(outcome.apkPath)) }
+                        runCatching { ApkInstaller.install(context, apkFile) }
                             .getOrDefault(false)
                     }
                     report.done(
@@ -183,7 +184,7 @@ class AppCloner(private val context: Context) {
                     report.finish()
                     progress(100, Strings.done)
                     return@withContext AppModifyResult.CloneSuccess(
-                        apkPath = outcome.apkPath,
+                        apkPath = apkFile.absolutePath,
                         installerLaunched = installerLaunched,
                         strategy = strategy,
                         report = report
@@ -214,6 +215,28 @@ class AppCloner(private val context: Context) {
             return Strings.appModifierCloneEncryptedUnsupported
         }
         return null
+    }
+
+    private fun applyOutputName(apk: File, requested: String?): File {
+        val raw = requested?.trim().orEmpty()
+        if (raw.isEmpty()) return apk
+        val safe = raw
+            .substringAfterLast('/')
+            .substringAfterLast('\\')
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+            .trim('_', '.')
+        if (safe.isEmpty()) return apk
+        val fileName = if (safe.endsWith(".apk", ignoreCase = true)) safe else "$safe.apk"
+        val target = File(outputDir, fileName)
+        return runCatching {
+            if (target.exists()) target.delete()
+            apk.copyTo(target, overwrite = true)
+            apk.delete()
+            target
+        }.getOrElse {
+            AppLogger.w("AppCloner", "Could not rename output to $fileName: ${it.message}")
+            apk
+        }
     }
 
     private suspend fun attemptBuild(
@@ -259,7 +282,8 @@ class AppCloner(private val context: Context) {
                 injectDex = dex.takeIf { strategy == CloneStrategy.FULL },
                 runtimeConfig = runtimeConfig,
                 mediaEntries = if (strategy == CloneStrategy.FULL) media.media else emptyList(),
-                useManifestRewriter = strategy == CloneStrategy.FULL
+                useManifestRewriter = strategy == CloneStrategy.FULL,
+                removedPermissions = config.removedPermissions.toSet()
             )
 
             if (strategy == CloneStrategy.FULL && launcherActivity.isNullOrBlank()) {
@@ -363,7 +387,8 @@ class AppCloner(private val context: Context) {
         injectDex: ByteArray? = null,
         runtimeConfig: CloneRuntimeConfig? = null,
         mediaEntries: List<CloneMediaEntry> = emptyList(),
-        useManifestRewriter: Boolean = false
+        useManifestRewriter: Boolean = false,
+        removedPermissions: Set<String> = emptySet()
     ): String? {
         var originalLauncherActivity: String? = null
 
@@ -395,7 +420,8 @@ class AppCloner(private val context: Context) {
                                 val rewriteResult = manifestRewriter.rewrite(
                                     originalData,
                                     originalPackageName,
-                                    newPackageName
+                                    newPackageName,
+                                    removedPermissions
                                 )
                                 modifiedData = rewriteResult.axmlData
                                 originalLauncherActivity = rewriteResult.originalLauncherActivity

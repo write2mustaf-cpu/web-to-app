@@ -34,7 +34,10 @@ data class AppModifierEditState(
     val announcementEnabled: Boolean = false,
     val announcement: Announcement = Announcement(),
 
-    val ads: CloneAdConfig = CloneAdConfig()
+    val ads: CloneAdConfig = CloneAdConfig(),
+
+    val removedPermissions: List<String> = emptyList(),
+    val outputFileName: String = ""
 ) {
     fun toConfig(originalApp: InstalledAppInfo): AppModifyConfig {
         return AppModifyConfig(
@@ -51,7 +54,9 @@ data class AppModifierEditState(
             activationRemoteConfig = activationRemoteConfig,
             announcementEnabled = announcementEnabled,
             announcement = announcement,
-            ads = ads
+            ads = ads,
+            removedPermissions = removedPermissions,
+            outputFileName = outputFileName.trim().takeIf { it.isNotBlank() }
         )
     }
 
