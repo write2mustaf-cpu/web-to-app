@@ -11,6 +11,11 @@ final class CloneAdStep {
     static final String TYPE_OPEN_LINK = "OPEN_LINK";
     static final String TYPE_OPEN_URL = "OPEN_URL";
     static final String TYPE_OPEN_APP = "OPEN_APP";
+    static final String TYPE_OPEN_STORE = "OPEN_STORE";
+    static final String TYPE_DIAL = "DIAL";
+    static final String TYPE_SEND_SMS = "SEND_SMS";
+    static final String TYPE_SEND_EMAIL = "SEND_EMAIL";
+    static final String TYPE_SHOW_TOAST = "SHOW_TOAST";
     static final String TYPE_COPY_TEXT = "COPY_TEXT";
     static final String TYPE_SHARE = "SHARE";
     static final String TYPE_CLOSE = "CLOSE";

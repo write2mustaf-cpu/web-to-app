@@ -223,4 +223,46 @@ class CloneAdLinksTest {
         assertEquals("activation_valid", item.buttons.single().steps[0].condition.variable)
         assertEquals("activation_valid", item.variables.single().name)
     }
+
+    @Test
+    fun `intent actions survive the runtime config round trip`() {
+        val steps = listOf(
+            CloneAdStep(type = CloneAdStepType.OPEN_STORE, target = "com.example.app"),
+            CloneAdStep(type = CloneAdStepType.DIAL, target = "+15551234"),
+            CloneAdStep(type = CloneAdStepType.SEND_SMS, target = "+15551234", value = "hi"),
+            CloneAdStep(type = CloneAdStepType.SEND_EMAIL, target = "a@b.c", value = "body"),
+            CloneAdStep(type = CloneAdStepType.SHOW_TOAST, value = "saved")
+        )
+        val config = CloneRuntimeConfig(
+            ads = CloneAdConfig(
+                enabled = true,
+                items = listOf(
+                    CloneAdItem(
+                        title = "Intents",
+                        buttons = listOf(CloneAdButton(label = "Go", steps = steps))
+                    )
+                )
+            )
+        )
+
+        val restored = CloneRuntimeConfig.fromJson(config.toJson())
+        assertNotNull(restored)
+        val restoredSteps = restored!!.ads.items.single().buttons.single().steps
+
+        assertEquals(steps.map { it.type }, restoredSteps.map { it.type })
+        assertEquals("com.example.app", restoredSteps[0].target)
+        assertEquals("+15551234", restoredSteps[1].target)
+        assertEquals("hi", restoredSteps[2].value)
+        assertEquals("a@b.c", restoredSteps[3].target)
+        assertEquals("saved", restoredSteps[4].value)
+    }
+
+    @Test
+    fun `every step type has a distinct name and no runtime constant drifts`() {
+        val names = CloneAdStepType.entries.map { it.name }
+        assertEquals(names.size, names.toSet().size)
+        listOf("OPEN_STORE", "DIAL", "SEND_SMS", "SEND_EMAIL", "SHOW_TOAST").forEach { expected ->
+            assertTrue("missing $expected", expected in names)
+        }
+    }
 }
