@@ -61,6 +61,7 @@ import com.webtoapp.core.appmodifier.CloneAdAction
 import com.webtoapp.core.appmodifier.CloneAdAnimation
 import com.webtoapp.core.appmodifier.CloneAdBackgroundType
 import com.webtoapp.core.appmodifier.CloneAdButton
+import com.webtoapp.core.appmodifier.CloneAdButtonEvent
 import com.webtoapp.core.appmodifier.CloneAdButtonStyle
 import com.webtoapp.core.appmodifier.CloneAdConfig
 import com.webtoapp.core.appmodifier.CloneAdFormat
@@ -604,6 +605,21 @@ private fun CloneAdEditorDialog(
                                     draft = draft.copy(
                                         buttons = draft.buttons.toMutableList().also {
                                             it[index] = it[index].copy(style = CloneAdButtonStyle.valueOf(key))
+                                        }
+                                    )
+                                }
+                            )
+                            EnumList(
+                                label = Strings.cloneButtonEvent,
+                                options = CloneAdButtonEvent.entries.map {
+                                    it.name to it.name.lowercase().replace('_', ' ')
+                                        .replaceFirstChar { c -> c.uppercase() }
+                                },
+                                selectedKey = button.event.name,
+                                onSelect = { key ->
+                                    draft = draft.copy(
+                                        buttons = draft.buttons.toMutableList().also {
+                                            it[index] = it[index].copy(event = CloneAdButtonEvent.valueOf(key))
                                         }
                                     )
                                 }

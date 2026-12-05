@@ -4410,6 +4410,7 @@ object Strings {
     val clonePresetImported: String get() = StringsE.clonePresetImported
     val clonePresetInvalid: String get() = StringsE.clonePresetInvalid
     val clonePresetDelete: String get() = StringsE.clonePresetDelete
+    val cloneButtonEvent: String get() = StringsE.cloneButtonEvent
     val cloneAdButtonStyle: String get() = StringsE.cloneAdButtonStyle
     val cloneRuntimeNeverShowAgain: String get() = StringsE.cloneRuntimeNeverShowAgain
     val cloneRuntimeCloseCountdown: String get() = StringsE.cloneRuntimeCloseCountdown
